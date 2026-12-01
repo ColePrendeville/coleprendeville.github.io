@@ -96,13 +96,14 @@
             --star-opacity: 0;
         }
 
+        /* Obsidian Espresso Dark Mode Palette */
         html.night-mode {
-            --color-alabaster: 17 23 30;
-            --color-stonecream: 24 32 42;
-            --color-evergreen: 224 221 212;
-            --color-ink: 240 237 230;
-            --color-mossgray: 162 173 186;
-            --color-sandborder: 45 55 70;
+            --color-alabaster: 20 17 15;
+            --color-stonecream: 30 25 22;
+            --color-evergreen: 237 228 214;
+            --color-ink: 245 239 230;
+            --color-mossgray: 179 166 153;
+            --color-sandborder: 56 47 41;
         }
 
         /* Smooth theme transitions across cards, borders & shell */
@@ -113,7 +114,7 @@
                         opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Hero Banner Directional Gradients (Adaptive Day Forest vs Night Midnight Slate) */
+        /* Hero Banner Directional Gradients (Adaptive Day Forest vs Night Obsidian Espresso) */
         .hero-gradient-side {
             background: linear-gradient(90deg, rgba(20, 35, 29, 0.95) 0%, rgba(24, 43, 36, 0.75) 55%, rgba(24, 43, 36, 0) 100%);
         }
@@ -121,20 +122,20 @@
             background: linear-gradient(0deg, rgba(20, 35, 29, 0.85) 0%, rgba(20, 35, 29, 0) 55%, rgba(20, 35, 29, 0.25) 100%);
         }
         html.night-mode .hero-gradient-side {
-            background: linear-gradient(90deg, rgba(13, 18, 25, 0.96) 0%, rgba(17, 23, 30, 0.82) 55%, rgba(17, 23, 30, 0.18) 100%);
+            background: linear-gradient(90deg, rgba(14, 12, 10, 0.96) 0%, rgba(20, 17, 15, 0.82) 55%, rgba(20, 17, 15, 0.18) 100%);
         }
         html.night-mode .hero-gradient-bottom {
-            background: linear-gradient(0deg, rgb(17, 23, 30) 0%, rgba(17, 23, 30, 0.35) 55%, rgba(13, 18, 25, 0.45) 100%);
+            background: linear-gradient(0deg, rgb(20, 17, 15) 0%, rgba(20, 17, 15, 0.35) 55%, rgba(14, 12, 10, 0.45) 100%);
         }
 
-        /* Adaptive Footer Theme (Day Forest Green vs Night Deep Midnight Slate) */
+        /* Adaptive Footer Theme (Day Forest Green vs Night Obsidian Espresso) */
         .site-footer {
             background-color: #1D332B;
             color: #FAF8F4;
         }
         html.night-mode .site-footer {
-            background-color: #0D1218;
-            color: #F0EDE6;
+            background-color: #0E0C0A;
+            color: #F5EFE6;
         }
 
         /* Fixed Lofi Scenic Backdrop (Visible on the left & right side margins behind #page-shell on md+) */
@@ -283,7 +284,7 @@
             width: 28px;
             height: 28px;
             border-radius: 9999px;
-            background: rgba(17, 23, 30, 0.78);
+            background: rgba(20, 17, 15, 0.78);
             backdrop-filter: blur(4px);
             color: #FAF8F4;
             display: flex;
@@ -319,10 +320,10 @@
             background-size: 6px 6px, 520px 520px;
         }
         html.night-mode body.plain-bg-mode {
-            background-color: #0D1218;
+            background-color: #0E0C0A;
             background-image:
-                radial-gradient(rgba(224, 221, 212, 0.05) 1px, transparent 0),
-                url("data:image/svg+xml,%3Csvg width='520' height='520' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 Q130 90 260 120 T520 120 M0 260 Q130 230 260 260 T520 260 M0 400 Q130 370 260 400 T520 400' fill='none' stroke='rgba(224,221,212,0.06)' stroke-width='1.2'/%3E%3C/svg%3E");
+                radial-gradient(rgba(237, 228, 214, 0.05) 1px, transparent 0),
+                url("data:image/svg+xml,%3Csvg width='520' height='520' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 Q130 90 260 120 T520 120 M0 260 Q130 230 260 260 T520 260 M0 400 Q130 370 260 400 T520 400' fill='none' stroke='rgba(237,228,214,0.06)' stroke-width='1.2'/%3E%3C/svg%3E");
         }
         body.plain-bg-mode #lofi-backdrop {
             opacity: 0 !important;
@@ -475,21 +476,21 @@
             transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 1.2s ease, border-color 1.2s ease, color 1.2s ease;
         }
         html.night-mode .volume-popover {
-            background-color: rgba(24, 32, 42, 0.96);
-            border-color: rgba(240, 237, 230, 0.2);
-            color: #F0EDE6;
+            background-color: rgba(30, 25, 22, 0.96);
+            border-color: rgba(245, 239, 230, 0.2);
+            color: #F5EFE6;
         }
         .volume-popover .volume-track-rail {
             background-color: rgba(250, 248, 244, 0.22);
         }
         html.night-mode .volume-popover .volume-track-rail {
-            background-color: rgba(240, 237, 230, 0.18);
+            background-color: rgba(245, 239, 230, 0.18);
         }
         .volume-popover .volume-track-thumb {
             background-color: #FAF8F4;
         }
         html.night-mode .volume-popover .volume-track-thumb {
-            background-color: #F0EDE6;
+            background-color: #F5EFE6;
         }
         /* Invisible bridge so moving cursor from button into popover never closes it */
         .volume-popover::after {
@@ -2255,22 +2256,18 @@
             // Narrowed horizontally so the sun & moon dip physically behind the mountain SVG (z-index: 3)
             function getParabolicBodyPosition(angle, geom) {
                 const { vw, vh, centerX, shellHalf, horizonY, peakY } = geom;
-                // Normalize angle cleanly to [0, 2*PI)
                 const twoPi = Math.PI * 2;
                 const norm = ((angle % twoPi) + twoPi) % twoPi;
 
                 const bodyRadius = 32;
                 const minHiddenX = shellHalf - bodyRadius;
                 const rawOuterX = vw * 0.5 - bodyRadius * 1.45;
-                // Keep outer horizon entry/exit tucked inside the visible side margin (~72% of margin width)
                 const maxOuterX = Math.max(minHiddenX + (rawOuterX - minHiddenX) * 0.72, minHiddenX + 20);
                 const sideSpan = maxOuterX - minHiddenX;
 
-                // Split the 2*PI cycle into:
-                // 1) Active sky pass across the side margins (~46.5% of cycle) with a brief natural twilight beat (~3.5% gap on each end)
                 const halfActiveSpan = Math.PI * 0.465;
-                const signedFromZenith = norm <= Math.PI ? norm : norm - twoPi; // [-PI, PI]
-                const activeProgress = Math.max(-1, Math.min(1, signedFromZenith / halfActiveSpan)); // -1 (left horizon) to +1 (right horizon)
+                const signedFromZenith = norm <= Math.PI ? norm : norm - twoPi;
+                const activeProgress = Math.max(-1, Math.min(1, signedFromZenith / halfActiveSpan));
 
                 const offsetFromCenter = activeProgress >= 0
                     ? minHiddenX + activeProgress * sideSpan
@@ -2278,12 +2275,11 @@
                 const x = centerX + offsetFromCenter;
 
                 const arcRise = horizonY - peakY;
-                const belowGroundY = vh + 80; // Travels all the way below the solid foreground terrain & viewport bottom
+                const belowGroundY = vh + 80;
                 const y = Math.abs(signedFromZenith) <= halfActiveSpan
                     ? peakY + arcRise * (activeProgress * activeProgress)
                     : belowGroundY;
 
-                // Keep 100% opacity until completely below the solid foreground terrain & viewport floor (y > vh + 40)
                 const distPastShell = Math.abs(offsetFromCenter) - minHiddenX;
                 const shellEdgeFade = Math.max(0, Math.min(1, distPastShell / 26));
                 const belowGroundFade = y < vh + 40 ? 1 : Math.max(0, Math.min(1, (belowGroundY - y) / 40));
@@ -2391,8 +2387,6 @@
                 }
 
                 if (isDesktopView) {
-                    // Continuous elevation mapped across the full 2*PI cycle so dusk & dawn keep evolving
-                    // smoothly even after the sun or moon sinks completely behind the mountains
                     const sunHeight = Math.cos(orbitAngle);
                     updateSkyAtmosphere(sunHeight);
                     if (!themeGlideAnim) {
