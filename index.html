@@ -89,9 +89,9 @@
             --sky-mid: #F4E8D1;
             --sky-horizon: #EACFA9;
             --twilight-glow: rgba(235, 134, 88, 0);
-            --ridge-far: #C8B8A2;
-            --ridge-mid: #A39887;
-            --ridge-near: #283A31;
+            --ridge-far: #C98A5B;
+            --ridge-mid: #A85D3B;
+            --ridge-near: #2B5429;
             --water-tint: rgba(232, 212, 184, 0.42);
             --star-opacity: 0;
         }
@@ -2136,15 +2136,16 @@
                 root.style.setProperty('--twilight-glow', `rgba(246, 144, 86, ${(twilight * 0.46).toFixed(3)})`);
 
                 const ridgeFar = [
-                    lerp(26, 200, dayWeight) + twilight * 28,
-                    lerp(38, 184, dayWeight) + twilight * 10,
-                    lerp(57, 162, dayWeight) + twilight * 14
+                    lerp(26, 201, dayWeight) + twilight * 28,
+                    lerp(38, 138, dayWeight) + twilight * 10,
+                    lerp(57, 91, dayWeight) + twilight * 14
                 ];
                 const ridgeMid = [
-                    lerp(19, 163, dayWeight) + twilight * 20,
-                    lerp(28, 152, dayWeight) + twilight * 5,
-                    lerp(43, 135, dayWeight) + twilight * 8
+                    lerp(19, 168, dayWeight) + twilight * 20,
+                    lerp(28, 93, dayWeight) + twilight * 5,
+                    lerp(43, 59, dayWeight) + twilight * 8
                 ];
+
                 const ridgeNear = [
                     lerp(12, 40, dayWeight) + twilight * 10,
                     lerp(21, 58, dayWeight),
