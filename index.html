@@ -77,13 +77,18 @@
 
     <style>
 
-        /* Sharp Evergreen Pointer & Floating Aspen Leaf Trail */
+    /* Sharp Evergreen Pointer & Floating Aspen Leaf Trail (Toggleable via Mouse Shake) */
         @media (hover: hover) and (pointer: fine) {
-            body {
+            body.aspen-cursor-active {
                 cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L21 13.5 L12.5 15.5 L8.5 23 Z' fill='%231D332B' stroke='%23FAF8F4' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
             }
 
-            a, button, [role="button"], [role="slider"], .cursor-pointer, .celestial-body {
+            body.aspen-cursor-active a,
+            body.aspen-cursor-active button,
+            body.aspen-cursor-active [role="button"],
+            body.aspen-cursor-active [role="slider"],
+            body.aspen-cursor-active .cursor-pointer,
+            body.aspen-cursor-active .celestial-body {
                 cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L21 13.5 L12.5 15.5 L8.5 23 Z' fill='%23C46848' stroke='%23FAF8F4' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
             }
 
@@ -2444,12 +2449,16 @@
             requestAnimationFrame(updateCelestialOrbit);
 
             // =========================================================
-            //FLOATING AUTUMN ASPEN LEAF CURSOR TRAIL
+            // FLOATING AUTUMN ASPEN LEAF CURSOR TRAIL
+            // (Shake mouse rapidly to toggle on / off)
             // =========================================================
             (function initAspenLeafTrail() {
                 const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
                 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 if (!isFinePointer || prefersReducedMotion) return;
+
+                let isLeafCursorEnabled = true;
+                document.body.classList.add('aspen-cursor-active');
 
                 const leafColors = [
                     '#C46848', // Terracotta
@@ -2462,11 +2471,17 @@
                 let lastSpawnY = -999;
                 let lastSpawnTime = 0;
 
+                // Shake detection state
+                let prevMouseX = null;
+                let lastDirX = 0;
+                let reversalTimestamps = [];
+                let lastToggleTime = 0;
+
                 function spawnAspenLeaf(x, y) {
                     const leaf = document.createElement('div');
                     leaf.className = 'aspen-leaf-particle no-print';
 
-                    const size = 10 + Math.random() * 6; // 10px–16px delicate leaf
+                    const size = 10 + Math.random() * 6;
                     const color = leafColors[Math.floor(Math.random() * leafColors.length)];
                     const rotStart = Math.round(Math.random() * 360);
                     const swayX = Math.round((Math.random() - 0.5) * 44);
@@ -2482,7 +2497,6 @@
                     leaf.style.setProperty('--fall-dur', `${fallDur}s`);
                     leaf.style.setProperty('--leaf-opacity', leafOpacity);
 
-                    // Quaking Aspen heart-ovate leaf SVG with delicate center vein
                     leaf.innerHTML = `
                         <svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M12 2C7.2 6.2 4.5 10.6 5.2 15.1C5.8 18.7 8.9 20.5 12 20.5C15.1 20.5 18.2 18.7 18.8 15.1C19.5 10.6 16.8 6.2 12 2Z" fill="${color}"/>
@@ -2496,9 +2510,38 @@
 
                 window.addEventListener('mousemove', (e) => {
                     const now = performance.now();
-                    const dist = Math.hypot(e.clientX - lastSpawnX, e.clientY - lastSpawnY);
 
-                    // Shed a leaf every ~42px of cursor travel (capped at ~18 leaves/sec)
+                    // 1. Detect rapid left-right mouse shake
+                    if (prevMouseX !== null) {
+                        const dx = e.clientX - prevMouseX;
+                        if (Math.abs(dx) >= 14) {
+                            const dirX = Math.sign(dx);
+                            if (lastDirX !== 0 && dirX !== lastDirX) {
+                                reversalTimestamps.push(now);
+                                reversalTimestamps = reversalTimestamps.filter(t => now - t < 550);
+
+                                if (reversalTimestamps.length >= 4 && now - lastToggleTime > 900) {
+                                    reversalTimestamps = [];
+                                    lastToggleTime = now;
+                                    isLeafCursorEnabled = !isLeafCursorEnabled;
+                                    document.body.classList.toggle('aspen-cursor-active', isLeafCursorEnabled);
+
+                                    if (!isLeafCursorEnabled) {
+                                        document.querySelectorAll('.aspen-leaf-particle').forEach(el => el.remove());
+                                    }
+                                    if (typeof showToast === 'function') {
+                                        showToast(isLeafCursorEnabled ? 'Aspen leaf cursor: ON' : 'Aspen leaf cursor: OFF');
+                                    }
+                                }
+                            }
+                            lastDirX = dirX;
+                        }
+                    }
+                    prevMouseX = e.clientX;
+
+                    // 2. Spawn falling aspen leaves when active
+                    if (!isLeafCursorEnabled) return;
+                    const dist = Math.hypot(e.clientX - lastSpawnX, e.clientY - lastSpawnY);
                     if (dist >= 42 && now - lastSpawnTime >= 55) {
                         lastSpawnX = e.clientX;
                         lastSpawnY = e.clientY;
