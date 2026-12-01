@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cole Prendeville — Portfolio</title>
+
+    <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Clean Sans), JetBrains Mono (Technical Meta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,600&family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Serif+Display:ital@0;1&family=Fira+Code:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;1,600&family=Silkscreen&family=Space+Grotesk:wght@500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FAF8F4',
+                        stonecream: '#F2EDE4',
+                        evergreen: '#1D332B',
+                        terracotta: '#C46848',
+                        ink: '#1E2421',
+                        mossgray: '#5A655E',
+                        sandborder: '#E2DDD2',
+                    },
+                    fontFamily: {
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Topographic Contour Background Pattern */
+.topo-pattern {
+            background-color: #EFECE3;
+            background-image:
+                radial-gradient(rgba(30, 36, 33, 0.045) 1px, transparent 0),
+                url("data:image/svg+xml,%3Csvg width='520' height='520' ... %3E");
+            background-size: 6px 6px, 520px 520px;
+            background-position: 0px 0px, 0px 0px;
+            will-change: background-position;
+        }
+
+        /* Editorial Card Hover Lift */
+        .editorial-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+        }
+        @media (hover: hover) {
+            .editorial-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 14px 30px -10px rgba(29, 51, 43, 0.08);
+                border-color: #C46848;
+            }
+        }
+
+        /* Continuous Photo Strip Carousel */
+        .carousel-viewport {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        .carousel-viewport:active {
+            cursor: grabbing;
+        }
+        .carousel-track {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            width: max-content;
+            will-change: transform;
+        }
+        .carousel-card {
+            flex-shrink: 0;
+            width: 210px;
+            height: 245px;
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+            background-color: #E7E0D3;
+        }
+        @media (min-width: 640px) {
+            .carousel-card {
+                width: 265px;
+                height: 305px;
+                border-radius: 0;
+            }
+        }
+        .carousel-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @media (hover: hover) {
+            .carousel-card:hover img {
+                transform: scale(1.04);
+            }
+        }
+
+        /* Hide horizontal scrollbars for mobile filter pill bar & mobile nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Sticky Floating Pill Header Transition */
+        #site-header {
+            transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #nav-pill-box {
+            transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.35s ease,
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease,
+                        padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #nav-active-pill {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.25s ease;
+        }
+
+        /* Print / Save Resume PDF Optimization */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #1E2421 !important;
+            }
+            #page-shell {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .topo-pattern {
+                background-image: none !important;
+                background-color: #FFFFFF !important;
+            }
+            section {
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+                break-inside: avoid;
+            }
+            .editorial-card {
+                box-shadow: none !important;
+                border: 1px solid #D1D5DB !important;
+                break-inside: avoid;
+            }
+        }
+
+        /* Subtle ambient pulse when Bunkhouse card is docked & actively playing */
+        @keyframes bunkhouseMusicPulse {
+            0%, 100% {
+                box-shadow: 0 18px 40px -14px rgba(29, 51, 43, 0.45), 0 0 0 0 rgba(196, 109, 78, 0.35);
+            }
+            50% {
+                box-shadow: 0 22px 48px -12px rgba(29, 51, 43, 0.6), 0 0 0 8px rgba(196, 109, 78, 0);
+            }
+        }
+        .bunkhouse-playing-pulse {
+            animation: bunkhouseMusicPulse 2.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="topo-pattern text-ink font-sans antialiased selection:bg-evergreen selection:text-alabaster overflow-x-hidden">
+
+    <!-- Toast Notification Banner (Replaces alert()) -->
+    <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-4 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-evergreen text-alabaster px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl shadow-xl border border-sandborder/20 flex items-center justify-center sm:justify-start gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-terracotta shrink-0"></span>
+            <span id="toast-message" class="text-xs sm:text-sm font-medium">Copied to clipboard</span>
+        </div>
+    </div>
+
+
+    <!-- Centered Desktop Shell (70% width on lg+, full width on mobile/tablet) -->
+    <div id="page-shell" class="w-full lg:w-[70%] lg:min-w-[760px] lg:max-w-[1060px] mx-auto bg-alabaster lg:border-x lg:border-sandborder/90 lg:shadow-[0_24px_70px_-20px_rgba(29,51,43,0.16)] min-h-screen relative">
+
+        <!-- Sticky Top Navigation Bar (Morphs into floating rounded pill on scroll) -->
+        <header id="site-header" class="sticky top-0 z-40 w-full no-print">
+            <div id="nav-pill-box" class="w-full mx-auto bg-alabaster/90 backdrop-blur-md border-b border-sandborder px-4 sm:px-6 lg:px-8">
+                <div class="max-w-5xl mx-auto h-16 flex items-center justify-between gap-2">
+                    <!-- Left Monogram & Name -->
+                    <a href="#top" id="brand-link" class="flex items-center gap-3 group min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-evergreen text-alabaster font-serif font-semibold text-sm flex items-center justify-center tracking-wider group-hover:bg-terracotta transition-colors shrink-0">
+                            CP
+                        </span>
+                        <div class="truncate">
+                            <span id="roulette-name" class="font-serif font-medium text-evergreen text-base tracking-tight block leading-none truncate">Cole Prendeville</span>
+                            <span class="font-mono text-[10px] text-mossgray tracking-wider uppercase block mt-0.5 truncate">CS &amp; Web Design Eng.</span>
+                        </div>
+                    </a>
+
+                    <!-- Center Navigation Links with Sliding Highlight Pill -->
+                    <nav id="primary-nav" aria-label="Primary Navigation" class="hidden md:flex items-center relative p-1 rounded-xl">
+                        <span id="nav-active-pill" aria-hidden="true" class="absolute left-0 top-1 bottom-1 rounded-xl bg-evergreen shadow-sm opacity-0 pointer-events-none"></span>
+                        <a href="#about" data-section="about" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-sm font-medium text-mossgray hover:text-evergreen transition-colors">About</a>
+                        <a href="#skills" data-section="skills" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-sm font-medium text-mossgray hover:text-evergreen transition-colors">Skills</a>
+                        <a href="#experience" data-section="experience" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-sm font-medium text-mossgray hover:text-evergreen transition-colors">Experience</a>
+                        <a href="#interests" data-section="interests" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-sm font-medium text-mossgray hover:text-evergreen transition-colors">Beyond</a>
+                    </nav>
+
+                    <!-- Right Resume PDF Trigger -->
+                    <div class="flex items-center gap-2.5 shrink-0">
+<a href="Cole-Prendeville-Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-stonecream hover:bg-evergreen text-evergreen hover:text-alabaster border border-sandborder text-xs font-medium transition-all duration-200 cursor-pointer" title="Open Resume PDF">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span>Save Resume PDF</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section: Full-Bleed Top Banner Image with Blended Gradient Overlay -->
+        <section id="top" class="relative w-full overflow-hidden border-b border-sandborder bg-evergreen">
+            <!-- Full-Width Background Image -->
+            <img src="IMG_5488.jpg"
+                 onerror="this.onerror=null; this.src='https://placehold.co/1800x900/1D332B/FAF8F4?text=Cole+Prendeville';"
+                 alt="Rocky Mountain autumn aspens and alpine valley banner"
+                 class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]" />
+
+          <!-- Multi-Stop Directional Gradient Overlay for High-Contrast Editorial Readability -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#14231D]/95 via-[#182B24]/75 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#14231D]/85 via-transparent to-[#14231D]/25"></div>
+            <!-- Hero Foreground Content -->
+            <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+                <div class="max-w-2xl">
+
+                    <!-- Orange Display Headline -->
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-terracotta tracking-tight leading-[1.08] mb-5">
+                        Human-Centered AI & <br> Interface Engineering
+                    </h1>
+                    <!-- Display Headline -->
+                    <h1 id="hero-roulette-name" class="inline-block font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-alabaster tracking-tight leading-[1.08] mb-5 cursor-default">
+                        Cole Prendeville
+                    </h1>
+
+                    <!-- Short Editorial Bio -->
+                    <p class="text-sm sm:text-base text-alabaster/80 leading-relaxed max-w-xl">
+                        Computer Science &amp; Web Design senior at <span class="text-alabaster font-semibold">Santa Clara University</span>. I build intuitive digital products by blending <span class="text-alabaster font-semibold">human-centered UI/UX design</span>, scalable data architecture, and applied AI.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 01: About Me & Continuous Full-Width Photo Strip -->
+        <section id="about" class="pt-14 sm:pt-20 pb-0 border-t border-sandborder bg-alabaster/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    <!-- Section Header -->
+                    <div class="lg:col-span-4">
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-2">01 / About Me</span>
+                        <h2 class="font-serif text-3xl font-medium text-evergreen tracking-tight">Engineering with an Artist’s Eye</h2>
+                    </div>
+
+                    <!-- Editorial Narrative -->
+                    <div class="lg:col-span-8 space-y-5 text-base text-mossgray leading-relaxed">
+                        <p>
+                            I’m a Senior at <strong class="font-semibold text-ink">Santa Clara University</strong> pursuing a B.S. in Computer Science (Web Design &amp; Engineering) alongside a minor in <strong class="font-semibold text-ink">Studio Art</strong>. Combining systems engineering with visual composition lets me build software that isn’t just technically sound, but intuitive and clear.
+                        </p>
+                        <p>
+                            Whether architecting unified enterprise data models for AI onboarding pipelines, refining LLM prompts to cut API overhead, or producing music and exploring the world, I thrive where analytical structure meets creative craft.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Continuous Full-Section-Width Photo Carousel directly below bio -->
+            <div class="mt-8 sm:mt-10 w-full">
+                <div class="carousel-viewport" id="photo-carousel" aria-label="Continuous photo gallery of Cole Prendeville">
+                    <div class="carousel-track" id="carousel-track"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 02: Technical Skills & Architecture -->
+        <section id="skills" class="py-12 sm:py-16 lg:py-24 border-t border-sandborder bg-stonecream/60">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-12">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-1.5 sm:mb-2">02 / Capabilities</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-evergreen tracking-tight">Skills &amp; Architecture</h2>
+                    </div>
+
+                    <!-- Interactive Category Filter Pills (Horizontal touch scroll on phones) -->
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 no-print" role="group" aria-label="Filter skills by category">
+                        <button data-filter="all" class="skill-filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium bg-evergreen text-alabaster transition-colors cursor-pointer">All</button>
+                        <button data-filter="tech" class="skill-filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium bg-alabaster text-mossgray border border-sandborder hover:border-evergreen transition-colors cursor-pointer">Technical &amp; AI</button>
+                        <button data-filter="general" class="skill-filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium bg-alabaster text-mossgray border border-sandborder hover:border-evergreen transition-colors cursor-pointer">Core &amp; Operations</button>
+                    </div>
+                </div>
+
+                <!-- 6 Skill Cards Grid (First 3 visible on mobile, remaining 3 toggled via View More) -->
+                <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- AI & Data Engineering Card -->
+                    <div data-category="tech" class="skill-card editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-evergreen mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">AI &amp; Data Engineering</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Designing structured data models, evaluating LLM outputs, and automating enterprise workflows.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Databases</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">LLM Integration &amp; Evaluation</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Automation</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Anthropic (Claude)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">OpenAI</span>
+                        </div>
+                    </div>
+
+                    <!-- Front-End Design Card -->
+                    <div data-category="tech" class="skill-card editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-terracotta mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">Front-End Design</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Crafting intuitive user interfaces backed by wireframing, usability testing, and heuristic evaluation.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">UI/UX</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Heuristic Evaluation</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Wireframe</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">HTML</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">WordPress</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">C-Panel</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Intercom</span>
+                        </div>
+                    </div>
+
+                    <!-- Computer Programming Card -->
+                    <div data-category="tech" class="skill-card editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-evergreen mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">Computer Programming</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Systems languages, web runtimes, networked protocols, and automated end-to-end testing.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Python</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">TypeScript</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Java</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">C / C++</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Node.js</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Playwright</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Computer Networks</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">JSON</span>
+                        </div>
+                    </div>
+
+                    <!-- Office & Productivity Tools Card (Collapsed behind View More on mobile) -->
+                    <div data-category="general" class="skill-card skill-extra max-md:hidden editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-terracotta mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">Office &amp; Productivity Tools</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Enterprise CRM platforms, version control, creative suites, and everyday office documentation tools.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Salesforce</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">GitHub</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Eclipse</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Adobe</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">PowerPoint</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Excel</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Google Sheets</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Slack</span>
+                        </div>
+                    </div>
+
+                    <!-- Problem-Solving & Advanced Math Card (Collapsed behind View More on mobile) -->
+                    <div data-category="general" class="skill-card skill-extra max-md:hidden editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-evergreen mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">Problem-Solving &amp; Advanced Math</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Analytical modeling, quantitative reasoning, and mathematical foundations for engineering systems.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Calculus</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Differential Equations</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Probability &amp; Statistics</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Analytical Problem-Solving</span>
+                        </div>
+                    </div>
+
+                    <!-- Communication & Client Relations Card (Collapsed behind View More on mobile) -->
+                    <div data-category="general" class="skill-card skill-extra max-md:hidden editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-terracotta mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">Communication</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Stakeholder alignment, live customer support operations, and technical team collaboration.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Public Speaking</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Customer Interactions</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Intercom Support</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Dev Team Communications</span>
+                        </div>
+                    </div>
+                </div>
+
+               <!-- Mobile View More Dropdown Button for Skills (< 768px) -->
+                <div id="skills-more-wrap" class="mt-5 md:hidden no-print">
+                    <button id="skills-more-btn" type="button" aria-expanded="false" class="w-full py-3.5 px-4 rounded-xl bg-alabaster active:bg-stonecream text-evergreen border border-sandborder text-xs font-medium flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer">
+                        <span id="skills-more-label">View More Skills (3)</span>
+                        <svg id="skills-more-icon" class="w-4 h-4 text-terracotta transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="mt-6 flex items-center justify-end no-print">
+                    <button id="shuffle-skills-btn" type="button" aria-label="Shuffle skill cards" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider text-evergreen bg-alabaster hover:bg-terracotta hover:text-alabaster border border-sandborder hover:border-terracotta transition-all duration-200 shadow-sm active:scale-95 cursor-pointer">
+                        <svg class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </svg>
+                        <span>Shuffle</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 03: Experience Timeline -->
+        <section id="experience" class="py-12 sm:py-16 lg:py-24 border-t border-sandborder bg-alabaster">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-14">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-1.5 sm:mb-2">03 / Career Track</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-evergreen tracking-tight">Experience</h2>
+                    </div>
+
+                    <!-- Filter Toggle: All Roles vs Tech & Design Only -->
+                    <div class="inline-flex self-start md:self-auto items-center p-1 rounded-xl bg-stonecream border border-sandborder no-print">
+                        <button id="exp-all-btn" onclick="filterExperience('all')" class="px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium bg-evergreen text-alabaster transition-colors cursor-pointer">All Roles (5)</button>
+                        <button id="exp-tech-btn" onclick="filterExperience('tech')" class="px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium text-mossgray hover:text-evergreen transition-colors cursor-pointer">Tech &amp; Design</button>
+                    </div>
+                </div>
+
+                <!-- Experience Cards Container -->
+                <div class="space-y-4 sm:space-y-6">
+                    <!-- Role 1: Qualcomm -->
+                    <article data-role-type="tech" class="exp-item editorial-card p-5 sm:p-8 rounded-2xl bg-stonecream/50 border border-sandborder relative">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 sm:mb-5">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1">
+                                    <h3 class="font-serif text-lg sm:text-2xl font-medium text-evergreen">IT Intern / AI &amp; Data Solutions</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta font-mono text-[10px] sm:text-[11px] font-medium">Enterprise AI</span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-semibold text-ink">Qualcomm <span class="font-normal text-mossgray">&bull; San Diego, CA</span></p>
+                            </div>
+                            <span class="font-mono text-[11px] sm:text-xs text-evergreen bg-alabaster px-3 py-1.5 rounded-lg border border-sandborder self-start">
+                                June 2026 &ndash; September 2026
+                            </span>
+                        </div>
+
+                        <ul class="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-mossgray leading-relaxed mb-5 sm:mb-6">
+                            <li class="flex items-start gap-2.5 sm:gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-2 shrink-0"></span>
+                                <span>Led product data discovery &amp; classification across multiple business units to lay the technical foundation for an AI-driven customer onboarding redesign, defining classification rules and a unified data model to replace a fragmented, multi-system process &mdash; <strong class="font-semibold text-ink">projected to reduce customer onboarding time by more than 80%</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 sm:gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-2 shrink-0"></span>
+                                <span>Collaborated cross-functionally with legal, compliance, sales, and IT teams to redesign processes and data models.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 sm:gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-2 shrink-0"></span>
+                                <span>Effectively used AI (<strong class="font-semibold text-ink">Claude Opus</strong>) to create documentation across <strong class="font-semibold text-ink">240 Salesforce objects</strong>, reducing technical debt and providing a clear framework for future AI enablement.</span>
+                            </li>
+                        </ul>
+
+                        <!-- Highlight Metric Badges -->
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-3.5 sm:pt-4 border-t border-sandborder">
+                            <span class="px-2.5 py-1 rounded-lg bg-evergreen text-alabaster font-mono text-[11px] sm:text-xs">&gt;80% Onboarding Time Reduction</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-sandborder font-mono text-[11px] sm:text-xs text-evergreen">240 Salesforce Objects Documented</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-sandborder font-mono text-[11px] sm:text-xs text-mossgray">Claude Opus &amp; Data Modeling</span>
+                        </div>
+                    </article>
+
+                    <!-- Role 2: FastTrack CEO -->
+                    <article data-role-type="tech" class="exp-item editorial-card p-5 sm:p-8 rounded-2xl bg-stonecream/50 border border-sandborder">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 sm:mb-5">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1">
+                                    <h3 class="font-serif text-lg sm:text-2xl font-medium text-evergreen">UI/UX Designer / Frontend Developer / Consultant / Prompt Engineer</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-evergreen/10 text-evergreen font-mono text-[10px] sm:text-[11px] font-medium">Product &amp; AI</span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-semibold text-ink">FastTrack CEO <span class="font-normal text-mossgray">&bull; Cleveland, OH</span></p>
+                            </div>
+                            <span class="font-mono text-[11px] sm:text-xs text-evergreen bg-alabaster px-3 py-1.5 rounded-lg border border-sandborder self-start">
+                                April 2025 &ndash; May 2026
+                            </span>
+                        </div>
+
+                        <ul class="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-mossgray leading-relaxed mb-5 sm:mb-6">
+                            <li class="flex items-start gap-2.5 sm:gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-evergreen mt-2 shrink-0"></span>
+                                <span>Designed intuitive digital interfaces for multiple clients, collaborating across international teams to align design and strategy with stakeholder goals.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 sm:gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-evergreen mt-2 shrink-0"></span>
+                                <span>Optimized backend prompts for an <strong class="font-semibold text-ink">AI Medical Start-up</strong>, reducing API-related workloads and improving performance.</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-3.5 sm:pt-4 border-t border-sandborder">
+                            <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-sandborder font-mono text-[11px] sm:text-xs text-evergreen">UI/UX &amp; Frontend Architecture</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-sandborder font-mono text-[11px] sm:text-xs text-evergreen">AI Medical Startup Prompt Optimization</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-sandborder font-mono text-[11px] sm:text-xs text-mossgray">International Client Strategy</span>
+                        </div>
+                    </article>
+
+                    <!-- Compact 3-Column Row for Hospitality Roles (collapsed behind View More on mobile) -->
+                    <div id="hospitality-grid" class="grid max-md:hidden grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+                        <!-- Role 3: Mount Vernon Canyon Club -->
+                        <article data-role-type="hospitality" class="exp-item editorial-card p-4 sm:p-5 rounded-2xl bg-alabaster border border-sandborder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-stonecream border border-sandborder font-mono text-[10px] text-mossgray">Hospitality</span>
+                                    <span class="font-mono text-[11px] text-mossgray">Golden, CO</span>
+                                </div>
+                                <h3 class="font-serif text-base sm:text-lg font-medium text-evergreen leading-snug mb-1">Server / Barback / Wedding Server</h3>
+                                <p class="text-xs font-semibold text-ink mb-2.5">Mount Vernon Canyon Club</p>
+                                <p class="text-xs text-mossgray leading-relaxed">
+                                    Delivered attentive member dining, bar, and private banquet service across high-volume events and weddings.
+                                </p>
+                            </div>
+                            <div class="mt-3.5 sm:mt-4 pt-2.5 sm:pt-3 border-t border-sandborder/80">
+                                <span class="font-mono text-[11px] text-mossgray">May 2022 &ndash; Sep 2025</span>
+                            </div>
+                        </article>
+
+                        <!-- Role 4: Chart House -->
+                        <article data-role-type="hospitality" class="exp-item editorial-card p-4 sm:p-5 rounded-2xl bg-alabaster border border-sandborder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-stonecream border border-sandborder font-mono text-[10px] text-mossgray">Hospitality</span>
+                                    <span class="font-mono text-[11px] text-mossgray">Golden, CO</span>
+                                </div>
+                                <h3 class="font-serif text-base sm:text-lg font-medium text-evergreen leading-snug mb-1">Busser</h3>
+                                <p class="text-xs font-semibold text-ink mb-2.5">Chart House</p>
+                                <p class="text-xs text-mossgray leading-relaxed">
+                                    Supported fast-paced dining room operations, table resets, and front-of-house coordination during peak service.
+                                </p>
+                            </div>
+                            <div class="mt-3.5 sm:mt-4 pt-2.5 sm:pt-3 border-t border-sandborder/80">
+                                <span class="font-mono text-[11px] text-mossgray">Apr 2021 &ndash; May 2022</span>
+                            </div>
+                        </article>
+
+                        <!-- Role 5: Vice - Kitchen, Wine, Whiskey -->
+                        <article data-role-type="hospitality" class="exp-item editorial-card p-4 sm:p-5 rounded-2xl bg-alabaster border border-sandborder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-stonecream border border-sandborder font-mono text-[10px] text-mossgray">Culinary Ops</span>
+                                    <span class="font-mono text-[11px] text-mossgray">Golden, CO</span>
+                                </div>
+                                <h3 class="font-serif text-base sm:text-lg font-medium text-evergreen leading-snug mb-1">Dishwasher &amp; Kitchen Hand</h3>
+                                <p class="text-xs font-semibold text-ink mb-2.5">Vice &ndash; Kitchen, Wine, Whiskey</p>
+                                <p class="text-xs text-mossgray leading-relaxed">
+                                    Maintained back-of-house readiness, dishware sanitation, and prep support throughout evening dinner shifts.
+                                </p>
+                            </div>
+                            <div class="mt-3.5 sm:mt-4 pt-2.5 sm:pt-3 border-t border-sandborder/80">
+                                <span class="font-mono text-[11px] text-mossgray">Aug 2019 &ndash; Apr 2021</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Mobile View More Dropdown Button for Experience (< 768px) -->
+                    <div id="exp-more-wrap" class="md:hidden no-print">
+                        <button id="exp-more-btn" type="button" aria-expanded="false" class="w-full py-3.5 px-4 rounded-xl bg-stonecream/80 active:bg-stonecream text-evergreen border border-sandborder text-xs font-medium flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer">
+                            <span id="exp-more-label">View More Experience (3)</span>
+                            <svg id="exp-more-icon" class="w-4 h-4 text-terracotta transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 04: Beyond the Workplace (Activities & Interests) -->
+        <section id="interests" class="py-12 sm:py-16 lg:py-24 border-t border-sandborder bg-stonecream/50">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+                <div class="mb-7 sm:mb-10">
+                    <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-1.5 sm:mb-2">04 / Activities &amp; Interests</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-medium text-evergreen tracking-tight">Beyond the Workplace</h2>
+                </div>
+
+                <!-- Side-by-side on md+, stacked comfortably on mobile -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <!-- Music Card -->
+                <div id="bunkhouse-music-card" class="editorial-card flex flex-col p-5 sm:p-7 rounded-2xl bg-alabaster border border-sandborder transition-all duration-700">
+                <div class="flex items-center gap-3.5 mb-3.5 sm:mb-4">
+                            <span id="bunkhouse-icon-box" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-evergreen text-alabaster flex items-center justify-center shrink-0 transition-colors duration-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <h3 id="bunkhouse-title" class="font-serif text-lg sm:text-xl font-medium text-evergreen transition-colors duration-700">Music &amp; Audio Production</h3>
+                                <span id="bunkhouse-subtitle" class="font-mono text-[11px] sm:text-xs text-terracotta block">Artist for Bunkhouse on Spotify</span>
+                            </div>
+                        </div>
+
+                        <p id="bunkhouse-desc" class="text-xs sm:text-sm text-mossgray leading-relaxed mb-4 sm:mb-5 transition-colors duration-700">
+                            Active recording artist, sound engineer, and creative director handling digital marketing, social media campaigns, and video editing for <a id="bunkhouse-link" href="https://open.spotify.com/artist/5lIR6ER74KlAIojrQy10cz?si=cXRe8LpvSxmmcxpDpBPIsg" target="_blank" rel="noopener noreferrer" class="text-evergreen font-medium underline decoration-terracotta underline-offset-4 hover:text-terracotta transition-colors">Bunkhouse</a>.
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="bunkhouse-tag px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink transition-colors duration-700">Sound Engineering</span>
+                            <span class="bunkhouse-tag px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink transition-colors duration-700">Video Editing</span>
+                            <span class="bunkhouse-tag px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink transition-colors duration-700">Digital Marketing</span>
+                            <span class="bunkhouse-tag px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink transition-colors duration-700">Social Media</span>
+                        </div>
+
+                        <!-- Bottom-Center Dock Target inside Bunkhouse Card -->
+                        <div id="bunkhouse-player-dock" class="mt-auto pt-5 min-h-[56px] flex items-center justify-center"></div>
+                    </div>
+
+                    <!-- Outdoor Activity Card -->
+                    <div class="editorial-card p-5 sm:p-7 rounded-2xl bg-alabaster border border-sandborder transition-all duration-700">
+                        <div class="flex items-center gap-3.5 mb-3.5 sm:mb-4">
+                            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-terracotta text-alabaster flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l6-9 4 5 4-7 4 11H3z"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen">Outdoor Activity</h3>
+                                <span class="font-mono text-[11px] sm:text-xs text-mossgray">Colorado Front Range &amp; California Coast</span>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-mossgray leading-relaxed mb-4 sm:mb-5">
+                            Raised in Golden, Colorado with a lifelong passion for the Outdoors: Camping, Hiking, Skiing, and Rock Climbing have always been my life.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Hiking</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Camping</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Skiing</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Rock Climbing</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Soccer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer & Contact Bar -->
+        <footer class="bg-evergreen text-alabaster py-12 sm:py-16 border-t border-sandborder">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-7 sm:gap-8 pb-8 sm:pb-10 border-b border-alabaster/15">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-2">Get in Touch</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-medium tracking-tight">Ready to design something special?</h2>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 no-print">
+                        <button onclick="copyToClipboard('coleprendeville@gmail.com', 'Email copied: coleprendeville@gmail.com')" class="px-5 py-3.5 sm:py-3 rounded-xl bg-terracotta hover:bg-[#b55b3c] active:scale-[0.99] text-alabaster font-medium text-xs sm:text-sm transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <span>coleprendeville@gmail.com</span>
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                        </button>
+
+                        <a href="https://www.linkedin.com/in/cole-prendeville-5420171b5/" target="_blank" rel="noopener noreferrer" class="px-4 py-3.5 sm:py-3 rounded-xl bg-alabaster/10 hover:bg-alabaster/20 active:scale-[0.99] text-alabaster border border-alabaster/20 text-xs sm:text-sm font-medium transition-colors text-center">
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-alabaster/60 font-mono text-center sm:text-left">
+                    <span>&copy; 2026 Cole Prendeville. All rights reserved.</span>
+                    <span>Santa Clara University &bull; Class of 2027</span>
+                </div>
+            </div>
+ </footer>
+
+        <!-- Floating MP3 Mini-Player (Floats in bottom-right of center column, docks into Bunkhouse card on scroll) -->
+        <div id="floating-player-anchor" class="sticky bottom-4 sm:bottom-5 z-40 pointer-events-none flex justify-end px-4 sm:px-6 pb-4 -mt-14 min-h-[56px] no-print">
+            <div id="music-widget" class="pointer-events-auto flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-evergreen/95 backdrop-blur-md text-alabaster border border-sandborder/25 shadow-[0_12px_32px_-8px_rgba(29,51,43,0.45)] transition-all duration-700">
+                <!-- Play / Pause & Song Title -->
+                <button id="music-play-toggle" type="button" title="Play / Pause Bunkhouse" class="flex items-center gap-2 pl-1 pr-1 py-0.5 rounded-full hover:bg-alabaster/10 transition-colors cursor-pointer">
+                    <span id="music-status-dot" class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+                    <span id="music-track-label" class="font-mono text-[11px] tracking-tight text-alabaster/95 max-w-[125px] truncate">Bunkhouse</span>
+                </button>
+
+                <!-- Next Track Skip Button -->
+                <button id="music-next-btn" type="button" aria-label="Next song" title="Next song" class="w-6 h-6 rounded-full hover:bg-alabaster/15 text-alabaster/80 hover:text-alabaster flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                        <line x1="19" y1="5" x2="19" y2="19"></line>
+                    </svg>
+                </button>
+
+                <!-- Mute Button (Shows Sad Face When Muted) -->
+                <button id="music-mute-btn" type="button" aria-pressed="false" aria-label="Mute music" title="Mute music" class="w-7 h-7 rounded-full bg-alabaster/10 hover:bg-terracotta text-alabaster flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer shrink-0">
+                    <!-- Speaker Icon (Unmuted State) -->
+                    <svg id="music-speaker-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <!-- Sad Face (Muted State) -->
+                    <span id="music-sad-face" class="hidden text-sm leading-none select-none" aria-hidden="true">😢</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Photo Gallery Items for Continuous Carousel
+        const galleryItems = [
+            {
+                url: "DSC00263.jpeg",
+                alt: "Cole outdoors wearing a camo jacket and cap"
+            },
+            {
+                url: "IMG_0249.jpg",
+                alt: "Cole holding up a freshly caught bass by the lake"
+            },
+            {
+                url: "IMG_0917.jpeg",
+                alt: "Cole posing beside Balanced Rock in Arches National Park"
+            },
+            {
+                url: "IMG_0947.jpeg",
+                alt: "Cole smiling in front of steep mountain canyon peaks"
+            },
+            {
+                url: "IMG_1389.jpeg",
+                alt: "Celebrating a 21st birthday with homemade cake and candles"
+            },
+            {
+                url: "IMG_1409.jpeg",
+                alt: "Standing on green rolling hills overlooking the valley"
+            },
+            {
+                url: "IMG_1886.jpeg",
+                alt: "Cole holding a tabby kitten"
+            },
+            {
+                url: "IMG_5518.jpg",
+                alt: "Cole standing beside an alpine lake beneath rocky cliffs"
+            },
+            {
+                url: "IMG_8912.jpg",
+                alt: "Throwback childhood photo singing into microphones"
+            }
+        ];
+
+        // Continuous Smooth Carousel State with Momentum Inertia
+        const carouselState = {
+                    x: 0,
+                    velocity: 0,
+                    dragVelocity: 0,
+                    baseSpeed: 0.55,
+                    direction: -1, // -1 = drifting left, 1 = drifting right
+                    isDragging: false,
+                    isHovering: false,
+                    startX: 0,
+                    lastPointerX: 0,
+                    lastPointerTime: 0,
+                    lastFrameTime: performance.now(),
+                    loopWidth: 0
+                };
+
+        /**
+         * Build continuous looping photo strip inside #carousel-track
+         */
+        function buildCarousel() {
+            const track = document.getElementById('carousel-track');
+            if (!track) return;
+
+            // Duplicate items 3x for seamless infinite horizontal wrapping
+            const items = [...galleryItems, ...galleryItems, ...galleryItems];
+            track.innerHTML = '';
+
+            items.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'carousel-card';
+
+                const img = document.createElement('img');
+                img.src = item.url;
+                img.alt = item.alt;
+                img.loading = idx < 10 ? 'eager' : 'lazy';
+                img.draggable = false;
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.src = `https://placehold.co/400x500/E7E0D3/1D332B?text=${encodeURIComponent(item.url)}`;
+                };
+
+                card.appendChild(img);
+                track.appendChild(card);
+            });
+
+            updateCarouselLoopWidth();
+        }
+
+        function updateCarouselLoopWidth() {
+            const track = document.getElementById('carousel-track');
+            if (!track) return;
+            carouselState.loopWidth = track.scrollWidth / 3;
+        }
+
+        /**
+         * Continuous requestAnimationFrame loop with organic momentum inertia
+         */
+function animateCarousel(now = performance.now()) {
+            const dtFactor = Math.min((now - carouselState.lastFrameTime) / 16.667, 2.5);
+            carouselState.lastFrameTime = now;
+
+            const track = document.getElementById('carousel-track');
+            if (track && carouselState.loopWidth > 0) {
+                if (!carouselState.isDragging) {
+                    // Target cruise speed (0 while hovered, otherwise baseSpeed in active direction)
+                    const targetSpeed = carouselState.isHovering ? 0 : carouselState.baseSpeed * carouselState.direction;
+
+                    // Blend flick velocity smoothly into cruise speed (prevents the dead-stop pause)
+                    carouselState.x += (targetSpeed - carouselState.velocity) * dtFactor;
+
+                    // Smooth exponential friction decay
+                    carouselState.velocity *= Math.pow(0.93, dtFactor);
+                    if (Math.abs(carouselState.velocity) < 0.01) {
+                        carouselState.velocity = 0;
+                    }
+                }
+
+                // Keep position anchored in the middle set [-2 * loopWidth, -loopWidth) so wrapping never flashes
+                while (carouselState.x <= -carouselState.loopWidth * 2) {
+                    carouselState.x += carouselState.loopWidth;
+                    if (carouselState.isDragging) carouselState.startX += carouselState.loopWidth;
+                }
+                while (carouselState.x > -carouselState.loopWidth) {
+                    carouselState.x -= carouselState.loopWidth;
+                    if (carouselState.isDragging) carouselState.startX -= carouselState.loopWidth;
+                }
+
+                track.style.transform = `translate3d(${carouselState.x}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateCarousel);
+        }
+
+        /**
+         * Pointer drag & flick momentum handlers for desktop & touch
+         */
+        function initCarouselInteractions() {
+            const viewport = document.getElementById('photo-carousel');
+            if (!viewport) return;
+
+            const onPointerDown = (clientX) => {
+                carouselState.isDragging = true;
+                carouselState.startX = clientX - carouselState.x;
+                carouselState.lastPointerX = clientX;
+                carouselState.lastPointerTime = performance.now();
+                carouselState.dragVelocity = 0;
+            };
+
+            const onPointerMove = (clientX) => {
+                if (!carouselState.isDragging) return;
+                const now = performance.now();
+                const dt = Math.max(now - carouselState.lastPointerTime, 1);
+                const dx = clientX - carouselState.lastPointerX;
+
+                // Track instantaneous velocity in px per ~16.6ms frame
+                const instantVel = (-dx / dt) * 16.67;
+                carouselState.dragVelocity = carouselState.dragVelocity * 0.4 + instantVel * 0.6;
+
+                carouselState.x = clientX - carouselState.startX;
+                carouselState.lastPointerX = clientX;
+                carouselState.lastPointerTime = now;
+            };
+
+            const onPointerUp = () => {
+                if (!carouselState.isDragging) return;
+                carouselState.isDragging = false;
+
+                const timeSinceMove = performance.now() - carouselState.lastPointerTime;
+                if (timeSinceMove < 80) {
+                    carouselState.velocity = Math.max(-24, Math.min(24, carouselState.dragVelocity));
+
+                    if (carouselState.velocity < -0.5) {
+                        carouselState.direction = 1;  // Flicked right -> keep drifting right
+                    } else if (carouselState.velocity > 0.5) {
+                        carouselState.direction = -1; // Flicked left -> keep drifting left
+                    }
+                } else {
+                    carouselState.velocity = 0;
+                }
+            };
+
+            // Mouse events
+            viewport.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                onPointerDown(e.clientX);
+            });
+            window.addEventListener('mousemove', (e) => onPointerMove(e.clientX));
+            window.addEventListener('mouseup', onPointerUp);
+
+            // Touch events
+            viewport.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    onPointerDown(e.touches[0].clientX);
+                }
+            }, { passive: true });
+            viewport.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) {
+                    onPointerMove(e.touches[0].clientX);
+                }
+            }, { passive: true });
+            viewport.addEventListener('touchend', onPointerUp);
+            viewport.addEventListener('touchcancel', onPointerUp);
+
+            window.addEventListener('resize', updateCarouselLoopWidth);
+        }
+
+        /**
+         * Floating Rounded Pill Header & Sliding Evergreen Section Highlight
+         */
+        function initNavEffects() {
+            const header = document.getElementById('site-header');
+            const pillBox = document.getElementById('nav-pill-box');
+            const nav = document.getElementById('primary-nav');
+            const activePill = document.getElementById('nav-active-pill');
+            const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+            const sections = ['about', 'skills', 'experience', 'interests']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+
+            let currentActiveId = null;
+
+            function updateActiveHighlight(sectionId) {
+                if (!nav || !activePill) return;
+                const targetLink = navLinks.find(link => link.dataset.section === sectionId);
+
+                navLinks.forEach(link => {
+                    if (link.dataset.section === sectionId) {
+                        link.classList.remove('text-mossgray', 'hover:text-evergreen');
+                        link.classList.add('text-alabaster');
+                    } else {
+                        link.classList.remove('text-alabaster');
+                        link.classList.add('text-mossgray', 'hover:text-evergreen');
+                    }
+                });
+
+                if (!targetLink) {
+                    activePill.style.opacity = '0';
+                    currentActiveId = null;
+                    return;
+                }
+
+                activePill.style.width = `${targetLink.offsetWidth}px`;
+                activePill.style.transform = `translateX(${targetLink.offsetLeft}px)`;
+                activePill.style.opacity = '1';
+                currentActiveId = sectionId;
+            }
+
+            function onScroll() {
+                const scrollY = window.scrollY;
+
+                // Morph header into floating rounded pill when scrolled away from top
+                if (header && pillBox) {
+                    if (scrollY > 24) {
+                        header.classList.add('pt-2.5', 'px-3', 'sm:px-5');
+                        pillBox.classList.remove('w-full', 'border-b');
+                        pillBox.classList.add('max-w-4xl', 'rounded-2xl', 'border', 'border-sandborder', 'shadow-[0_12px_32px_-8px_rgba(29,51,43,0.14)]');
+                    } else {
+                        header.classList.remove('pt-2.5', 'px-3', 'sm:px-5');
+                        pillBox.classList.add('w-full', 'border-b');
+                        pillBox.classList.remove('max-w-4xl', 'rounded-2xl', 'border', 'shadow-[0_12px_32px_-8px_rgba(29,51,43,0.14)]');
+                    }
+                }
+
+                // Determine active section
+                const triggerPoint = scrollY + 180;
+                let activeSection = null;
+                for (const sec of sections) {
+                    if (triggerPoint >= sec.offsetTop) {
+                        activeSection = sec.id;
+                    }
+                }
+
+                if (activeSection !== currentActiveId) {
+                    updateActiveHighlight(activeSection);
+                }
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', () => {
+                if (currentActiveId) updateActiveHighlight(currentActiveId);
+            });
+            onScroll();
+        }
+
+        /**
+         * Section 02: Skills Filter & Mobile View More Dropdown
+         */
+        function initSkillsControls() {
+            const filterBtns = document.querySelectorAll('.skill-filter-btn');
+            const cards = document.querySelectorAll('.skill-card');
+            const moreWrap = document.getElementById('skills-more-wrap');
+            const moreBtn = document.getElementById('skills-more-btn');
+            const moreLabel = document.getElementById('skills-more-label');
+            const moreIcon = document.getElementById('skills-more-icon');
+            let skillsExpanded = false;
+
+            if (moreBtn) {
+                moreBtn.addEventListener('click', () => {
+                    skillsExpanded = !skillsExpanded;
+                    moreBtn.setAttribute('aria-expanded', String(skillsExpanded));
+                    document.querySelectorAll('.skill-extra').forEach(card => {
+                        card.classList.toggle('max-md:hidden', !skillsExpanded);
+                    });
+                    if (moreLabel) {
+                        moreLabel.textContent = skillsExpanded ? 'Show Fewer Skills' : 'View More Skills (3)';
+                    }
+                    if (moreIcon) {
+                        moreIcon.style.transform = skillsExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+                    }
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-evergreen', 'text-alabaster');
+                        b.classList.add('bg-alabaster', 'text-mossgray', 'border', 'border-sandborder');
+                    });
+                    btn.classList.remove('bg-alabaster', 'text-mossgray', 'border', 'border-sandborder');
+                    btn.classList.add('bg-evergreen', 'text-alabaster');
+
+                    cards.forEach(card => {
+                        const matches = filter === 'all' || card.dataset.category === filter;
+                        card.style.display = matches ? '' : 'none';
+                        if (filter !== 'all' && matches) {
+                            card.classList.remove('max-md:hidden');
+                        } else if (filter === 'all' && card.classList.contains('skill-extra') && !skillsExpanded) {
+                            card.classList.add('max-md:hidden');
+                        }
+                    });
+
+                    if (moreWrap) {
+                        moreWrap.style.display = filter === 'all' ? '' : 'none';
+                    }
+                });
+            });
+
+            // Bottom-Left Shuffle Button: Gather visible skill cards to center & deal in random order
+            const shuffleBtn = document.getElementById('shuffle-skills-btn');
+            const skillsGrid = document.getElementById('skills-grid');
+            let isShufflingSkills = false;
+
+            if (shuffleBtn && skillsGrid) {
+                shuffleBtn.addEventListener('click', () => {
+                    if (isShufflingSkills) return;
+
+                    const allCards = Array.from(skillsGrid.querySelectorAll('.skill-card'));
+                    const visibleCards = allCards.filter(card => card.offsetParent !== null);
+                    if (visibleCards.length < 2) return;
+
+                    isShufflingSkills = true;
+                    shuffleBtn.disabled = true;
+
+                    const icon = shuffleBtn.querySelector('svg');
+                    if (icon) icon.style.transform = 'rotate(180deg)';
+
+                    // Lock grid height so surrounding sections do not jump during shuffle
+                    const gridRect = skillsGrid.getBoundingClientRect();
+                    skillsGrid.style.minHeight = `${gridRect.height}px`;
+
+                    const centerX = gridRect.left + gridRect.width / 2;
+                    const centerY = gridRect.top + gridRect.height / 2;
+
+                    // 1. Gather visible cards toward the center of the grid
+                    visibleCards.forEach((card, idx) => {
+                        const rect = card.getBoundingClientRect();
+                        const dx = centerX - (rect.left + rect.width / 2);
+                        const dy = centerY - (rect.top + rect.height / 2);
+                        const slightTilt = ((idx % 5) - 2) * 2.5;
+
+                        card.style.position = 'relative';
+                        card.style.zIndex = String(15 + idx);
+                        card.style.transition = 'transform 340ms cubic-bezier(0.34, 1.35, 0.64, 1)';
+                        card.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.88) rotate(${slightTilt}deg)`;
+                    });
+
+                    // 2. Fisher-Yates shuffle while stacked in center, then deal out smoothly
+                    setTimeout(() => {
+                        const shuffled = [...allCards];
+                        for (let i = shuffled.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                        }
+
+                        shuffled.forEach(card => skillsGrid.appendChild(card));
+
+                        // Keep mobile extra-card visibility consistent after DOM reorder
+                        const activeFilterBtn = document.querySelector('.skill-filter-btn.bg-evergreen');
+                        const activeFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+                        if (activeFilter === 'all' && !skillsExpanded) {
+                            shuffled.forEach((card, idx) => {
+                                card.classList.toggle('skill-extra', idx >= 3);
+                                card.classList.toggle('max-md:hidden', idx >= 3);
+                            });
+                        }
+
+                        const newlyVisible = shuffled.filter(card => card.offsetParent !== null);
+
+                        // Pin newly visible cards to center using their updated slot coordinates
+                        newlyVisible.forEach((card, idx) => {
+                            card.style.transition = 'none';
+                            card.style.transform = 'none';
+                            const newRect = card.getBoundingClientRect();
+                            const dx = centerX - (newRect.left + newRect.width / 2);
+                            const dy = centerY - (newRect.top + newRect.height / 2);
+                            const slightTilt = ((idx % 5) - 2) * 2.5;
+                            card.style.position = 'relative';
+                            card.style.zIndex = String(15 + idx);
+                            card.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.88) rotate(${slightTilt}deg)`;
+                        });
+
+                        // Force reflow so browser registers center stack start state
+                        void skillsGrid.offsetWidth;
+
+                        // 3. Deal cards outward to their randomized grid slots
+                        newlyVisible.forEach((card, idx) => {
+                            const delay = idx * 35;
+                            card.style.transition = `transform 440ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`;
+                            card.style.transform = 'translate3d(0, 0, 0) scale(1) rotate(0deg)';
+                        });
+
+                        // Clean up inline styles after animation finishes
+                        setTimeout(() => {
+                            allCards.forEach(card => {
+                                card.style.position = '';
+                                card.style.zIndex = '';
+                                card.style.transition = '';
+                                card.style.transform = '';
+                            });
+                            skillsGrid.style.minHeight = '';
+                            if (icon) icon.style.transform = '';
+                            shuffleBtn.disabled = false;
+                            isShufflingSkills = false;
+                        }, 480 + newlyVisible.length * 35);
+                    }, 360);
+                });
+            }
+        }
+
+        /**
+         * Section 03: Experience Filter & Mobile View More Dropdown
+         */
+        let expExpanded = false;
+
+        function filterExperience(type) {
+            const allBtn = document.getElementById('exp-all-btn');
+            const techBtn = document.getElementById('exp-tech-btn');
+            const hospitalityGrid = document.getElementById('hospitality-grid');
+            const expMoreWrap = document.getElementById('exp-more-wrap');
+
+            if (type === 'all') {
+                allBtn.classList.add('bg-evergreen', 'text-alabaster');
+                allBtn.classList.remove('text-mossgray', 'hover:text-evergreen');
+                techBtn.classList.remove('bg-evergreen', 'text-alabaster');
+                techBtn.classList.add('text-mossgray', 'hover:text-evergreen');
+
+                if (hospitalityGrid) {
+                    hospitalityGrid.style.display = '';
+                    hospitalityGrid.classList.toggle('max-md:hidden', !expExpanded);
+                }
+                if (expMoreWrap) expMoreWrap.style.display = '';
+            } else {
+                techBtn.classList.add('bg-evergreen', 'text-alabaster');
+                techBtn.classList.remove('text-mossgray', 'hover:text-evergreen');
+                allBtn.classList.remove('bg-evergreen', 'text-alabaster');
+                allBtn.classList.add('text-mossgray', 'hover:text-evergreen');
+
+                if (hospitalityGrid) hospitalityGrid.style.display = 'none';
+                if (expMoreWrap) expMoreWrap.style.display = 'none';
+            }
+        }
+
+        function initExperienceControls() {
+            const expMoreBtn = document.getElementById('exp-more-btn');
+            const expMoreLabel = document.getElementById('exp-more-label');
+            const expMoreIcon = document.getElementById('exp-more-icon');
+            const hospitalityGrid = document.getElementById('hospitality-grid');
+
+            if (expMoreBtn && hospitalityGrid) {
+                expMoreBtn.addEventListener('click', () => {
+                    expExpanded = !expExpanded;
+                    expMoreBtn.setAttribute('aria-expanded', String(expExpanded));
+                    hospitalityGrid.classList.toggle('max-md:hidden', !expExpanded);
+                    if (expMoreLabel) {
+                        expMoreLabel.textContent = expExpanded ? 'Show Fewer Roles' : 'View More Experience (3)';
+                    }
+                    if (expMoreIcon) {
+                        expMoreIcon.style.transform = expExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+                    }
+                });
+            }
+        }
+
+        /**
+         * Clipboard Helper with Toast Banner (No alert())
+         */
+        let toastTimer = null;
+        function copyToClipboard(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(message || 'Copied to clipboard');
+            } catch (err) {
+                showToast('Unable to copy automatically');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            const msgEl = document.getElementById('toast-message');
+            if (!banner || !msgEl) return;
+
+            msgEl.textContent = msg;
+            banner.classList.remove('translate-y-24', 'opacity-0');
+            banner.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('translate-y-24', 'opacity-0');
+                banner.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Initialize all interactive modules on load
+        window.addEventListener('DOMContentLoaded', () => {
+            buildCarousel();
+            initCarouselInteractions();
+            requestAnimationFrame(animateCarousel);
+            initNavEffects();
+            initSkillsControls();
+            initExperienceControls();
+
+// Font Roulette on Hover for "Cole Prendeville" (Navbar & Hero)
+const rouletteFonts = [
+    { family: "'Newsreader', Georgia, serif", style: 'normal', weight: '500' },
+    { family: "'Playfair Display', Georgia, serif", style: 'italic', weight: '600' },
+    { family: "'Space Grotesk', sans-serif", style: 'normal', weight: '600' },
+    { family: "'Fraunces', Georgia, serif", style: 'italic', weight: '600' },
+    { family: "'JetBrains Mono', monospace", style: 'normal', weight: '500' },
+    { family: "'Syne', sans-serif", style: 'normal', weight: '700' },
+    { family: "'Instrument Serif', Georgia, serif", style: 'italic', weight: '400' },
+    { family: "'Silkscreen', monospace", style: 'normal', weight: '400' },
+    { family: "'Cormorant Garamond', Georgia, serif", style: 'italic', weight: '600' },
+    { family: "'Bebas Neue', sans-serif", style: 'normal', weight: '400' },
+    { family: "'DM Serif Display', Georgia, serif", style: 'normal', weight: '400' },
+    { family: "'Bodoni Moda', Georgia, serif", style: 'italic', weight: '600' },
+    { family: "'Caveat', cursive", style: 'normal', weight: '600' },
+    { family: "'Fira Code', monospace", style: 'normal', weight: '500' }
+];
+
+function attachFontRoulette(triggerEl, targetEl) {
+    if (!triggerEl || !targetEl) return;
+    let spinTimer = null;
+    let fontIdx = 0;
+
+    triggerEl.addEventListener('mouseenter', () => {
+        if (spinTimer) return;
+        spinTimer = setInterval(() => {
+            fontIdx = (fontIdx + 1) % rouletteFonts.length;
+            const next = rouletteFonts[fontIdx];
+            targetEl.style.fontFamily = next.family;
+            targetEl.style.fontStyle = next.style;
+            targetEl.style.fontWeight = next.weight;
+        }, 120);
+    });
+
+    triggerEl.addEventListener('mouseleave', () => {
+        if (spinTimer) {
+            clearInterval(spinTimer);
+            spinTimer = null;
+        }
+    });
+}
+
+attachFontRoulette(document.getElementById('brand-link'), document.getElementById('roulette-name'));
+const heroNameEl = document.getElementById('hero-roulette-name');
+attachFontRoulette(heroNameEl, heroNameEl);
+
+            // =========================================================
+            // LOCAL BUNKHOUSE MP3 MINI-PLAYER (22% STARTING VOLUME)
+            // =========================================================
+            const bunkhouseTracks = [
+                { title: 'Can We Stay', src: 'bunkhouse-track-1.mp3' },
+                { title: 'Pocket of My Mind', src: 'bunkhouse-track-2.mp3' },
+                { title: 'New Age', src: 'bunkhouse-track-3.mp3' },
+                { title: 'Part of Us', src: 'bunkhouse-track-4.mp3' },
+                { title: 'Choose You', src: 'bunkhouse-track-5.mp3' }
+            ];
+
+            const DEFAULT_VOLUME = 0.22; // 22% gentle background volume (0.0 to 1.0)
+            const bgAudio = new Audio();
+            bgAudio.volume = DEFAULT_VOLUME;
+            bgAudio.preload = 'metadata';
+
+            const musicWidget = document.getElementById('music-widget');
+            const floatingAnchor = document.getElementById('floating-player-anchor');
+            const bunkhouseDock = document.getElementById('bunkhouse-player-dock');
+            const bunkhouseCard = document.getElementById('bunkhouse-music-card');
+            const bunkhouseIconBox = document.getElementById('bunkhouse-icon-box');
+            const bunkhouseTitle = document.getElementById('bunkhouse-title');
+            const bunkhouseDesc = document.getElementById('bunkhouse-desc');
+            const bunkhouseLink = document.getElementById('bunkhouse-link');
+            const bunkhouseTags = document.querySelectorAll('.bunkhouse-tag');
+            let isDockedToBunkhouse = false;
+
+            const playToggleBtn = document.getElementById('music-play-toggle');
+            const nextBtn = document.getElementById('music-next-btn');
+            const muteBtn = document.getElementById('music-mute-btn');
+            const speakerIcon = document.getElementById('music-speaker-icon');
+            const sadFace = document.getElementById('music-sad-face');
+            const statusDot = document.getElementById('music-status-dot');
+            const trackLabel = document.getElementById('music-track-label');
+
+            let currentTrackIdx = 0;
+            let isMuted = false;
+
+            
+            function syncBunkhouseCardState() {
+                if (!bunkhouseCard) return;
+                const isActivelyPlaying = !bgAudio.paused && !bgAudio.ended && !isMuted;
+                const shouldBeDark = isDockedToBunkhouse && isActivelyPlaying;
+
+                applyBunkhouseCardTheme(shouldBeDark);
+                bunkhouseCard.classList.toggle('bunkhouse-playing-pulse', shouldBeDark);
+            }
+
+            function loadTrack(index, autoplay = false) {
+                currentTrackIdx = (index + bunkhouseTracks.length) % bunkhouseTracks.length;
+                bgAudio.src = bunkhouseTracks[currentTrackIdx].src;
+                updateMusicUI();
+                if (autoplay && !isMuted) {
+                    bgAudio.play().catch(() => {});
+                }
+            
+            }
+
+            function updateMusicUI() {
+                if (!trackLabel || !statusDot) return;
+                const isPlaying = !bgAudio.paused && !bgAudio.ended;
+
+                if (isMuted) {
+                    speakerIcon.classList.add('hidden');
+                    sadFace.classList.remove('hidden');
+                    trackLabel.textContent = 'Muted';
+                    statusDot.classList.remove('bg-[#1DB954]', 'animate-pulse');
+                    statusDot.classList.add('bg-terracotta');
+                } else {
+                    speakerIcon.classList.remove('hidden');
+                    sadFace.classList.add('hidden');
+                    trackLabel.textContent = isPlaying
+                        ? bunkhouseTracks[currentTrackIdx].title
+                        : `Play • ${bunkhouseTracks[currentTrackIdx].title}`;
+                    statusDot.classList.toggle('bg-[#1DB954]', isPlaying);
+                    statusDot.classList.toggle('animate-pulse', isPlaying);
+                    statusDot.classList.toggle('bg-terracotta', !isPlaying);
+                }
+                syncBunkhouseCardState();
+            }
+
+            // Initialize first track
+            loadTrack(0, false);
+
+            // Auto-advance to the next Bunkhouse song when one ends
+            bgAudio.addEventListener('ended', () => loadTrack(currentTrackIdx + 1, true));
+            bgAudio.addEventListener('play', updateMusicUI);
+            bgAudio.addEventListener('pause', updateMusicUI);
+
+
+
+            if (playToggleBtn) {
+                playToggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (isMuted) {
+                        isMuted = false;
+                        bgAudio.muted = false;
+                        muteBtn.setAttribute('aria-pressed', 'false');
+                        bgAudio.play().catch(() => {});
+                    } else if (bgAudio.paused) {
+                        bgAudio.play().catch(() => {});
+                    } else {
+                        bgAudio.pause();
+                    }
+                    updateMusicUI();
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    loadTrack(currentTrackIdx + 1, !isMuted);
+                });
+            }
+
+            if (muteBtn) {
+                muteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    isMuted = !isMuted;
+                    bgAudio.muted = isMuted;
+                    muteBtn.setAttribute('aria-pressed', String(isMuted));
+
+                    if (!isMuted && bgAudio.paused) {
+                        bgAudio.play().catch(() => {});
+                    }
+                    updateMusicUI();
+                });
+            }
+// =========================================================
+            // SCROLL-DOCKING: MORPH BUNKHOUSE CARD TO EVERGREEN IN VIEW
+            // =========================================================
+
+
+            function applyBunkhouseCardTheme(isDark) {
+                if (!bunkhouseCard) return;
+
+                // Card surface & border
+                bunkhouseCard.classList.toggle('bg-alabaster', !isDark);
+                bunkhouseCard.classList.toggle('border-sandborder', !isDark);
+                bunkhouseCard.classList.toggle('bg-evergreen', isDark);
+                bunkhouseCard.classList.toggle('border-evergreen', isDark);
+                bunkhouseCard.classList.toggle('shadow-[0_18px_40px_-14px_rgba(29,51,43,0.45)]', isDark);
+
+                // Music note badge
+                if (bunkhouseIconBox) {
+                    bunkhouseIconBox.classList.toggle('bg-evergreen', !isDark);
+                    bunkhouseIconBox.classList.toggle('bg-alabaster/12', isDark);
+                }
+
+                // Heading, body text & Bunkhouse Spotify link
+                if (bunkhouseTitle) {
+                    bunkhouseTitle.classList.toggle('text-evergreen', !isDark);
+                    bunkhouseTitle.classList.toggle('text-alabaster', isDark);
+                }
+                if (bunkhouseDesc) {
+                    bunkhouseDesc.classList.toggle('text-mossgray', !isDark);
+                    bunkhouseDesc.classList.toggle('text-alabaster/85', isDark);
+                }
+                if (bunkhouseLink) {
+                    bunkhouseLink.classList.toggle('text-evergreen', !isDark);
+                    bunkhouseLink.classList.toggle('text-alabaster', isDark);
+                }
+
+                // Bottom skill tags
+                bunkhouseTags.forEach((tag) => {
+                    tag.classList.toggle('bg-stonecream', !isDark);
+                    tag.classList.toggle('border-sandborder', !isDark);
+                    tag.classList.toggle('text-ink', !isDark);
+                    tag.classList.toggle('bg-alabaster/10', isDark);
+                    tag.classList.toggle('border-alabaster/20', isDark);
+                    tag.classList.toggle('text-alabaster/95', isDark);
+                });
+
+                // Player pill contrast against dark evergreen card
+                if (musicWidget) {
+                    musicWidget.classList.toggle('bg-evergreen/95', !isDark);
+                    musicWidget.classList.toggle('border-sandborder/25', !isDark);
+                    musicWidget.classList.toggle('bg-alabaster/12', isDark);
+                    musicWidget.classList.toggle('border-alabaster/25', isDark);
+                    musicWidget.classList.toggle('shadow-none', isDark);
+                }
+            }
+
+            function movePlayerWithFLIP(targetParent, dockState) {
+                if (!musicWidget || !targetParent || isDockedToBunkhouse === dockState) return;
+                isDockedToBunkhouse = dockState;
+
+                // Measure current screen position before moving
+                const firstRect = musicWidget.getBoundingClientRect();
+
+                // Move pill into either the top-right Bunkhouse card dock or the floating sticky anchor
+                targetParent.appendChild(musicWidget);
+
+                // Morph the card palette between light alabaster and dark evergreen
+                applyBunkhouseCardTheme(dockState);
+
+                // Measure new position & glide smoothly from old position (FLIP)
+                const lastRect = musicWidget.getBoundingClientRect();
+                const dx = firstRect.left - lastRect.left;
+                const dy = firstRect.top - lastRect.top;
+
+                musicWidget.style.transition = 'none';
+                musicWidget.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+                void musicWidget.offsetWidth;
+
+                musicWidget.style.transition = 'transform 720ms cubic-bezier(0.22, 1, 0.36, 1), background-color 700ms ease, border-color 700ms ease';
+                musicWidget.style.transform = 'translate3d(0, 0, 0)';
+            }
+
+            function checkBunkhouseDocking() {
+                if (!bunkhouseCard || !floatingAnchor || !bunkhouseDock) return;
+                const cardRect = bunkhouseCard.getBoundingClientRect();
+                const viewportH = window.innerHeight;
+
+                // Connect & morph when the Bunkhouse card enters the main reading zone, undock when scrolled away
+                const inReadingZone = cardRect.top < viewportH * 0.72 && cardRect.bottom > viewportH * 0.25;
+                movePlayerWithFLIP(inReadingZone ? bunkhouseDock : floatingAnchor, inReadingZone);
+            }
+
+            window.addEventListener('scroll', checkBunkhouseDocking, { passive: true });
+            window.addEventListener('resize', checkBunkhouseDocking);
+            checkBunkhouseDocking();
+
+            // =========================================================
+            // PARALLAX DEPTH: NEWSPAPER BACKGROUND SCROLLS SLOWER
+            // =========================================================
+            let parallaxTicking = false;
+            const PARALLAX_SPEED = 0.15; // Lower = slower background (0 = fixed, 1 = normal scroll)
+
+            function updateNewspaperParallax() {
+                const offsetY = Math.round(window.scrollY * (1 - PARALLAX_SPEED));
+                document.body.style.backgroundPosition = `0px ${offsetY}px, 0px ${offsetY}px`;
+                parallaxTicking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!parallaxTicking) {
+                    requestAnimationFrame(updateNewspaperParallax);
+                    parallaxTicking = true;
+                }
+            }, { passive: true });
+            updateNewspaperParallax();
+        });
+    </script>
+</body>
+</html>
