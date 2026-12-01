@@ -76,6 +76,46 @@
     </script>
 
     <style>
+
+        /* Sharp Evergreen Pointer & Floating Aspen Leaf Trail */
+        @media (hover: hover) and (pointer: fine) {
+            body {
+                cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L21 13.5 L12.5 15.5 L8.5 23 Z' fill='%231D332B' stroke='%23FAF8F4' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
+            }
+
+            a, button, [role="button"], [role="slider"], .cursor-pointer, .celestial-body {
+                cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L21 13.5 L12.5 15.5 L8.5 23 Z' fill='%23C46848' stroke='%23FAF8F4' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
+            }
+
+            .aspen-leaf-particle {
+                position: fixed;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+                z-index: 9999;
+                will-change: transform, opacity;
+                animation: aspenLeafDrift var(--fall-dur, 2.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            }
+
+            @keyframes aspenLeafDrift {
+                0% {
+                    opacity: 0;
+                    transform: translate3d(0, 0, 0) rotate(var(--rot-start, 0deg)) scale(0.55);
+                }
+                15% {
+                    opacity: var(--leaf-opacity, 0.72);
+                    transform: translate3d(calc(var(--sway-x, 14px) * 0.25), 8px, 0) rotate(calc(var(--rot-start, 0deg) + 35deg)) scale(1);
+                }
+                55% {
+                    opacity: calc(var(--leaf-opacity, 0.72) * 0.8);
+                    transform: translate3d(var(--sway-x, 14px), 34px, 0) rotate(calc(var(--rot-start, 0deg) + 125deg)) scale(0.92);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate3d(calc(var(--sway-x, 14px) * -0.4), 68px, 0) rotate(calc(var(--rot-start, 0deg) + 230deg)) scale(0.68);
+                }
+            }
+        }
         /* Adaptive Light / Night Theme Tokens + Continuous Sky Palette */
         :root {
             --color-alabaster: 250 248 244;
@@ -2402,6 +2442,71 @@
             }
 
             requestAnimationFrame(updateCelestialOrbit);
+
+            // =========================================================
+            //FLOATING AUTUMN ASPEN LEAF CURSOR TRAIL
+            // =========================================================
+            (function initAspenLeafTrail() {
+                const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!isFinePointer || prefersReducedMotion) return;
+
+                const leafColors = [
+                    '#C46848', // Terracotta
+                    '#D98A3C', // Golden Ochre
+                    '#E5B254', // Warm Aspen Gold
+                    '#B85738'  // Deep Autumn Russet
+                ];
+
+                let lastSpawnX = -999;
+                let lastSpawnY = -999;
+                let lastSpawnTime = 0;
+
+                function spawnAspenLeaf(x, y) {
+                    const leaf = document.createElement('div');
+                    leaf.className = 'aspen-leaf-particle no-print';
+
+                    const size = 10 + Math.random() * 6; // 10px–16px delicate leaf
+                    const color = leafColors[Math.floor(Math.random() * leafColors.length)];
+                    const rotStart = Math.round(Math.random() * 360);
+                    const swayX = Math.round((Math.random() - 0.5) * 44);
+                    const fallDur = (1.8 + Math.random() * 0.9).toFixed(2);
+                    const leafOpacity = (0.55 + Math.random() * 0.25).toFixed(2);
+
+                    leaf.style.left = `${x - size * 0.5}px`;
+                    leaf.style.top = `${y - size * 0.5}px`;
+                    leaf.style.width = `${size}px`;
+                    leaf.style.height = `${size}px`;
+                    leaf.style.setProperty('--rot-start', `${rotStart}deg`);
+                    leaf.style.setProperty('--sway-x', `${swayX}px`);
+                    leaf.style.setProperty('--fall-dur', `${fallDur}s`);
+                    leaf.style.setProperty('--leaf-opacity', leafOpacity);
+
+                    // Quaking Aspen heart-ovate leaf SVG with delicate center vein
+                    leaf.innerHTML = `
+                        <svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C7.2 6.2 4.5 10.6 5.2 15.1C5.8 18.7 8.9 20.5 12 20.5C15.1 20.5 18.2 18.7 18.8 15.1C19.5 10.6 16.8 6.2 12 2Z" fill="${color}"/>
+                            <path d="M12 4.5V22.5M12 10.5L9 8.5M12 14L15.2 11.8M12 16.8L8.8 15" stroke="#FAF8F4" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round"/>
+                        </svg>
+                    `;
+
+                    document.body.appendChild(leaf);
+                    setTimeout(() => leaf.remove(), parseFloat(fallDur) * 1000 + 80);
+                }
+
+                window.addEventListener('mousemove', (e) => {
+                    const now = performance.now();
+                    const dist = Math.hypot(e.clientX - lastSpawnX, e.clientY - lastSpawnY);
+
+                    // Shed a leaf every ~42px of cursor travel (capped at ~18 leaves/sec)
+                    if (dist >= 42 && now - lastSpawnTime >= 55) {
+                        lastSpawnX = e.clientX;
+                        lastSpawnY = e.clientY;
+                        lastSpawnTime = now;
+                        spawnAspenLeaf(e.clientX + 6, e.clientY + 10);
+                    }
+                }, { passive: true });
+            })();
         });
     </script>
 </body>
