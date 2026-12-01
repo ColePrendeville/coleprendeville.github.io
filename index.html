@@ -89,10 +89,10 @@
             --sky-mid: #8CC8F5;
             --sky-horizon: #CBE6FA;
             --twilight-glow: rgba(235, 134, 88, 0);
-            --ridge-far: #7BA4C7;
-            --ridge-mid: #537FA6;
-            --ridge-near: #2B543A;
-            --water-tint: rgba(135, 198, 242, 0.48);
+            --ridge-far: #C98A5B;
+            --ridge-mid: #A85D3B;
+            --ridge-near: #2B5429;
+            --water-tint: rgba(232, 212, 184, 0.42);
             --star-opacity: 0;
         }
 
@@ -2145,20 +2145,20 @@
                 root.style.setProperty('--twilight-glow', `rgba(246, 154, 104, ${(twilight * 0.38).toFixed(3)})`);
 
                 const ridgeFar = [
-                    lerp(21, 123, dayWeight) + twilight * 24,
-                    lerp(43, 164, dayWeight) + twilight * 10,
-                    lerp(82, 199, dayWeight) + twilight * 16
+                    lerp(21, 201, dayWeight) + twilight * 28,
+                    lerp(43, 138, dayWeight) + twilight * 10,
+                    lerp(82, 91, dayWeight) + twilight * 14
                 ];
                 const ridgeMid = [
-                    lerp(14, 83, dayWeight) + twilight * 18,
-                    lerp(31, 127, dayWeight) + twilight * 6,
-                    lerp(61, 166, dayWeight) + twilight * 12
+                    lerp(14, 168, dayWeight) + twilight * 20,
+                    lerp(31, 93, dayWeight) + twilight * 5,
+                    lerp(61, 59, dayWeight) + twilight * 8
                 ];
 
                 const ridgeNear = [
-                    lerp(8, 38, dayWeight) + twilight * 8,
-                    lerp(19, 76, dayWeight),
-                    lerp(38, 62, dayWeight) + (1 - dayWeight) * 14
+                    lerp(8, 40, dayWeight) + twilight * 10,
+                    lerp(19, 58, dayWeight),
+                    lerp(38, 49, dayWeight)
                 ];
 
                 root.style.setProperty('--ridge-far', mixRgb(ridgeFar, ridgeFar, 0));
@@ -2166,7 +2166,7 @@
                 root.style.setProperty('--ridge-near', mixRgb(ridgeNear, ridgeNear, 0));
                 root.style.setProperty(
                     '--water-tint',
-                    mixRgba([15, 35, 71, 0.62], [135, 198, 242, 0.48], dayWeight)
+                    mixRgba([15, 35, 71, 0.62], [238, 182, 138, 0.48], Math.max(dayWeight, twilight * 0.65))
                 );
                 root.style.setProperty('--star-opacity', (nightWeight * 0.95).toFixed(3));
             }
