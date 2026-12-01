@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cole Prendeville — Portfolio</title>
+
+    <!-- Canonical URL & Core SEO -->
+    <link rel="canonical" href="https://coleprendeville.com/" />
+    <meta name="description" content="Cole Prendeville — Computer Science & Web Design senior at Santa Clara University specializing in human-centered AI, UI/UX engineering, and data architecture." />
+    <meta name="author" content="Cole Prendeville" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:title" content="Cole Prendeville — Portfolio" />
+    <meta property="og:description" content="Human-Centered AI & Interface Engineering • Santa Clara University" />
+    <meta property="og:url" content="https://coleprendeville.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://coleprendeville.com/IMG_5488.JPG" />
+
+    <!-- Google Structured Data (Person Schema) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Cole Prendeville",
+      "url": "https://coleprendeville.com",
+      "image": "https://coleprendeville.com/IMG_5488.JPG",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Santa Clara University"
+      },
+      "jobTitle": "Software & Interface Engineer",
+      "sameAs": [
+        "https://github.com/ColePrendeville",
+        "https://www.linkedin.com/in/cole-prendeville-5420171b5/"
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Clean Sans), JetBrains Mono (Technical Meta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,600&family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Serif+Display:ital@0;1&family=Fira+Code:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;1,600&family=Silkscreen&family=Space+Grotesk:wght@500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        (function initTailwindConfig() {
+            const customConfig = {
+                theme: {
+                    extend: {
+                        colors: {
+                            alabaster: 'rgb(var(--color-alabaster) / <alpha-value>)',
+                            stonecream: 'rgb(var(--color-stonecream) / <alpha-value>)',
+                            evergreen: 'rgb(var(--color-evergreen) / <alpha-value>)',
+                            terracotta: '#C46848',
+                            ink: 'rgb(var(--color-ink) / <alpha-value>)',
+                            mossgray: 'rgb(var(--color-mossgray) / <alpha-value>)',
+                            sandborder: 'rgb(var(--color-sandborder) / <alpha-value>)',
+                        },
+                        fontFamily: {
+                            serif: ['Newsreader', 'Georgia', 'serif'],
+                            sans: ['Inter', 'system-ui', 'sans-serif'],
+                            mono: ['JetBrains Mono', 'monospace'],
+                        }
+                    }
+                }
+            };
+
+            if (typeof window.tailwind !== 'undefined') {
+                window.tailwind.config = customConfig;
+            } else {
+                window.tailwind = { config: customConfig };
+            }
+        })();
+    </script>
+
+    <style>
+        /* Adaptive Light / Night Theme Tokens + Continuous Sky Palette */
+        :root {
+            --color-alabaster: 250 248 244;
+            --color-stonecream: 242 237 228;
+            --color-evergreen: 29 51 43;
+            --color-ink: 30 36 33;
+            --color-mossgray: 90 101 94;
+            --color-sandborder: 226 221 210;
+
+            --sky-top: #E6D9BE;
+            --sky-mid: #F4E8D1;
+            --sky-horizon: #EACFA9;
+            --twilight-glow: rgba(235, 134, 88, 0);
+            --ridge-far: #C8B8A2;
+            --ridge-mid: #A39887;
+            --ridge-near: #283A31;
+            --water-tint: rgba(232, 212, 184, 0.42);
+            --star-opacity: 0;
+        }
+
+        html.night-mode {
+            --color-alabaster: 17 23 30;
+            --color-stonecream: 24 32 42;
+            --color-evergreen: 224 221 212;
+            --color-ink: 240 237 230;
+            --color-mossgray: 162 173 186;
+            --color-sandborder: 45 55 70;
+        }
+
+        /* Smooth theme transitions across cards, borders & shell */
+        #page-shell, header, section, footer, nav, article, .editorial-card, #nav-pill-box, .hero-gradient-side, .hero-gradient-bottom {
+            transition: background-color 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Hero Banner Directional Gradients (Adaptive Day Forest vs Night Midnight Slate) */
+        .hero-gradient-side {
+            background: linear-gradient(90deg, rgba(20, 35, 29, 0.95) 0%, rgba(24, 43, 36, 0.75) 55%, rgba(24, 43, 36, 0) 100%);
+        }
+        .hero-gradient-bottom {
+            background: linear-gradient(0deg, rgba(20, 35, 29, 0.85) 0%, rgba(20, 35, 29, 0) 55%, rgba(20, 35, 29, 0.25) 100%);
+        }
+        html.night-mode .hero-gradient-side {
+            background: linear-gradient(90deg, rgba(13, 18, 25, 0.96) 0%, rgba(17, 23, 30, 0.82) 55%, rgba(17, 23, 30, 0.18) 100%);
+        }
+        html.night-mode .hero-gradient-bottom {
+            background: linear-gradient(0deg, rgb(17, 23, 30) 0%, rgba(17, 23, 30, 0.35) 55%, rgba(13, 18, 25, 0.45) 100%);
+        }
+
+        /* Adaptive Footer Theme (Day Forest Green vs Night Deep Midnight Slate) */
+        .site-footer {
+            background-color: #1D332B;
+            color: #FAF8F4;
+        }
+        html.night-mode .site-footer {
+            background-color: #0D1218;
+            color: #F0EDE6;
+        }
+
+        /* Fixed Lofi Scenic Backdrop (Visible on the left & right side margins behind #page-shell on md+) */
+        #lofi-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: auto;
+            cursor: pointer;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 110% 52% at 50% 72%, var(--twilight-glow) 0%, transparent 72%),
+                linear-gradient(
+                    180deg,
+                    var(--sky-top) 0%,
+                    var(--sky-mid) 54%,
+                    var(--sky-horizon) 100%
+                );
+            transition: opacity 0.55s ease;
+        }
+        #lofi-backdrop > svg,
+        #lofi-stars,
+        .lofi-cloud {
+            pointer-events: none;
+        }
+
+        .lofi-star {
+            position: absolute;
+            border-radius: 9999px;
+            background: #FAF6EA;
+            opacity: var(--star-opacity);
+            animation: lofiTwinkle var(--dur, 4s) ease-in-out infinite alternate;
+        }
+
+        @keyframes lofiTwinkle {
+            0% { transform: scale(0.85); opacity: calc(var(--star-opacity) * 0.45); }
+            100% { transform: scale(1.2); opacity: var(--star-opacity); }
+        }
+
+        @keyframes cloudDrift {
+            0% { transform: translateX(-14vw); }
+            100% { transform: translateX(114vw); }
+        }
+
+        .lofi-cloud {
+            position: absolute;
+            border-radius: 9999px;
+            background: rgba(255, 250, 240, 0.36);
+            filter: blur(2px);
+            animation: cloudDrift var(--cloud-speed, 95s) linear infinite;
+            animation-delay: var(--cloud-delay, 0s);
+            transition: background 1.1s ease;
+        }
+
+        html.night-mode .lofi-cloud {
+            background: rgba(135, 158, 196, 0.14);
+        }
+
+        /* Draggable & Click-to-Pause Celestial Bodies (Sun & Moon) */
+        .celestial-body {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            margin-left: -32px;
+            margin-top: -32px;
+            border-radius: 9999px;
+            pointer-events: auto;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, box-shadow 0.4s ease;
+            z-index: 2;
+        }
+
+        .celestial-body:hover {
+            transform: scale(1.08);
+        }
+
+        .celestial-body.is-dragging {
+            cursor: grabbing;
+            transform: scale(1.12);
+        }
+
+        .celestial-sun {
+            background: radial-gradient(circle at 38% 36%, #FFFDF2 0%, #FFE082 44%, #F59E42 82%, #E06D3B 100%);
+            box-shadow:
+                0 0 0 6px rgba(255, 224, 130, 0.22),
+                0 0 0 13px rgba(245, 158, 66, 0.11),
+                0 0 38px rgba(247, 196, 92, 0.78),
+                0 0 84px rgba(229, 130, 68, 0.42);
+        }
+
+        .celestial-sun::before {
+            content: '';
+            position: absolute;
+            inset: -9px;
+            border-radius: 9999px;
+            border: 1.5px dashed rgba(255, 232, 158, 0.65);
+            animation: sunHaloSpin 26s linear infinite;
+            pointer-events: none;
+        }
+
+        .celestial-sun::after {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(255, 253, 242, 0.55);
+            pointer-events: none;
+        }
+
+        @keyframes sunHaloSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .celestial-moon {
+            background: radial-gradient(circle at 32% 30%, #FFFDF7 0%, #E7E1CF 62%, #C5BEA9 100%);
+            box-shadow:
+                0 0 30px rgba(224, 232, 255, 0.58),
+                0 0 72px rgba(145, 175, 235, 0.28);
+        }
+
+        .celestial-moon::before {
+            content: '';
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            border-radius: 9999px;
+            top: 16px;
+            left: 15px;
+            background: rgba(160, 154, 138, 0.3);
+            box-shadow:
+                20px 9px 0 -2px rgba(160, 154, 138, 0.24),
+                9px 24px 0 -3px rgba(160, 154, 138, 0.26);
+        }
+
+        /* Pause icon badge shown directly on the sun/moon when frozen */
+        .celestial-pause-badge {
+            position: relative;
+            z-index: 3;
+            width: 28px;
+            height: 28px;
+            border-radius: 9999px;
+            background: rgba(17, 23, 30, 0.78);
+            backdrop-filter: blur(4px);
+            color: #FAF8F4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+        }
+
+        .celestial-body.is-paused .celestial-pause-badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @keyframes waterRipple {
+            0%, 100% { transform: translateX(-6px) scaleX(0.95); opacity: 0.25; }
+            50% { transform: translateX(6px) scaleX(1.05); opacity: 0.55; }
+        }
+
+        .water-shimmer {
+            animation: waterRipple 5.5s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        /* Plain Topographic Background Mode (toggled via bottom-right smiley/sad button) */
+        body.plain-bg-mode {
+            background-color: #EFECE3;
+            background-image:
+                radial-gradient(rgba(30, 36, 33, 0.045) 1px, transparent 0),
+                url("data:image/svg+xml,%3Csvg width='520' height='520' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 Q130 90 260 120 T520 120 M0 260 Q130 230 260 260 T520 260 M0 400 Q130 370 260 400 T520 400' fill='none' stroke='rgba(29,51,43,0.06)' stroke-width='1.2'/%3E%3C/svg%3E");
+            background-size: 6px 6px, 520px 520px;
+        }
+        html.night-mode body.plain-bg-mode {
+            background-color: #0D1218;
+            background-image:
+                radial-gradient(rgba(224, 221, 212, 0.05) 1px, transparent 0),
+                url("data:image/svg+xml,%3Csvg width='520' height='520' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 Q130 90 260 120 T520 120 M0 260 Q130 230 260 260 T520 260 M0 400 Q130 370 260 400 T520 400' fill='none' stroke='rgba(224,221,212,0.06)' stroke-width='1.2'/%3E%3C/svg%3E");
+        }
+        body.plain-bg-mode #lofi-backdrop {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        /* Editorial Card Hover Lift */
+        .editorial-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @media (hover: hover) {
+            .editorial-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 14px 30px -10px rgba(29, 51, 43, 0.08);
+                border-color: #C46848;
+            }
+        }
+
+        /* Continuous Photo Strip Carousel */
+        .carousel-viewport {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        .carousel-viewport:active {
+            cursor: grabbing;
+        }
+        .carousel-track {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            width: max-content;
+            will-change: transform;
+        }
+        .carousel-card {
+            flex-shrink: 0;
+            width: 210px;
+            height: 245px;
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+            background-color: #E7E0D3;
+        }
+        @media (min-width: 640px) {
+            .carousel-card {
+                width: 265px;
+                height: 305px;
+                border-radius: 0;
+            }
+        }
+        .carousel-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @media (hover: hover) {
+            .carousel-card:hover img {
+                transform: scale(1.04);
+            }
+        }
+
+        /* Hide horizontal scrollbars for mobile filter pill bar & mobile nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Sticky Floating Pill Header Transition */
+        #site-header {
+            transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #nav-pill-box {
+            transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.35s ease,
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease,
+                        padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #nav-active-pill {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.25s ease;
+        }
+
+        /* Print / Save Resume PDF Optimization */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #1E2421 !important;
+            }
+            #lofi-backdrop {
+                display: none !important;
+            }
+            #page-shell {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            section {
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+                break-inside: avoid;
+            }
+            .editorial-card {
+                box-shadow: none !important;
+                border: 1px solid #D1D5DB !important;
+                break-inside: avoid;
+            }
+        }
+
+        /* Subtle ambient pulse when Bunkhouse card is docked & actively playing */
+        @keyframes bunkhouseMusicPulse {
+            0%, 100% {
+                box-shadow: 0 18px 40px -14px rgba(29, 51, 43, 0.45), 0 0 0 0 rgba(196, 109, 78, 0.35);
+            }
+            50% {
+                box-shadow: 0 22px 48px -12px rgba(29, 51, 43, 0.6), 0 0 0 8px rgba(196, 109, 78, 0);
+            }
+        }
+        .bunkhouse-playing-pulse {
+            animation: bunkhouseMusicPulse 2.4s ease-in-out infinite;
+        }
+
+        /* Vertical Volume Slider Popover on Mute Button Hover */
+        .volume-popover {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(6px) scale(0.95);
+            opacity: 0;
+            pointer-events: none;
+            background-color: rgba(29, 51, 43, 0.96);
+            border: 1px solid rgba(250, 248, 244, 0.22);
+            color: #FAF8F4;
+            transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 1.2s ease, border-color 1.2s ease, color 1.2s ease;
+        }
+        html.night-mode .volume-popover {
+            background-color: rgba(24, 32, 42, 0.96);
+            border-color: rgba(240, 237, 230, 0.2);
+            color: #F0EDE6;
+        }
+        .volume-popover .volume-track-rail {
+            background-color: rgba(250, 248, 244, 0.22);
+        }
+        html.night-mode .volume-popover .volume-track-rail {
+            background-color: rgba(240, 237, 230, 0.18);
+        }
+        .volume-popover .volume-track-thumb {
+            background-color: #FAF8F4;
+        }
+        html.night-mode .volume-popover .volume-track-thumb {
+            background-color: #F0EDE6;
+        }
+        /* Invisible bridge so moving cursor from button into popover never closes it */
+        .volume-popover::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: -8px;
+            right: -8px;
+            height: 12px;
+        }
+        .volume-control-wrap:hover .volume-popover,
+        .volume-control-wrap.is-open .volume-popover {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body class="bg-alabaster text-ink font-sans antialiased selection:bg-evergreen selection:text-alabaster overflow-x-hidden">
+
+    <!-- Lofi Landscape & Draggable Sun/Moon Backdrop (Sits strictly behind #page-shell, visible along the side margins on md+) -->
+    <div id="lofi-backdrop" class="hidden md:block no-print" aria-hidden="true">
+        <div id="lofi-stars" class="absolute inset-0"></div>
+
+        <!-- Drifting Clouds -->
+        <div class="lofi-cloud" style="top: 11%; width: 165px; height: 32px; --cloud-speed: 115s; --cloud-delay: -18s;"></div>
+        <div class="lofi-cloud" style="top: 21%; width: 115px; height: 22px; --cloud-speed: 92s; --cloud-delay: -52s;"></div>
+        <div class="lofi-cloud" style="top: 16%; width: 195px; height: 36px; --cloud-speed: 132s; --cloud-delay: -78s;"></div>
+
+        <!-- Draggable & Click-to-Pause Sun -->
+        <div id="celestial-sun" class="celestial-body celestial-sun" title="Drag to orbit • Click background to pause/resume">
+            <div class="celestial-pause-badge" aria-hidden="true">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                    <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Draggable & Click-to-Pause Moon -->
+        <div id="celestial-moon" class="celestial-body celestial-moon" title="Drag to orbit • Click background to pause/resume">
+            <div class="celestial-pause-badge" aria-hidden="true">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                    <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Layered Lofi Mountain Horizon, Pine Silhouettes & Lake -->
+        <svg class="absolute bottom-0 left-0 w-full h-[52vh] min-h-[280px] max-h-[500px]" viewBox="0 0 1440 420" preserveAspectRatio="none" style="z-index: 3;">
+            <path d="M0,250 Q160,155 340,215 T720,185 T1110,210 T1440,175 L1440,420 L0,420 Z"
+                  style="fill: var(--ridge-far);" />
+            <path d="M0,285 Q240,215 480,270 T980,245 T1440,265 L1440,420 L0,420 Z"
+                  style="fill: var(--ridge-mid);" />
+            <path d="M0,315 Q190,285 410,312 T890,300 T1440,318 L1440,420 L0,420 Z"
+                  style="fill: var(--ridge-near);" />
+
+            <!-- Pine Trees Framed Along Left & Right Side Margins -->
+            <g style="fill: var(--ridge-near);">
+                <polygon points="45,305 57,262 69,305" />
+                <polygon points="68,308 84,250 100,308" />
+                <polygon points="96,310 107,272 118,310" />
+                <polygon points="1315,310 1328,264 1341,310" />
+                <polygon points="1340,313 1356,254 1372,313" />
+                <polygon points="1370,315 1381,276 1392,315" />
+            </g>
+
+            <rect x="0" y="332" width="1440" height="88" style="fill: var(--water-tint);" />
+
+            <g stroke="#FAF6EA" stroke-linecap="round" stroke-width="1.5" opacity="0.34">
+                <line class="water-shimmer" x1="70" y1="354" x2="155" y2="354" />
+                <line class="water-shimmer" style="animation-delay: -1.8s;" x1="1260" y1="362" x2="1365" y2="362" />
+                <line class="water-shimmer" style="animation-delay: -3.1s;" x1="40" y1="382" x2="125" y2="382" />
+                <line class="water-shimmer" style="animation-delay: -2.3s;" x1="1295" y1="386" x2="1385" y2="386" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- Toast Notification Banner (Replaces alert()) -->
+    <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-4 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-evergreen text-alabaster px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl shadow-xl border border-sandborder/20 flex items-center justify-center sm:justify-start gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-terracotta shrink-0"></span>
+            <span id="toast-message" class="text-xs sm:text-sm font-medium">Copied to clipboard</span>
+        </div>
+    </div>
+
+    <!-- Centered Desktop Shell (66% width on lg+, 78% on md, full width on mobile) -->
+    <div id="page-shell" class="w-full md:w-[78%] lg:w-[66%] lg:min-w-[720px] lg:max-w-[1020px] mx-auto bg-alabaster md:border-x md:border-sandborder/90 md:shadow-[0_24px_70px_-20px_rgba(29,51,43,0.22)] min-h-screen relative z-10">
+
+        <!-- Sticky Top Navigation Bar (Morphs into floating rounded pill on scroll) -->
+        <header id="site-header" class="sticky top-0 z-40 w-full no-print">
+            <div id="nav-pill-box" class="w-full mx-auto bg-alabaster/90 backdrop-blur-md border-b border-sandborder px-4 sm:px-6 lg:px-8">
+                <div class="max-w-5xl mx-auto h-16 flex items-center justify-between gap-2">
+                    <!-- Left Monogram & Name -->
+                    <a href="#top" id="brand-link" class="flex items-center gap-3 group min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-evergreen text-alabaster font-serif font-semibold text-sm flex items-center justify-center tracking-wider group-hover:bg-terracotta transition-colors shrink-0">
+                            CP
+                        </span>
+                        <div class="truncate">
+                            <span id="roulette-name" class="font-serif font-medium text-evergreen text-base tracking-tight block leading-none truncate">Cole Prendeville</span>
+                            <span class="font-mono text-[10px] text-mossgray tracking-wider uppercase block mt-0.5 truncate">CS &amp; Web Design Eng.</span>
+                        </div>
+                    </a>
+
+                    <!-- Center Navigation Links with Sliding Highlight Pill -->
+                    <nav id="primary-nav" aria-label="Primary Navigation" class="hidden md:flex items-center relative p-1 rounded-xl">
+                        <span id="nav-active-pill" aria-hidden="true" class="absolute left-0 top-1 bottom-1 rounded-xl bg-evergreen shadow-sm opacity-0 pointer-events-none"></span>
+                        <a href="#about" data-section="about" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-sm font-medium text-mossgray hover:text-evergreen transition-colors">About</a>
+                        <a href="#skills" data-section="skills" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-sm font-medium text-mossgray hover:text-evergreen transition-colors">Skills</a>
+                        <a href="#experience" data-section="experience" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-sm font-medium text-mossgray hover:text-evergreen transition-colors">Experience</a>
+                        <a href="#interests" data-section="interests" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-sm font-medium text-mossgray hover:text-evergreen transition-colors">Beyond</a>
+                    </nav>
+
+                    <!-- Right Controls: Light-Dark Switch + Resume PDF Trigger -->
+                    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                        <button id="theme-toggle-btn" type="button" aria-label="Switch between light and dark mode" class="w-9 h-9 rounded-xl bg-stonecream hover:bg-evergreen text-evergreen hover:text-alabaster border border-sandborder flex items-center justify-center transition-colors cursor-pointer" title="Toggle Light / Night Mode">
+                            <!-- Sun Icon (shown in Night Mode to switch to Light) -->
+                            <svg id="theme-icon-sun" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+                            </svg>
+                            <!-- Moon Icon (shown in Light Mode to switch to Night) -->
+                            <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </button>
+
+                        <a href="Cole-Prendeville-Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-stonecream hover:bg-evergreen text-evergreen hover:text-alabaster border border-sandborder text-xs font-medium transition-all duration-200 cursor-pointer" title="Open Resume PDF">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span>Save Resume PDF</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section: Full-Bleed Top Banner Image with Blended Gradient Overlay -->
+        <section id="top" class="relative w-full overflow-hidden border-b border-sandborder bg-[#1D332B]">
+            <!-- Full-Width Background Image -->
+            <img src="IMG_5488.JPG"
+                 onerror="this.onerror=null; this.src='https://placehold.co/1800x900/1D332B/FAF8F4?text=Cole+Prendeville';"
+                 alt="Rocky Mountain autumn aspens and alpine valley banner"
+                 class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]" />
+
+            <!-- Multi-Stop Directional Gradient Overlay for High-Contrast Editorial Readability -->
+            <div class="hero-gradient-side absolute inset-0"></div>
+            <div class="hero-gradient-bottom absolute inset-0"></div>
+
+            <!-- Hero Foreground Content -->
+            <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+                <div class="max-w-2xl">
+                    <!-- Orange Display Headline -->
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-terracotta tracking-tight leading-[1.08] mb-5">
+                        Human-Centered AI & <br> Interface Engineering
+                    </h1>
+                    <!-- Display Headline -->
+                    <h1 id="hero-roulette-name" class="inline-block font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-[#FAF8F4] tracking-tight leading-[1.08] mb-5 cursor-default">
+                        Cole Prendeville
+                    </h1>
+
+                    <!-- Short Editorial Bio -->
+                    <p class="text-sm sm:text-base text-[#FAF8F4]/80 leading-relaxed max-w-xl">
+                        Computer Science &amp; Web Design senior at <span class="text-[#FAF8F4] font-semibold">Santa Clara University</span>. I build intuitive digital products by blending <span class="text-[#FAF8F4] font-semibold">human-centered UI/UX design</span>, scalable data architecture, and applied AI.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 01: About Me & Continuous Full-Width Photo Strip -->
+        <section id="about" class="pt-14 sm:pt-20 pb-0 border-t border-sandborder bg-alabaster/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    <!-- Section Header -->
+                    <div class="lg:col-span-4">
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-2">01 / About Me</span>
+                        <h2 class="font-serif text-3xl font-medium text-evergreen tracking-tight">Engineering with an Artist’s Eye</h2>
+                    </div>
+
+                    <!-- Editorial Narrative -->
+                    <div class="lg:col-span-8 space-y-5 text-base text-mossgray leading-relaxed">
+                        <p>
+                            I’m a Senior at <strong class="font-semibold text-ink">Santa Clara University</strong> pursuing a B.S. in Computer Science (Web Design &amp; Engineering) alongside a minor in <strong class="font-semibold text-ink">Studio Art</strong>. Combining systems engineering with visual composition lets me build software that isn’t just technically sound, but intuitive and clear.
+                        </p>
+                        <p>
+                            Whether architecting unified enterprise data models for AI onboarding pipelines, refining LLM prompts to cut API overhead, or producing music and exploring the world, I thrive where analytical structure meets creative craft.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Continuous Full-Section-Width Photo Carousel directly below bio -->
+            <div class="mt-8 sm:mt-10 w-full">
+                <div class="carousel-viewport" id="photo-carousel" aria-label="Continuous photo gallery of Cole Prendeville">
+                    <div class="carousel-track" id="carousel-track"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 02: Technical Skills & Architecture -->
+        <section id="skills" class="py-12 sm:py-16 lg:py-24 border-t border-sandborder bg-stonecream/60">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-12">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-1.5 sm:mb-2">02 / Capabilities</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-evergreen tracking-tight">Skills &amp; Architecture</h2>
+                    </div>
+
+                    <!-- Interactive Category Filter Pills (Horizontal touch scroll on phones) -->
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 no-print" role="group" aria-label="Filter skills by category">
+                        <button data-filter="all" class="skill-filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium bg-evergreen text-alabaster transition-colors cursor-pointer">All</button>
+                        <button data-filter="tech" class="skill-filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium bg-alabaster text-mossgray border border-sandborder hover:border-evergreen transition-colors cursor-pointer">Technical &amp; AI</button>
+                        <button data-filter="general" class="skill-filter-btn shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium bg-alabaster text-mossgray border border-sandborder hover:border-evergreen transition-colors cursor-pointer">Core &amp; Operations</button>
+                    </div>
+                </div>
+
+                <!-- 6 Skill Cards Grid (First 3 visible on mobile, remaining 3 toggled via View More) -->
+                <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- AI & Data Engineering Card -->
+                    <div data-category="tech" class="skill-card editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-evergreen mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">AI &amp; Data Engineering</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Designing structured data models, evaluating LLM outputs, and automating enterprise workflows.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Databases</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">LLM Integration &amp; Evaluation</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Automation</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Anthropic (Claude)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">OpenAI</span>
+                        </div>
+                    </div>
+
+                    <!-- Front-End Design Card -->
+                    <div data-category="tech" class="skill-card editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-terracotta mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">Front-End Design</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Crafting intuitive user interfaces backed by wireframing, usability testing, and heuristic evaluation.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">UI/UX</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Heuristic Evaluation</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Wireframe</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">HTML</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">WordPress</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">C-Panel</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Intercom</span>
+                        </div>
+                    </div>
+
+                    <!-- Computer Programming Card -->
+                    <div data-category="tech" class="skill-card editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-evergreen mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">Computer Programming</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Systems languages, web runtimes, networked protocols, and automated end-to-end testing.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Python</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">TypeScript</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Java</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">C / C++</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Node.js</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Playwright</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Computer Networks</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">JSON</span>
+                        </div>
+                    </div>
+
+                    <!-- Office & Productivity Tools Card (Collapsed behind View More on mobile) -->
+                    <div data-category="general" class="skill-card skill-extra max-md:hidden editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-terracotta mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">Office &amp; Productivity Tools</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Enterprise CRM platforms, version control, creative suites, and everyday office documentation tools.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Salesforce</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">GitHub</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Eclipse</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Adobe</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">PowerPoint</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Excel</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Google Sheets</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Slack</span>
+                        </div>
+                    </div>
+
+                    <!-- Problem-Solving & Advanced Math Card (Collapsed behind View More on mobile) -->
+                    <div data-category="general" class="skill-card skill-extra max-md:hidden editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-evergreen mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">Problem-Solving &amp; Advanced Math</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Analytical modeling, quantitative reasoning, and mathematical foundations for engineering systems.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Calculus</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Differential Equations</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Probability &amp; Statistics</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Analytical Problem-Solving</span>
+                        </div>
+                    </div>
+
+                    <!-- Communication & Client Relations Card (Collapsed behind View More on mobile) -->
+                    <div data-category="general" class="skill-card skill-extra max-md:hidden editorial-card p-5 sm:p-6 rounded-2xl bg-alabaster border border-sandborder">
+                        <div class="w-10 h-10 rounded-xl bg-stonecream border border-sandborder flex items-center justify-center text-terracotta mb-4 sm:mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen mb-2">Communication</h3>
+                        <p class="text-xs text-mossgray leading-relaxed mb-4 sm:mb-5">Stakeholder alignment, live customer support operations, and technical team collaboration.</p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Public Speaking</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Customer Interactions</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Intercom Support</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Dev Team Communications</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile View More Dropdown Button for Skills (< 768px) -->
+                <div id="skills-more-wrap" class="mt-5 md:hidden no-print">
+                    <button id="skills-more-btn" type="button" aria-expanded="false" class="w-full py-3.5 px-4 rounded-xl bg-alabaster active:bg-stonecream text-evergreen border border-sandborder text-xs font-medium flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer">
+                        <span id="skills-more-label">View More Skills (3)</span>
+                        <svg id="skills-more-icon" class="w-4 h-4 text-terracotta transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="mt-6 flex items-center justify-end no-print">
+                    <button id="shuffle-skills-btn" type="button" aria-label="Shuffle skill cards" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider text-evergreen bg-alabaster hover:bg-terracotta hover:text-alabaster border border-sandborder hover:border-terracotta transition-all duration-200 shadow-sm active:scale-95 cursor-pointer">
+                        <svg class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </svg>
+                        <span>Shuffle</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 03: Experience Timeline -->
+        <section id="experience" class="py-12 sm:py-16 lg:py-24 border-t border-sandborder bg-alabaster">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-14">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-1.5 sm:mb-2">03 / Career Track</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-evergreen tracking-tight">Experience</h2>
+                    </div>
+
+                    <!-- Filter Toggle: All Roles vs Tech & Design Only -->
+                    <div class="inline-flex self-start md:self-auto items-center p-1 rounded-xl bg-stonecream border border-sandborder no-print">
+                        <button id="exp-all-btn" onclick="filterExperience('all')" class="px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium bg-evergreen text-alabaster transition-colors cursor-pointer">All Roles (5)</button>
+                        <button id="exp-tech-btn" onclick="filterExperience('tech')" class="px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium text-mossgray hover:text-evergreen transition-colors cursor-pointer">Tech &amp; Design</button>
+                    </div>
+                </div>
+
+                <!-- Experience Cards Container -->
+                <div class="space-y-4 sm:space-y-6">
+                    <!-- Role 1: Qualcomm -->
+                    <article data-role-type="tech" class="exp-item editorial-card p-5 sm:p-8 rounded-2xl bg-stonecream/50 border border-sandborder relative">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 sm:mb-5">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1">
+                                    <h3 class="font-serif text-lg sm:text-2xl font-medium text-evergreen">IT Intern / AI &amp; Data Solutions</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta font-mono text-[10px] sm:text-[11px] font-medium">Enterprise AI</span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-semibold text-ink">Qualcomm <span class="font-normal text-mossgray">&bull; San Diego, CA</span></p>
+                            </div>
+                            <span class="font-mono text-[11px] sm:text-xs text-evergreen bg-alabaster px-3 py-1.5 rounded-lg border border-sandborder self-start">
+                                June 2026 &ndash; September 2026
+                            </span>
+                        </div>
+
+                        <ul class="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-mossgray leading-relaxed mb-5 sm:mb-6">
+                            <li class="flex items-start gap-2.5 sm:gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-2 shrink-0"></span>
+                                <span>Led product data discovery &amp; classification across multiple business units to lay the technical foundation for an AI-driven customer onboarding redesign, defining classification rules and a unified data model to replace a fragmented, multi-system process &mdash; <strong class="font-semibold text-ink">projected to reduce customer onboarding time by more than 80%</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 sm:gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-2 shrink-0"></span>
+                                <span>Collaborated cross-functionally with legal, compliance, sales, and IT teams to redesign processes and data models.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 sm:gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-2 shrink-0"></span>
+                                <span>Effectively used AI (<strong class="font-semibold text-ink">Claude Opus</strong>) to create documentation across <strong class="font-semibold text-ink">240 Salesforce objects</strong>, reducing technical debt and providing a clear framework for future AI enablement.</span>
+                            </li>
+                        </ul>
+
+                        <!-- Highlight Metric Badges -->
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-3.5 sm:pt-4 border-t border-sandborder">
+                            <span class="px-2.5 py-1 rounded-lg bg-evergreen text-alabaster font-mono text-[11px] sm:text-xs">&gt;80% Onboarding Time Reduction</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-sandborder font-mono text-[11px] sm:text-xs text-evergreen">240 Salesforce Objects Documented</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-sandborder font-mono text-[11px] sm:text-xs text-mossgray">Claude Opus &amp; Data Modeling</span>
+                        </div>
+                    </article>
+
+                    <!-- Role 2: FastTrack CEO -->
+                    <article data-role-type="tech" class="exp-item editorial-card p-5 sm:p-8 rounded-2xl bg-stonecream/50 border border-sandborder">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 sm:mb-5">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1">
+                                    <h3 class="font-serif text-lg sm:text-2xl font-medium text-evergreen">UI/UX Designer / Frontend Developer / Consultant / Prompt Engineer</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-evergreen/10 text-evergreen font-mono text-[10px] sm:text-[11px] font-medium">Product &amp; AI</span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-semibold text-ink">FastTrack CEO <span class="font-normal text-mossgray">&bull; Cleveland, OH</span></p>
+                            </div>
+                            <span class="font-mono text-[11px] sm:text-xs text-evergreen bg-alabaster px-3 py-1.5 rounded-lg border border-sandborder self-start">
+                                April 2025 &ndash; May 2026
+                            </span>
+                        </div>
+
+                        <ul class="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-mossgray leading-relaxed mb-5 sm:mb-6">
+                            <li class="flex items-start gap-2.5 sm:gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-evergreen mt-2 shrink-0"></span>
+                                <span>Designed intuitive digital interfaces for multiple clients, collaborating across international teams to align design and strategy with stakeholder goals.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 sm:gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-evergreen mt-2 shrink-0"></span>
+                                <span>Optimized backend prompts for an <strong class="font-semibold text-ink">AI Medical Start-up</strong>, reducing API-related workloads and improving performance.</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-3.5 sm:pt-4 border-t border-sandborder">
+                            <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-sandborder font-mono text-[11px] sm:text-xs text-evergreen">UI/UX &amp; Frontend Architecture</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-sandborder font-mono text-[11px] sm:text-xs text-evergreen">AI Medical Startup Prompt Optimization</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-sandborder font-mono text-[11px] sm:text-xs text-mossgray">International Client Strategy</span>
+                        </div>
+                    </article>
+
+                    <!-- Compact 3-Column Row for Hospitality Roles (collapsed behind View More on mobile) -->
+                    <div id="hospitality-grid" class="grid max-md:hidden grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+                        <!-- Role 3: Mount Vernon Canyon Club -->
+                        <article data-role-type="hospitality" class="exp-item editorial-card p-4 sm:p-5 rounded-2xl bg-alabaster border border-sandborder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-stonecream border border-sandborder font-mono text-[10px] text-mossgray">Hospitality</span>
+                                    <span class="font-mono text-[11px] text-mossgray">Golden, CO</span>
+                                </div>
+                                <h3 class="font-serif text-base sm:text-lg font-medium text-evergreen leading-snug mb-1">Server / Barback / Wedding Server</h3>
+                                <p class="text-xs font-semibold text-ink mb-2.5">Mount Vernon Canyon Club</p>
+                                <p class="text-xs text-mossgray leading-relaxed">
+                                    Delivered attentive member dining, bar, and private banquet service across high-volume events and weddings.
+                                </p>
+                            </div>
+                            <div class="mt-3.5 sm:mt-4 pt-2.5 sm:pt-3 border-t border-sandborder/80">
+                                <span class="font-mono text-[11px] text-mossgray">May 2022 &ndash; Sep 2025</span>
+                            </div>
+                        </article>
+
+                        <!-- Role 4: Chart House -->
+                        <article data-role-type="hospitality" class="exp-item editorial-card p-4 sm:p-5 rounded-2xl bg-alabaster border border-sandborder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-stonecream border border-sandborder font-mono text-[10px] text-mossgray">Hospitality</span>
+                                    <span class="font-mono text-[11px] text-mossgray">Golden, CO</span>
+                                </div>
+                                <h3 class="font-serif text-base sm:text-lg font-medium text-evergreen leading-snug mb-1">Busser</h3>
+                                <p class="text-xs font-semibold text-ink mb-2.5">Chart House</p>
+                                <p class="text-xs text-mossgray leading-relaxed">
+                                    Supported fast-paced dining room operations, table resets, and front-of-house coordination during peak service.
+                                </p>
+                            </div>
+                            <div class="mt-3.5 sm:mt-4 pt-2.5 sm:pt-3 border-t border-sandborder/80">
+                                <span class="font-mono text-[11px] text-mossgray">Apr 2021 &ndash; May 2022</span>
+                            </div>
+                        </article>
+
+                        <!-- Role 5: Vice - Kitchen, Wine, Whiskey -->
+                        <article data-role-type="hospitality" class="exp-item editorial-card p-4 sm:p-5 rounded-2xl bg-alabaster border border-sandborder flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-stonecream border border-sandborder font-mono text-[10px] text-mossgray">Culinary Ops</span>
+                                    <span class="font-mono text-[11px] text-mossgray">Golden, CO</span>
+                                </div>
+                                <h3 class="font-serif text-base sm:text-lg font-medium text-evergreen leading-snug mb-1">Dishwasher &amp; Kitchen Hand</h3>
+                                <p class="text-xs font-semibold text-ink mb-2.5">Vice &ndash; Kitchen, Wine, Whiskey</p>
+                                <p class="text-xs text-mossgray leading-relaxed">
+                                    Maintained back-of-house readiness, dishware sanitation, and prep support throughout evening dinner shifts.
+                                </p>
+                            </div>
+                            <div class="mt-3.5 sm:mt-4 pt-2.5 sm:pt-3 border-t border-sandborder/80">
+                                <span class="font-mono text-[11px] text-mossgray">Aug 2019 &ndash; Apr 2021</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Mobile View More Dropdown Button for Experience (< 768px) -->
+                    <div id="exp-more-wrap" class="md:hidden no-print">
+                        <button id="exp-more-btn" type="button" aria-expanded="false" class="w-full py-3.5 px-4 rounded-xl bg-stonecream/80 active:bg-stonecream text-evergreen border border-sandborder text-xs font-medium flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer">
+                            <span id="exp-more-label">View More Experience (3)</span>
+                            <svg id="exp-more-icon" class="w-4 h-4 text-terracotta transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 04: Beyond the Workplace (Activities & Interests) -->
+        <section id="interests" class="py-12 sm:py-16 lg:py-24 border-t border-sandborder bg-stonecream/50">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+                <div class="mb-7 sm:mb-10">
+                    <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-1.5 sm:mb-2">04 / Activities &amp; Interests</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-medium text-evergreen tracking-tight">Beyond the Workplace</h2>
+                </div>
+
+                <!-- Side-by-side on md+, stacked comfortably on mobile -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                    <!-- Music Card -->
+                    <div id="bunkhouse-music-card" class="editorial-card flex flex-col p-5 sm:p-7 rounded-2xl bg-alabaster border border-sandborder transition-all duration-700">
+                        <div class="flex items-center gap-3.5 mb-3.5 sm:mb-4">
+                            <span id="bunkhouse-icon-box" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-evergreen text-alabaster flex items-center justify-center shrink-0 transition-colors duration-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <h3 id="bunkhouse-title" class="font-serif text-lg sm:text-xl font-medium text-evergreen transition-colors duration-700">Music &amp; Audio Production</h3>
+                                <span id="bunkhouse-subtitle" class="font-mono text-[11px] sm:text-xs text-terracotta block">Artist for Bunkhouse on Spotify</span>
+                            </div>
+                        </div>
+
+                        <p id="bunkhouse-desc" class="text-xs sm:text-sm text-mossgray leading-relaxed mb-4 sm:mb-5 transition-colors duration-700">
+                            Active recording artist, sound engineer, and creative director handling digital marketing, social media campaigns, and video editing for <a id="bunkhouse-link" href="https://open.spotify.com/artist/5lIR6ER74KlAIojrQy10cz?si=cXRe8LpvSxmmcxpDpBPIsg" target="_blank" rel="noopener noreferrer" class="text-evergreen font-medium underline decoration-terracotta underline-offset-4 hover:text-terracotta transition-colors">Bunkhouse</a>.
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="bunkhouse-tag px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink transition-colors duration-700">Sound Engineering</span>
+                            <span class="bunkhouse-tag px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink transition-colors duration-700">Video Editing</span>
+                            <span class="bunkhouse-tag px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink transition-colors duration-700">Digital Marketing</span>
+                            <span class="bunkhouse-tag px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink transition-colors duration-700">Social Media</span>
+                        </div>
+
+                        <!-- Bottom-Center Dock Target inside Bunkhouse Card -->
+                        <div id="bunkhouse-player-dock" class="mt-auto pt-5 min-h-[56px] flex items-center justify-center"></div>
+                    </div>
+
+                    <!-- Outdoor Activity Card -->
+                    <div class="editorial-card p-5 sm:p-7 rounded-2xl bg-alabaster border border-sandborder transition-all duration-700">
+                        <div class="flex items-center gap-3.5 mb-3.5 sm:mb-4">
+                            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-terracotta text-alabaster flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l6-9 4 5 4-7 4 11H3z"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <h3 class="font-serif text-lg sm:text-xl font-medium text-evergreen">Outdoor Activity</h3>
+                                <span class="font-mono text-[11px] sm:text-xs text-mossgray">Colorado Front Range &amp; California Coast</span>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-mossgray leading-relaxed mb-4 sm:mb-5">
+                            Raised in Golden, Colorado with a lifelong passion for the Outdoors: Camping, Hiking, Skiing, and Rock Climbing have always been my life.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Hiking</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Camping</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Skiing</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Rock Climbing</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stonecream border border-sandborder font-mono text-[11px] sm:text-xs text-ink">Soccer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer & Contact Bar -->
+        <footer class="site-footer py-12 sm:py-16 border-t border-sandborder">
+            <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-7 sm:gap-8 pb-8 sm:pb-10 border-b border-current/15">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-2">Get in Touch</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-medium tracking-tight">Ready to design something special?</h2>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 no-print">
+                        <button onclick="copyToClipboard('coleprendeville@gmail.com', 'Email copied: coleprendeville@gmail.com')" class="px-5 py-3.5 sm:py-3 rounded-xl bg-terracotta hover:bg-[#b55b3c] active:scale-[0.99] text-[#FAF8F4] font-medium text-xs sm:text-sm transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <span>coleprendeville@gmail.com</span>
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                        </button>
+
+                        <a href="https://www.linkedin.com/in/cole-prendeville-5420171b5/" target="_blank" rel="noopener noreferrer" class="px-4 py-3.5 sm:py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.99] text-current border border-white/20 text-xs sm:text-sm font-medium transition-colors text-center">
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs opacity-60 font-mono text-center sm:text-left">
+                    <span>&copy; 2026 Cole Prendeville. All rights reserved.</span>
+                    <span>Santa Clara University &bull; Class of 2027</span>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating MP3 Mini-Player (Floats in bottom-right of center column, docks into Bunkhouse card on scroll) -->
+        <div id="floating-player-anchor" class="sticky bottom-4 sm:bottom-5 z-40 pointer-events-none flex justify-end px-4 sm:px-6 pb-4 -mt-14 min-h-[56px] no-print">
+            <div id="music-widget" class="pointer-events-auto flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-evergreen/95 backdrop-blur-md text-alabaster border border-sandborder/25 shadow-[0_12px_32px_-8px_rgba(29,51,43,0.45)] transition-all duration-700">
+                <!-- Play / Pause & Song Title -->
+                <button id="music-play-toggle" type="button" title="Play / Pause Bunkhouse" class="flex items-center gap-2 pl-1 pr-1 py-0.5 rounded-full hover:bg-alabaster/10 transition-colors cursor-pointer">
+                    <span id="music-status-dot" class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+                    <span id="music-track-label" class="font-mono text-[11px] tracking-tight text-alabaster/95 max-w-[125px] truncate">Bunkhouse</span>
+                </button>
+
+                <!-- Next Track Skip Button -->
+                <button id="music-next-btn" type="button" aria-label="Next song" title="Next song" class="w-6 h-6 rounded-full hover:bg-alabaster/15 text-alabaster/80 hover:text-alabaster flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                        <line x1="19" y1="5" x2="19" y2="19"></line>
+                    </svg>
+                </button>
+
+                <!-- Mute Button + Vertical Volume Bar Popover -->
+                <div id="volume-control-wrap" class="volume-control-wrap relative flex items-center justify-center shrink-0">
+                    <!-- Vertical Slider Popover -->
+                    <div id="volume-popover" class="volume-popover z-50 px-2.5 py-3 rounded-2xl backdrop-blur-md shadow-[0_12px_28px_-6px_rgba(17,23,30,0.45)] flex flex-col items-center gap-2">
+                        <span id="volume-percent-label" class="font-mono text-[10px] leading-none opacity-85 select-none">22%</span>
+                        <div id="volume-track" role="slider" tabindex="0" aria-label="Adjust Bunkhouse music volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22" class="relative w-5 h-24 flex items-center justify-center cursor-pointer touch-none select-none">
+                            <div class="volume-track-rail w-1.5 h-full rounded-full overflow-hidden relative pointer-events-none">
+                                <div id="volume-fill" class="absolute bottom-0 left-0 right-0 rounded-full bg-terracotta" style="height: 22%;"></div>
+                            </div>
+                            <div id="volume-thumb" class="volume-track-thumb absolute left-1/2 -translate-x-1/2 translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-terracotta shadow-md pointer-events-none" style="bottom: 22%;"></div>
+                        </div>
+                    </div>
+
+                    <button id="music-mute-btn" type="button" aria-pressed="false" aria-label="Mute music" title="Mute / Adjust volume" class="w-7 h-7 rounded-full bg-alabaster/10 hover:bg-terracotta text-alabaster flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer shrink-0">
+                        <!-- Speaker Icon (Unmuted State) -->
+                        <svg id="music-speaker-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        <!-- Sad Face (Muted State) -->
+                        <span id="music-sad-face" class="hidden text-sm leading-none select-none" aria-hidden="true">😢</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hovering Bottom-Right Background Toggle (Smiley = Lofi Landscape, Sad = Plain Background) -->
+    <button id="bg-mood-toggle" type="button" aria-pressed="true" aria-label="Toggle lofi landscape background" title="Switch to plain background" class="hidden md:flex fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 w-11 h-11 rounded-full bg-evergreen/95 hover:bg-terracotta text-alabaster border border-sandborder/30 shadow-[0_12px_30px_-6px_rgba(29,51,43,0.45)] items-center justify-center text-lg leading-none transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer no-print">
+        <span id="bg-mood-emoji" class="select-none" aria-hidden="true">😊</span>
+    </button>
+
+    <script>
+        // Photo Gallery Items for Continuous Carousel
+        const galleryItems = [
+            {
+                url: "DSC00263.JPEG",
+                alt: "Cole outdoors wearing a camo jacket and cap"
+            },
+            {
+                url: "IMG_0249.JPG",
+                alt: "Cole holding up a freshly caught bass by the lake"
+            },
+            {
+                url: "IMG_0917.JPEG",
+                alt: "Cole posing beside Balanced Rock in Arches National Park"
+            },
+            {
+                url: "IMG_0947.JPEG",
+                alt: "Cole smiling in front of steep mountain canyon peaks"
+            },
+            {
+                url: "IMG_1389.JPEG",
+                alt: "Celebrating a 21st birthday with homemade cake and candles"
+            },
+            {
+                url: "IMG_1409.JPEG",
+                alt: "Standing on green rolling hills overlooking the valley"
+            },
+            {
+                url: "IMG_1886.JPEG",
+                alt: "Cole holding a tabby kitten"
+            },
+            {
+                url: "IMG_5518.JPG",
+                alt: "Cole standing beside an alpine lake beneath rocky cliffs"
+            },
+            {
+                url: "IMG_8912.jpg",
+                alt: "Throwback childhood photo singing into microphones"
+            }
+        ];
+
+        // Continuous Smooth Carousel State with Momentum Inertia
+        const carouselState = {
+            x: 0,
+            velocity: 0,
+            dragVelocity: 0,
+            baseSpeed: 0.55,
+            direction: -1,
+            isDragging: false,
+            isHovering: false,
+            startX: 0,
+            lastPointerX: 0,
+            lastPointerTime: 0,
+            lastFrameTime: performance.now(),
+            loopWidth: 0
+        };
+
+        /**
+         * Build continuous looping photo strip inside #carousel-track
+         */
+        function buildCarousel() {
+            const track = document.getElementById('carousel-track');
+            if (!track) return;
+
+            const items = [...galleryItems, ...galleryItems, ...galleryItems];
+            track.innerHTML = '';
+
+            items.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'carousel-card';
+
+                const img = document.createElement('img');
+                img.src = item.url;
+                img.alt = item.alt;
+                img.loading = idx < 10 ? 'eager' : 'lazy';
+                img.draggable = false;
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.src = `https://placehold.co/400x500/E7E0D3/1D332B?text=${encodeURIComponent(item.url)}`;
+                };
+
+                card.appendChild(img);
+                track.appendChild(card);
+            });
+
+            updateCarouselLoopWidth();
+        }
+
+        function updateCarouselLoopWidth() {
+            const track = document.getElementById('carousel-track');
+            if (!track) return;
+            carouselState.loopWidth = track.scrollWidth / 3;
+        }
+
+        /**
+         * Continuous requestAnimationFrame loop with organic momentum inertia
+         */
+        function animateCarousel(now = performance.now()) {
+            const dtFactor = Math.min((now - carouselState.lastFrameTime) / 16.667, 2.5);
+            carouselState.lastFrameTime = now;
+
+            const track = document.getElementById('carousel-track');
+            if (track && carouselState.loopWidth > 0) {
+                if (!carouselState.isDragging) {
+                    const targetSpeed = carouselState.isHovering ? 0 : carouselState.baseSpeed * carouselState.direction;
+                    carouselState.x += (targetSpeed - carouselState.velocity) * dtFactor;
+
+                    carouselState.velocity *= Math.pow(0.93, dtFactor);
+                    if (Math.abs(carouselState.velocity) < 0.01) {
+                        carouselState.velocity = 0;
+                    }
+                }
+
+                while (carouselState.x <= -carouselState.loopWidth * 2) {
+                    carouselState.x += carouselState.loopWidth;
+                    if (carouselState.isDragging) carouselState.startX += carouselState.loopWidth;
+                }
+                while (carouselState.x > -carouselState.loopWidth) {
+                    carouselState.x -= carouselState.loopWidth;
+                    if (carouselState.isDragging) carouselState.startX -= carouselState.loopWidth;
+                }
+
+                track.style.transform = `translate3d(${carouselState.x}px, 0, 0)`;
+            }
+            requestAnimationFrame(animateCarousel);
+        }
+
+        /**
+         * Pointer drag & flick momentum handlers for desktop & touch
+         */
+        function initCarouselInteractions() {
+            const viewport = document.getElementById('photo-carousel');
+            if (!viewport) return;
+
+            const onPointerDown = (clientX) => {
+                carouselState.isDragging = true;
+                carouselState.startX = clientX - carouselState.x;
+                carouselState.lastPointerX = clientX;
+                carouselState.lastPointerTime = performance.now();
+                carouselState.dragVelocity = 0;
+            };
+
+            const onPointerMove = (clientX) => {
+                if (!carouselState.isDragging) return;
+                const now = performance.now();
+                const dt = Math.max(now - carouselState.lastPointerTime, 1);
+                const dx = clientX - carouselState.lastPointerX;
+
+                const instantVel = (-dx / dt) * 16.67;
+                carouselState.dragVelocity = carouselState.dragVelocity * 0.4 + instantVel * 0.6;
+
+                carouselState.x = clientX - carouselState.startX;
+                carouselState.lastPointerX = clientX;
+                carouselState.lastPointerTime = now;
+            };
+
+            const onPointerUp = () => {
+                if (!carouselState.isDragging) return;
+                carouselState.isDragging = false;
+
+                const timeSinceMove = performance.now() - carouselState.lastPointerTime;
+                if (timeSinceMove < 80) {
+                    carouselState.velocity = Math.max(-24, Math.min(24, carouselState.dragVelocity));
+
+                    if (carouselState.velocity < -0.5) {
+                        carouselState.direction = 1;
+                    } else if (carouselState.velocity > 0.5) {
+                        carouselState.direction = -1;
+                    }
+                } else {
+                    carouselState.velocity = 0;
+                }
+            };
+
+            viewport.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                onPointerDown(e.clientX);
+            });
+            window.addEventListener('mousemove', (e) => onPointerMove(e.clientX));
+            window.addEventListener('mouseup', onPointerUp);
+
+            viewport.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    onPointerDown(e.touches[0].clientX);
+                }
+            }, { passive: true });
+            viewport.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) {
+                    onPointerMove(e.touches[0].clientX);
+                }
+            }, { passive: true });
+            viewport.addEventListener('touchend', onPointerUp);
+            viewport.addEventListener('touchcancel', onPointerUp);
+
+            window.addEventListener('resize', updateCarouselLoopWidth);
+        }
+
+        /**
+         * Floating Rounded Pill Header & Sliding Evergreen Section Highlight
+         */
+        function initNavEffects() {
+            const header = document.getElementById('site-header');
+            const pillBox = document.getElementById('nav-pill-box');
+            const nav = document.getElementById('primary-nav');
+            const activePill = document.getElementById('nav-active-pill');
+            const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+            const sections = ['about', 'skills', 'experience', 'interests']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+
+            let currentActiveId = null;
+
+            function updateActiveHighlight(sectionId) {
+                if (!nav || !activePill) return;
+                const targetLink = navLinks.find(link => link.dataset.section === sectionId);
+
+                navLinks.forEach(link => {
+                    if (link.dataset.section === sectionId) {
+                        link.classList.remove('text-mossgray', 'hover:text-evergreen');
+                        link.classList.add('text-alabaster');
+                    } else {
+                        link.classList.remove('text-alabaster');
+                        link.classList.add('text-mossgray', 'hover:text-evergreen');
+                    }
+                });
+
+                if (!targetLink) {
+                    activePill.style.opacity = '0';
+                    currentActiveId = null;
+                    return;
+                }
+
+                activePill.style.width = `${targetLink.offsetWidth}px`;
+                activePill.style.transform = `translateX(${targetLink.offsetLeft}px)`;
+                activePill.style.opacity = '1';
+                currentActiveId = sectionId;
+            }
+
+            function onScroll() {
+                const scrollY = window.scrollY;
+
+                if (header && pillBox) {
+                    if (scrollY > 24) {
+                        header.classList.add('pt-2.5', 'px-3', 'sm:px-5');
+                        pillBox.classList.remove('w-full', 'border-b');
+                        pillBox.classList.add('max-w-4xl', 'rounded-2xl', 'border', 'border-sandborder', 'shadow-[0_12px_32px_-8px_rgba(29,51,43,0.14)]');
+                    } else {
+                        header.classList.remove('pt-2.5', 'px-3', 'sm:px-5');
+                        pillBox.classList.add('w-full', 'border-b');
+                        pillBox.classList.remove('max-w-4xl', 'rounded-2xl', 'border', 'shadow-[0_12px_32px_-8px_rgba(29,51,43,0.14)]');
+                    }
+                }
+
+                const triggerPoint = scrollY + 180;
+                let activeSection = null;
+                for (const sec of sections) {
+                    if (triggerPoint >= sec.offsetTop) {
+                        activeSection = sec.id;
+                    }
+                }
+
+                if (activeSection !== currentActiveId) {
+                    updateActiveHighlight(activeSection);
+                }
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', () => {
+                if (currentActiveId) updateActiveHighlight(currentActiveId);
+            });
+            onScroll();
+        }
+
+        /**
+         * Section 02: Skills Filter & Mobile View More Dropdown
+         */
+        function initSkillsControls() {
+            const filterBtns = document.querySelectorAll('.skill-filter-btn');
+            const cards = document.querySelectorAll('.skill-card');
+            const moreWrap = document.getElementById('skills-more-wrap');
+            const moreBtn = document.getElementById('skills-more-btn');
+            const moreLabel = document.getElementById('skills-more-label');
+            const moreIcon = document.getElementById('skills-more-icon');
+            let skillsExpanded = false;
+
+            if (moreBtn) {
+                moreBtn.addEventListener('click', () => {
+                    skillsExpanded = !skillsExpanded;
+                    moreBtn.setAttribute('aria-expanded', String(skillsExpanded));
+                    document.querySelectorAll('.skill-extra').forEach(card => {
+                        card.classList.toggle('max-md:hidden', !skillsExpanded);
+                    });
+                    if (moreLabel) {
+                        moreLabel.textContent = skillsExpanded ? 'Show Fewer Skills' : 'View More Skills (3)';
+                    }
+                    if (moreIcon) {
+                        moreIcon.style.transform = skillsExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+                    }
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-evergreen', 'text-alabaster');
+                        b.classList.add('bg-alabaster', 'text-mossgray', 'border', 'border-sandborder');
+                    });
+                    btn.classList.remove('bg-alabaster', 'text-mossgray', 'border', 'border-sandborder');
+                    btn.classList.add('bg-evergreen', 'text-alabaster');
+
+                    cards.forEach(card => {
+                        const matches = filter === 'all' || card.dataset.category === filter;
+                        card.style.display = matches ? '' : 'none';
+                        if (filter !== 'all' && matches) {
+                            card.classList.remove('max-md:hidden');
+                        } else if (filter === 'all' && card.classList.contains('skill-extra') && !skillsExpanded) {
+                            card.classList.add('max-md:hidden');
+                        }
+                    });
+
+                    if (moreWrap) {
+                        moreWrap.style.display = filter === 'all' ? '' : 'none';
+                    }
+                });
+            });
+
+            // Bottom-Right Shuffle Button: Gather visible skill cards to center & deal in random order
+            const shuffleBtn = document.getElementById('shuffle-skills-btn');
+            const skillsGrid = document.getElementById('skills-grid');
+            let isShufflingSkills = false;
+
+            if (shuffleBtn && skillsGrid) {
+                shuffleBtn.addEventListener('click', () => {
+                    if (isShufflingSkills) return;
+
+                    const allCards = Array.from(skillsGrid.querySelectorAll('.skill-card'));
+                    const visibleCards = allCards.filter(card => card.offsetParent !== null);
+                    if (visibleCards.length < 2) return;
+
+                    isShufflingSkills = true;
+                    shuffleBtn.disabled = true;
+
+                    const icon = shuffleBtn.querySelector('svg');
+                    if (icon) icon.style.transform = 'rotate(180deg)';
+
+                    const gridRect = skillsGrid.getBoundingClientRect();
+                    skillsGrid.style.minHeight = `${gridRect.height}px`;
+
+                    const centerX = gridRect.left + gridRect.width / 2;
+                    const centerY = gridRect.top + gridRect.height / 2;
+
+                    visibleCards.forEach((card, idx) => {
+                        const rect = card.getBoundingClientRect();
+                        const dx = centerX - (rect.left + rect.width / 2);
+                        const dy = centerY - (rect.top + rect.height / 2);
+                        const slightTilt = ((idx % 5) - 2) * 2.5;
+
+                        card.style.position = 'relative';
+                        card.style.zIndex = String(15 + idx);
+                        card.style.transition = 'transform 340ms cubic-bezier(0.34, 1.35, 0.64, 1)';
+                        card.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.88) rotate(${slightTilt}deg)`;
+                    });
+
+                    setTimeout(() => {
+                        const shuffled = [...allCards];
+                        for (let i = shuffled.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                        }
+
+                        shuffled.forEach(card => skillsGrid.appendChild(card));
+
+                        const activeFilterBtn = document.querySelector('.skill-filter-btn.bg-evergreen');
+                        const activeFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+                        if (activeFilter === 'all' && !skillsExpanded) {
+                            shuffled.forEach((card, idx) => {
+                                card.classList.toggle('skill-extra', idx >= 3);
+                                card.classList.toggle('max-md:hidden', idx >= 3);
+                            });
+                        }
+
+                        const newlyVisible = shuffled.filter(card => card.offsetParent !== null);
+
+                        newlyVisible.forEach((card, idx) => {
+                            card.style.transition = 'none';
+                            card.style.transform = 'none';
+                            const newRect = card.getBoundingClientRect();
+                            const dx = centerX - (newRect.left + newRect.width / 2);
+                            const dy = centerY - (newRect.top + newRect.height / 2);
+                            const slightTilt = ((idx % 5) - 2) * 2.5;
+                            card.style.position = 'relative';
+                            card.style.zIndex = String(15 + idx);
+                            card.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.88) rotate(${slightTilt}deg)`;
+                        });
+
+                        void skillsGrid.offsetWidth;
+
+                        newlyVisible.forEach((card, idx) => {
+                            const delay = idx * 35;
+                            card.style.transition = `transform 440ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`;
+                            card.style.transform = 'translate3d(0, 0, 0) scale(1) rotate(0deg)';
+                        });
+
+                        setTimeout(() => {
+                            allCards.forEach(card => {
+                                card.style.position = '';
+                                card.style.zIndex = '';
+                                card.style.transition = '';
+                                card.style.transform = '';
+                            });
+                            skillsGrid.style.minHeight = '';
+                            if (icon) icon.style.transform = '';
+                            shuffleBtn.disabled = false;
+                            isShufflingSkills = false;
+                        }, 480 + newlyVisible.length * 35);
+                    }, 360);
+                });
+            }
+        }
+
+        /**
+         * Section 03: Experience Filter & Mobile View More Dropdown
+         */
+        let expExpanded = false;
+
+        function filterExperience(type) {
+            const allBtn = document.getElementById('exp-all-btn');
+            const techBtn = document.getElementById('exp-tech-btn');
+            const hospitalityGrid = document.getElementById('hospitality-grid');
+            const expMoreWrap = document.getElementById('exp-more-wrap');
+
+            if (type === 'all') {
+                allBtn.classList.add('bg-evergreen', 'text-alabaster');
+                allBtn.classList.remove('text-mossgray', 'hover:text-evergreen');
+                techBtn.classList.remove('bg-evergreen', 'text-alabaster');
+                techBtn.classList.add('text-mossgray', 'hover:text-evergreen');
+
+                if (hospitalityGrid) {
+                    hospitalityGrid.style.display = '';
+                    hospitalityGrid.classList.toggle('max-md:hidden', !expExpanded);
+                }
+                if (expMoreWrap) expMoreWrap.style.display = '';
+            } else {
+                techBtn.classList.add('bg-evergreen', 'text-alabaster');
+                techBtn.classList.remove('text-mossgray', 'hover:text-evergreen');
+                allBtn.classList.remove('bg-evergreen', 'text-alabaster');
+                allBtn.classList.add('text-mossgray', 'hover:text-evergreen');
+
+                if (hospitalityGrid) hospitalityGrid.style.display = 'none';
+                if (expMoreWrap) expMoreWrap.style.display = 'none';
+            }
+        }
+
+        function initExperienceControls() {
+            const expMoreBtn = document.getElementById('exp-more-btn');
+            const expMoreLabel = document.getElementById('exp-more-label');
+            const expMoreIcon = document.getElementById('exp-more-icon');
+            const hospitalityGrid = document.getElementById('hospitality-grid');
+
+            if (expMoreBtn && hospitalityGrid) {
+                expMoreBtn.addEventListener('click', () => {
+                    expExpanded = !expExpanded;
+                    expMoreBtn.setAttribute('aria-expanded', String(expExpanded));
+                    hospitalityGrid.classList.toggle('max-md:hidden', !expExpanded);
+                    if (expMoreLabel) {
+                        expMoreLabel.textContent = expExpanded ? 'Show Fewer Roles' : 'View More Experience (3)';
+                    }
+                    if (expMoreIcon) {
+                        expMoreIcon.style.transform = expExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+                    }
+                });
+            }
+        }
+
+        /**
+         * Clipboard Helper with Toast Banner (No alert())
+         */
+        let toastTimer = null;
+        function copyToClipboard(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(message || 'Copied to clipboard');
+            } catch (err) {
+                showToast('Unable to copy automatically');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            const msgEl = document.getElementById('toast-message');
+            if (!banner || !msgEl) return;
+
+            msgEl.textContent = msg;
+            banner.classList.remove('translate-y-24', 'opacity-0');
+            banner.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('translate-y-24', 'opacity-0');
+                banner.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Initialize all interactive modules on load
+        window.addEventListener('DOMContentLoaded', () => {
+            buildCarousel();
+            initCarouselInteractions();
+            requestAnimationFrame(animateCarousel);
+            initNavEffects();
+            initSkillsControls();
+            initExperienceControls();
+
+            // Font Roulette on Hover for "Cole Prendeville" (Navbar & Hero)
+            const rouletteFonts = [
+                { family: "'Newsreader', Georgia, serif", style: 'normal', weight: '500' },
+                { family: "'Playfair Display', Georgia, serif", style: 'italic', weight: '600' },
+                { family: "'Space Grotesk', sans-serif", style: 'normal', weight: '600' },
+                { family: "'Fraunces', Georgia, serif", style: 'italic', weight: '600' },
+                { family: "'JetBrains Mono', monospace", style: 'normal', weight: '500' },
+                { family: "'Syne', sans-serif", style: 'normal', weight: '700' },
+                { family: "'Instrument Serif', Georgia, serif", style: 'italic', weight: '400' },
+                { family: "'Silkscreen', monospace", style: 'normal', weight: '400' },
+                { family: "'Cormorant Garamond', Georgia, serif", style: 'italic', weight: '600' },
+                { family: "'Bebas Neue', sans-serif", style: 'normal', weight: '400' },
+                { family: "'DM Serif Display', Georgia, serif", style: 'normal', weight: '400' },
+                { family: "'Bodoni Moda', Georgia, serif", style: 'italic', weight: '600' },
+                { family: "'Caveat', cursive", style: 'normal', weight: '600' },
+                { family: "'Fira Code', monospace", style: 'normal', weight: '500' }
+            ];
+
+            function attachFontRoulette(triggerEl, targetEl) {
+                if (!triggerEl || !targetEl) return;
+                let spinTimer = null;
+                let fontIdx = 0;
+
+                triggerEl.addEventListener('mouseenter', () => {
+                    if (spinTimer) return;
+                    spinTimer = setInterval(() => {
+                        fontIdx = (fontIdx + 1) % rouletteFonts.length;
+                        const next = rouletteFonts[fontIdx];
+                        targetEl.style.fontFamily = next.family;
+                        targetEl.style.fontStyle = next.style;
+                        targetEl.style.fontWeight = next.weight;
+                    }, 120);
+                });
+
+                triggerEl.addEventListener('mouseleave', () => {
+                    if (spinTimer) {
+                        clearInterval(spinTimer);
+                        spinTimer = null;
+                    }
+                });
+            }
+
+            attachFontRoulette(document.getElementById('brand-link'), document.getElementById('roulette-name'));
+            const heroNameEl = document.getElementById('hero-roulette-name');
+            attachFontRoulette(heroNameEl, heroNameEl);
+
+            // =========================================================
+            // LOCAL BUNKHOUSE MP3 MINI-PLAYER & SCROLL-DOCKING CARD
+            // =========================================================
+            const bunkhouseTracks = [
+                { title: 'Can We Stay', src: 'bunkhouse-track-1.mp3' },
+                { title: 'Pocket of My Mind', src: 'bunkhouse-track-2.mp3' },
+                { title: 'New Age', src: 'bunkhouse-track-3.mp3' },
+                { title: 'Part of Us', src: 'bunkhouse-track-4.mp3' },
+                { title: 'Choose You', src: 'bunkhouse-track-5.mp3' }
+            ];
+
+            const DEFAULT_VOLUME = 0.22; // 22% gentle background volume
+            const bgAudio = new Audio();
+            bgAudio.volume = DEFAULT_VOLUME;
+            bgAudio.preload = 'metadata';
+
+            const musicWidget = document.getElementById('music-widget');
+            const floatingAnchor = document.getElementById('floating-player-anchor');
+            const bunkhouseDock = document.getElementById('bunkhouse-player-dock');
+            const bunkhouseCard = document.getElementById('bunkhouse-music-card');
+            const bunkhouseIconBox = document.getElementById('bunkhouse-icon-box');
+            const bunkhouseTitle = document.getElementById('bunkhouse-title');
+            const bunkhouseDesc = document.getElementById('bunkhouse-desc');
+            const bunkhouseLink = document.getElementById('bunkhouse-link');
+            const bunkhouseTags = document.querySelectorAll('.bunkhouse-tag');
+            let isDockedToBunkhouse = false;
+
+            const playToggleBtn = document.getElementById('music-play-toggle');
+            const nextBtn = document.getElementById('music-next-btn');
+            const muteBtn = document.getElementById('music-mute-btn');
+            const volumeControlWrap = document.getElementById('volume-control-wrap');
+            const volumeTrack = document.getElementById('volume-track');
+            const volumeFill = document.getElementById('volume-fill');
+            const volumeThumb = document.getElementById('volume-thumb');
+            const volumePercentLabel = document.getElementById('volume-percent-label');
+            const speakerIcon = document.getElementById('music-speaker-icon');
+            const sadFace = document.getElementById('music-sad-face');
+            const statusDot = document.getElementById('music-status-dot');
+            const trackLabel = document.getElementById('music-track-label');
+
+            let currentTrackIdx = 0;
+            let isMuted = false;
+            let lastNonZeroVolume = DEFAULT_VOLUME;
+            let hasUserInteractedWithMusic = false;
+
+            function syncVolumeSliderUI() {
+                const effectiveVol = isMuted ? 0 : bgAudio.volume;
+                const pct = Math.round(effectiveVol * 100);
+                if (volumeFill) volumeFill.style.height = `${pct}%`;
+                if (volumeThumb) volumeThumb.style.bottom = `${pct}%`;
+                if (volumePercentLabel) volumePercentLabel.textContent = `${pct}%`;
+                if (volumeTrack) volumeTrack.setAttribute('aria-valuenow', String(pct));
+            }
+
+            function setMusicVolume(newVol) {
+                const clamped = Math.max(0, Math.min(1, newVol));
+                bgAudio.volume = clamped;
+
+                if (clamped === 0) {
+                    isMuted = true;
+                    bgAudio.muted = true;
+                    if (muteBtn) muteBtn.setAttribute('aria-pressed', 'true');
+                } else {
+                    lastNonZeroVolume = clamped;
+                    if (isMuted) {
+                        isMuted = false;
+                        bgAudio.muted = false;
+                        if (muteBtn) muteBtn.setAttribute('aria-pressed', 'false');
+                    }
+                }
+                syncVolumeSliderUI();
+                updateMusicUI();
+            }
+
+            function applyBunkhouseCardTheme(isDark) {
+                if (!bunkhouseCard) return;
+
+                bunkhouseCard.classList.toggle('bg-alabaster', !isDark);
+                bunkhouseCard.classList.toggle('border-sandborder', !isDark);
+                bunkhouseCard.classList.toggle('bg-[#1D332B]', isDark);
+                bunkhouseCard.classList.toggle('border-[#1D332B]', isDark);
+                bunkhouseCard.classList.toggle('shadow-[0_18px_40px_-14px_rgba(29,51,43,0.45)]', isDark);
+
+                if (bunkhouseIconBox) {
+                    bunkhouseIconBox.classList.toggle('bg-evergreen', !isDark);
+                    bunkhouseIconBox.classList.toggle('text-alabaster', !isDark);
+                    bunkhouseIconBox.classList.toggle('bg-[#FAF8F4]/15', isDark);
+                    bunkhouseIconBox.classList.toggle('text-[#FAF8F4]', isDark);
+                }
+
+                if (bunkhouseTitle) {
+                    bunkhouseTitle.classList.toggle('text-evergreen', !isDark);
+                    bunkhouseTitle.classList.toggle('text-[#FAF8F4]', isDark);
+                }
+                if (bunkhouseDesc) {
+                    bunkhouseDesc.classList.toggle('text-mossgray', !isDark);
+                    bunkhouseDesc.classList.toggle('text-[#FAF8F4]/85', isDark);
+                }
+                if (bunkhouseLink) {
+                    bunkhouseLink.classList.toggle('text-evergreen', !isDark);
+                    bunkhouseLink.classList.toggle('text-[#FAF8F4]', isDark);
+                }
+
+                bunkhouseTags.forEach((tag) => {
+                    tag.classList.toggle('bg-stonecream', !isDark);
+                    tag.classList.toggle('border-sandborder', !isDark);
+                    tag.classList.toggle('text-ink', !isDark);
+                    tag.classList.toggle('bg-[#FAF8F4]/10', isDark);
+                    tag.classList.toggle('border-[#FAF8F4]/20', isDark);
+                    tag.classList.toggle('text-[#FAF8F4]/95', isDark);
+                });
+
+                if (musicWidget) {
+                    musicWidget.classList.toggle('bg-evergreen/95', !isDark);
+                    musicWidget.classList.toggle('text-alabaster', !isDark);
+                    musicWidget.classList.toggle('border-sandborder/25', !isDark);
+                    musicWidget.classList.toggle('bg-[#FAF8F4]/15', isDark);
+                    musicWidget.classList.toggle('text-[#FAF8F4]', isDark);
+                    musicWidget.classList.toggle('border-[#FAF8F4]/25', isDark);
+                    musicWidget.classList.toggle('shadow-none', isDark);
+                }
+            }
+
+            function syncBunkhouseCardState() {
+                if (!bunkhouseCard) return;
+                const isActivelyPlaying = !bgAudio.paused && !bgAudio.ended && !isMuted;
+                const shouldBeDark = isDockedToBunkhouse && isActivelyPlaying;
+
+                applyBunkhouseCardTheme(shouldBeDark);
+                bunkhouseCard.classList.toggle('bunkhouse-playing-pulse', shouldBeDark);
+            }
+
+            function loadTrack(index, autoplay = false) {
+                currentTrackIdx = (index + bunkhouseTracks.length) % bunkhouseTracks.length;
+                bgAudio.src = bunkhouseTracks[currentTrackIdx].src;
+                updateMusicUI();
+                if (autoplay && !isMuted) {
+                    bgAudio.play().catch(() => {});
+                }
+            }
+
+            function updateMusicUI() {
+                if (!trackLabel || !statusDot) return;
+                const isPlaying = !bgAudio.paused && !bgAudio.ended;
+                if (isPlaying) {
+                    hasUserInteractedWithMusic = true;
+                }
+
+                if (isMuted) {
+                    speakerIcon.classList.add('hidden');
+                    sadFace.classList.remove('hidden');
+                    trackLabel.textContent = 'Muted';
+                    statusDot.classList.remove('bg-[#1DB954]', 'animate-pulse');
+                    statusDot.classList.add('bg-terracotta');
+                } else {
+                    speakerIcon.classList.remove('hidden');
+                    sadFace.classList.add('hidden');
+                    const songTitle = bunkhouseTracks[currentTrackIdx].title;
+                    trackLabel.textContent = (isPlaying || hasUserInteractedWithMusic)
+                        ? songTitle
+                        : `Play • ${songTitle}`;
+                    statusDot.classList.toggle('bg-[#1DB954]', isPlaying);
+                    statusDot.classList.toggle('animate-pulse', isPlaying);
+                    statusDot.classList.toggle('bg-terracotta', !isPlaying);
+                }
+                syncBunkhouseCardState();
+            }
+
+            loadTrack(0, false);
+
+            bgAudio.addEventListener('ended', () => loadTrack(currentTrackIdx + 1, true));
+            bgAudio.addEventListener('play', updateMusicUI);
+            bgAudio.addEventListener('pause', updateMusicUI);
+            bgAudio.addEventListener('error', () => {
+                showToast(`Missing audio file: ${bunkhouseTracks[currentTrackIdx].src}`);
+                updateMusicUI();
+            });
+
+            if (playToggleBtn) {
+                playToggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    hasUserInteractedWithMusic = true;
+                    if (isMuted) {
+                        isMuted = false;
+                        bgAudio.muted = false;
+                        muteBtn.setAttribute('aria-pressed', 'false');
+                        bgAudio.play().catch(() => {});
+                    } else if (bgAudio.paused) {
+                        bgAudio.play().catch(() => {});
+                    } else {
+                        bgAudio.pause();
+                    }
+                    updateMusicUI();
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    hasUserInteractedWithMusic = true;
+                    loadTrack(currentTrackIdx + 1, !isMuted);
+                });
+            }
+
+            if (muteBtn) {
+                muteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    hasUserInteractedWithMusic = true;
+                    isMuted = !isMuted;
+                    bgAudio.muted = isMuted;
+                    muteBtn.setAttribute('aria-pressed', String(isMuted));
+
+                    if (!isMuted) {
+                        if (bgAudio.volume === 0) {
+                            bgAudio.volume = lastNonZeroVolume || DEFAULT_VOLUME;
+                        }
+                        if (bgAudio.paused) {
+                            bgAudio.play().catch(() => {});
+                        }
+                    }
+                    syncVolumeSliderUI();
+                    updateMusicUI();
+                });
+            }
+
+            // Vertical Volume Slider Drag & Keyboard Controls
+            if (volumeTrack) {
+                let isDraggingVolume = false;
+
+                const updateVolumeFromClientY = (clientY) => {
+                    const rect = volumeTrack.getBoundingClientRect();
+                    const ratio = 1 - (clientY - rect.top) / Math.max(rect.height, 1);
+                    setMusicVolume(ratio);
+                };
+
+                volumeTrack.addEventListener('pointerdown', (e) => {
+                    if (e.button !== 0 && e.pointerType === 'mouse') return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    isDraggingVolume = true;
+                    if (volumeControlWrap) volumeControlWrap.classList.add('is-open');
+                    volumeTrack.setPointerCapture(e.pointerId);
+                    updateVolumeFromClientY(e.clientY);
+                });
+
+                volumeTrack.addEventListener('pointermove', (e) => {
+                    if (!isDraggingVolume) return;
+                    updateVolumeFromClientY(e.clientY);
+                });
+
+                const endVolumeDrag = (e) => {
+                    if (!isDraggingVolume) return;
+                    isDraggingVolume = false;
+                    if (volumeControlWrap) volumeControlWrap.classList.remove('is-open');
+                    if (e.pointerId !== undefined && volumeTrack.hasPointerCapture(e.pointerId)) {
+                        volumeTrack.releasePointerCapture(e.pointerId);
+                    }
+                };
+
+                volumeTrack.addEventListener('pointerup', endVolumeDrag);
+                volumeTrack.addEventListener('pointercancel', endVolumeDrag);
+
+                if (volumeControlWrap) {
+                    volumeControlWrap.addEventListener('mouseleave', () => {
+                        if (!isDraggingVolume) {
+                            volumeControlWrap.classList.remove('is-open');
+                        }
+                    });
+                }
+
+                volumeTrack.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        setMusicVolume((isMuted ? 0 : bgAudio.volume) + 0.05);
+                    } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        setMusicVolume((isMuted ? 0 : bgAudio.volume) - 0.05);
+                    }
+                });
+            }
+
+            syncVolumeSliderUI();
+
+            function movePlayerWithFLIP(targetParent, dockState) {
+                if (!musicWidget || !targetParent || isDockedToBunkhouse === dockState) return;
+                isDockedToBunkhouse = dockState;
+
+                const firstRect = musicWidget.getBoundingClientRect();
+                targetParent.appendChild(musicWidget);
+                syncBunkhouseCardState();
+
+                const lastRect = musicWidget.getBoundingClientRect();
+                const dx = firstRect.left - lastRect.left;
+                const dy = firstRect.top - lastRect.top;
+
+                musicWidget.style.transition = 'none';
+                musicWidget.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+                void musicWidget.offsetWidth;
+
+                musicWidget.style.transition = 'transform 720ms cubic-bezier(0.22, 1, 0.36, 1), background-color 700ms ease, border-color 700ms ease';
+                musicWidget.style.transform = 'translate3d(0, 0, 0)';
+            }
+
+            function checkBunkhouseDocking() {
+                if (!bunkhouseCard || !floatingAnchor || !bunkhouseDock) return;
+                const cardRect = bunkhouseCard.getBoundingClientRect();
+                const viewportH = window.innerHeight;
+
+                const inReadingZone = cardRect.top < viewportH * 0.72 && cardRect.bottom > viewportH * 0.25;
+                movePlayerWithFLIP(inReadingZone ? bunkhouseDock : floatingAnchor, inReadingZone);
+            }
+
+            window.addEventListener('scroll', checkBunkhouseDocking, { passive: true });
+            window.addEventListener('resize', checkBunkhouseDocking);
+            checkBunkhouseDocking();
+
+            // =========================================================
+            // LOFI CELESTIAL ORBIT (PARABOLIC HIGH ARC, DRAGGABLE,
+            // CLICK BACKGROUND TO PAUSE & CONTINUOUS DAWN/DUSK SKY)
+            // =========================================================
+            const lofiBackdrop = document.getElementById('lofi-backdrop');
+            const bgMoodToggleBtn = document.getElementById('bg-mood-toggle');
+            const bgMoodEmoji = document.getElementById('bg-mood-emoji');
+            const sunEl = document.getElementById('celestial-sun');
+            const moonEl = document.getElementById('celestial-moon');
+            const starsContainer = document.getElementById('lofi-stars');
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const themeIconSun = document.getElementById('theme-icon-sun');
+            const themeIconMoon = document.getElementById('theme-icon-moon');
+            let isPlainBg = false;
+
+            if (bgMoodToggleBtn && bgMoodEmoji) {
+                bgMoodToggleBtn.addEventListener('click', () => {
+                    isPlainBg = !isPlainBg;
+                    document.body.classList.toggle('plain-bg-mode', isPlainBg);
+                    bgMoodEmoji.textContent = isPlainBg ? '😢' : '😊';
+                    bgMoodToggleBtn.setAttribute('aria-pressed', String(!isPlainBg));
+                    bgMoodToggleBtn.title = isPlainBg ? 'Bring back lofi landscape' : 'Switch to plain background';
+
+                    // Pause the sun/moon when switching to plain background, resume when restoring lofi sky
+                    isOrbitPaused = isPlainBg;
+                    lastOrbitTime = performance.now();
+                    syncPauseUI();
+                });
+            }
+
+            if (starsContainer) {
+                const starCount = 54;
+                for (let i = 0; i < starCount; i++) {
+                    const star = document.createElement('span');
+                    star.className = 'lofi-star';
+                    const size = (i % 3 === 0) ? 2.5 : 1.6;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.left = `${(i * 37 + 11) % 98}%`;
+                    star.style.top = `${(i * 23 + 7) % 54}%`;
+                    star.style.setProperty('--dur', `${3.2 + (i % 5) * 0.9}s`);
+                    star.style.animationDelay = `-${(i % 7) * 0.8}s`;
+                    starsContainer.appendChild(star);
+                }
+            }
+
+            let orbitAngle = 0.65; // Start in daylight along the visible side sky
+            let orbitDirection = 1; // 1 = left-to-right arc, -1 = right-to-left arc
+            let isOrbitPaused = false;
+            let draggedBody = null;
+            let didDragMove = false;
+            let lastOrbitTime = performance.now();
+            const orbitSpeed = (Math.PI * 2) / 92; // Slower, unhurried day-night cycle (~92s full orbit)
+            let isNightActive = false;
+            let themeGlideAnim = null;
+
+            function lerp(a, b, t) {
+                return a + (b - a) * t;
+            }
+
+            function mixRgb(c1, c2, t) {
+                const r = Math.round(lerp(c1[0], c2[0], t));
+                const g = Math.round(lerp(c1[1], c2[1], t));
+                const b = Math.round(lerp(c1[2], c2[2], t));
+                return `rgb(${r}, ${g}, ${b})`;
+            }
+
+            function mixRgba(c1, c2, t) {
+                const r = Math.round(lerp(c1[0], c2[0], t));
+                const g = Math.round(lerp(c1[1], c2[1], t));
+                const b = Math.round(lerp(c1[2], c2[2], t));
+                const a = lerp(c1[3], c2[3], t).toFixed(3);
+                return `rgba(${r}, ${g}, ${b}, ${a})`;
+            }
+
+            // Smoothly blend Day -> Dawn/Dusk Golden Hour -> Night based on sun elevation
+            function updateSkyAtmosphere(sunHeight) {
+                const root = document.documentElement;
+                const twilight = Math.exp(-Math.pow(sunHeight / 0.16, 2));
+                const dayWeight = Math.max(0, Math.min(1, (sunHeight + 0.06) / 0.34));
+                const nightWeight = Math.max(0, Math.min(1, (-sunHeight + 0.06) / 0.34));
+
+                const dayTop = [230, 217, 190], nightTop = [9, 14, 24], duskTop = [58, 49, 84];
+                const dayMid = [244, 232, 209], nightMid = [19, 30, 49], duskMid = [176, 102, 92];
+                const dayHor = [234, 207, 169], nightHor = [33, 49, 74], duskHor = [244, 152, 92];
+
+                const baseTop = [lerp(nightTop[0], dayTop[0], dayWeight), lerp(nightTop[1], dayTop[1], dayWeight), lerp(nightTop[2], dayTop[2], dayWeight)];
+                const baseMid = [lerp(nightMid[0], dayMid[0], dayWeight), lerp(nightMid[1], dayMid[1], dayWeight), lerp(nightMid[2], dayMid[2], dayWeight)];
+                const baseHor = [lerp(nightHor[0], dayHor[0], dayWeight), lerp(nightHor[1], dayHor[1], dayWeight), lerp(nightHor[2], dayHor[2], dayWeight)];
+
+                const twAmt = twilight * 0.72;
+                root.style.setProperty('--sky-top', mixRgb(baseTop, duskTop, twAmt * 0.65));
+                root.style.setProperty('--sky-mid', mixRgb(baseMid, duskMid, twAmt * 0.78));
+                root.style.setProperty('--sky-horizon', mixRgb(baseHor, duskHor, twAmt * 0.92));
+                root.style.setProperty('--twilight-glow', `rgba(246, 144, 86, ${(twilight * 0.46).toFixed(3)})`);
+
+                const ridgeFar = [
+                    lerp(26, 200, dayWeight) + twilight * 28,
+                    lerp(38, 184, dayWeight) + twilight * 10,
+                    lerp(57, 162, dayWeight) + twilight * 14
+                ];
+                const ridgeMid = [
+                    lerp(19, 163, dayWeight) + twilight * 20,
+                    lerp(28, 152, dayWeight) + twilight * 5,
+                    lerp(43, 135, dayWeight) + twilight * 8
+                ];
+                const ridgeNear = [
+                    lerp(12, 40, dayWeight) + twilight * 10,
+                    lerp(21, 58, dayWeight),
+                    lerp(27, 49, dayWeight)
+                ];
+
+                root.style.setProperty('--ridge-far', mixRgb(ridgeFar, ridgeFar, 0));
+                root.style.setProperty('--ridge-mid', mixRgb(ridgeMid, ridgeMid, 0));
+                root.style.setProperty('--ridge-near', mixRgb(ridgeNear, ridgeNear, 0));
+                root.style.setProperty(
+                    '--water-tint',
+                    mixRgba([13, 21, 34, 0.6], [238, 182, 138, 0.48], Math.max(dayWeight, twilight * 0.65))
+                );
+                root.style.setProperty('--star-opacity', (nightWeight * 0.92).toFixed(3));
+            }
+
+            function applyThemeMode(night) {
+                if (night === isNightActive) return;
+                isNightActive = night;
+                document.documentElement.classList.toggle('night-mode', isNightActive);
+                if (themeIconSun && themeIconMoon) {
+                    themeIconSun.classList.toggle('hidden', !isNightActive);
+                    themeIconMoon.classList.toggle('hidden', isNightActive);
+                }
+            }
+
+            // Smoothly glide the sun & moon along the parabolic sky when clicking the Light/Night button
+            function glideToTheme(targetNight) {
+                if (themeGlideAnim) cancelAnimationFrame(themeGlideAnim);
+                const startAngle = orbitAngle;
+                const targetAngle = targetNight ? Math.PI + 0.55 : 0.55;
+                let delta = Math.atan2(Math.sin(targetAngle - startAngle), Math.cos(targetAngle - startAngle));
+                if (Math.abs(delta) < 0.05) delta = Math.PI;
+                const duration = 1600;
+                const startTime = performance.now();
+
+                function step(now) {
+                    const t = Math.min((now - startTime) / duration, 1);
+                    const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                    orbitAngle = startAngle + delta * ease;
+                    updateSkyAtmosphere(Math.cos(orbitAngle));
+                    if (t < 1) {
+                        themeGlideAnim = requestAnimationFrame(step);
+                    } else {
+                        themeGlideAnim = null;
+                        lastOrbitTime = performance.now();
+                    }
+                }
+                themeGlideAnim = requestAnimationFrame(step);
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    const nextNight = !isNightActive;
+                    applyThemeMode(nextNight);
+                    glideToTheme(nextNight);
+
+                    // Pause the sun/moon so the chosen day/night mode stays locked until unpaused
+                    isOrbitPaused = true;
+                    lastOrbitTime = performance.now();
+                    syncPauseUI();
+                });
+            }
+
+            function syncPauseUI() {
+                if (sunEl) sunEl.classList.toggle('is-paused', isOrbitPaused);
+                if (moonEl) moonEl.classList.toggle('is-paused', isOrbitPaused);
+            }
+
+            function toggleCelestialPause(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                isOrbitPaused = !isOrbitPaused;
+                lastOrbitTime = performance.now();
+                syncPauseUI();
+            }
+
+            // Click anywhere on the visible lofi background to pause/resume time
+            if (lofiBackdrop) {
+                lofiBackdrop.addEventListener('click', (e) => {
+                    if (didDragMove) {
+                        didDragMove = false;
+                        return;
+                    }
+                    toggleCelestialPause(e);
+                });
+            }
+
+            function getOrbitGeometry() {
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                const shell = document.getElementById('page-shell');
+                const shellWidth = shell ? shell.offsetWidth : vw * 0.66;
+                const sideMargin = Math.max((vw - shellWidth) * 0.5, 48);
+                return {
+                    vw,
+                    vh,
+                    centerX: vw * 0.5,
+                    shellHalf: shellWidth * 0.5,
+                    sideMargin,
+                    horizonY: vh * 0.86,
+                    peakY: Math.max(vh * 0.09, 54)
+                };
+            }
+
+            // Parabolic height curve across ONLY the visible left & right side margins:
+            // Narrowed horizontally so the sun & moon dip physically behind the mountain SVG (z-index: 3)
+            function getParabolicBodyPosition(angle, geom) {
+                const { vw, vh, centerX, shellHalf, horizonY, peakY } = geom;
+                // Normalize angle cleanly to [0, 2*PI)
+                const twoPi = Math.PI * 2;
+                const norm = ((angle % twoPi) + twoPi) % twoPi;
+
+                const bodyRadius = 32;
+                const minHiddenX = shellHalf - bodyRadius;
+                const rawOuterX = vw * 0.5 - bodyRadius * 1.45;
+                // Keep outer horizon entry/exit tucked inside the visible side margin (~72% of margin width)
+                const maxOuterX = Math.max(minHiddenX + (rawOuterX - minHiddenX) * 0.72, minHiddenX + 20);
+                const sideSpan = maxOuterX - minHiddenX;
+
+                // Split the 2*PI cycle into:
+                // 1) Active sky pass across the side margins (~46.5% of cycle) with a brief natural twilight beat (~3.5% gap on each end)
+                const halfActiveSpan = Math.PI * 0.465;
+                const signedFromZenith = norm <= Math.PI ? norm : norm - twoPi; // [-PI, PI]
+                const activeProgress = Math.max(-1, Math.min(1, signedFromZenith / halfActiveSpan)); // -1 (left horizon) to +1 (right horizon)
+
+                const offsetFromCenter = activeProgress >= 0
+                    ? minHiddenX + activeProgress * sideSpan
+                    : -(minHiddenX + (-activeProgress) * sideSpan);
+                const x = centerX + offsetFromCenter;
+
+                const arcRise = horizonY - peakY;
+                const belowGroundY = vh + 80; // Travels all the way below the solid foreground terrain & viewport bottom
+                const y = Math.abs(signedFromZenith) <= halfActiveSpan
+                    ? peakY + arcRise * (activeProgress * activeProgress)
+                    : belowGroundY;
+
+                // Keep 100% opacity until completely below the solid foreground terrain & viewport floor (y > vh + 40)
+                const distPastShell = Math.abs(offsetFromCenter) - minHiddenX;
+                const shellEdgeFade = Math.max(0, Math.min(1, distPastShell / 26));
+                const belowGroundFade = y < vh + 40 ? 1 : Math.max(0, Math.min(1, (belowGroundY - y) / 40));
+
+                return {
+                    x,
+                    y,
+                    opacity: shellEdgeFade * belowGroundFade
+                };
+            }
+
+            function updateOrbitFromPointer(clientX, clientY, bodyType) {
+                const { vw, centerX, shellHalf } = getOrbitGeometry();
+                const bodyRadius = 32;
+                const minHiddenX = shellHalf - bodyRadius;
+                const rawOuterX = vw * 0.5 - bodyRadius * 1.45;
+                const maxOuterX = Math.max(minHiddenX + (rawOuterX - minHiddenX) * 0.72, minHiddenX + 20);
+                const sideSpan = Math.max(maxOuterX - minHiddenX, 1);
+
+                const dxFromCenter = clientX - centerX;
+                const absDx = Math.abs(dxFromCenter);
+                const sMag = Math.max(0, Math.min(1, (absDx - minHiddenX) / sideSpan));
+                const nx = dxFromCenter >= 0 ? sMag : -sMag;
+
+                const halfActiveSpan = Math.PI * 0.465;
+                const pointerAngle = nx * halfActiveSpan;
+                const nextOrbitAngle = bodyType === 'sun' ? pointerAngle : pointerAngle + Math.PI;
+
+                const delta = Math.atan2(Math.sin(nextOrbitAngle - orbitAngle), Math.cos(nextOrbitAngle - orbitAngle));
+                if (Math.abs(delta) > 0.005) {
+                    orbitDirection = delta > 0 ? 1 : -1;
+                }
+                orbitAngle = nextOrbitAngle;
+            }
+
+            function attachCelestialInteractions(el, bodyType) {
+                if (!el) return;
+
+                el.addEventListener('pointerdown', (e) => {
+                    if (e.button !== 0 && e.pointerType === 'mouse') return;
+                    if (themeGlideAnim) {
+                        cancelAnimationFrame(themeGlideAnim);
+                        themeGlideAnim = null;
+                    }
+                    e.preventDefault();
+                    e.stopPropagation();
+                    draggedBody = bodyType;
+                    didDragMove = false;
+                    el.classList.add('is-dragging');
+                    el.setPointerCapture(e.pointerId);
+                });
+
+                el.addEventListener('pointermove', (e) => {
+                    if (draggedBody !== bodyType) return;
+                    didDragMove = true;
+                    updateOrbitFromPointer(e.clientX, e.clientY, bodyType);
+                });
+
+                const endDrag = (e) => {
+                    if (draggedBody !== bodyType) return;
+                    const wasClickOnly = !didDragMove;
+                    draggedBody = null;
+                    el.classList.remove('is-dragging');
+                    lastOrbitTime = performance.now();
+                    if (e.pointerId !== undefined && el.hasPointerCapture(e.pointerId)) {
+                        el.releasePointerCapture(e.pointerId);
+                    }
+                    if (wasClickOnly) {
+                        toggleCelestialPause(e);
+                    }
+                    setTimeout(() => { didDragMove = false; }, 30);
+                };
+
+                el.addEventListener('pointerup', endDrag);
+                el.addEventListener('pointercancel', endDrag);
+            }
+
+            attachCelestialInteractions(sunEl, 'sun');
+            attachCelestialInteractions(moonEl, 'moon');
+
+            function updateCelestialOrbit(now = performance.now()) {
+                const dt = Math.min((now - lastOrbitTime) / 1000, 0.25);
+                lastOrbitTime = now;
+
+                const isDesktopView = window.innerWidth >= 768;
+
+                if (!isOrbitPaused && !draggedBody && !themeGlideAnim && isDesktopView) {
+                    orbitAngle = (orbitAngle + orbitDirection * orbitSpeed * dt) % (Math.PI * 2);
+                }
+
+                const geom = getOrbitGeometry();
+                const sunPos = getParabolicBodyPosition(orbitAngle, geom);
+                const moonPos = getParabolicBodyPosition(orbitAngle + Math.PI, geom);
+
+                if (sunEl) {
+                    sunEl.style.left = `${sunPos.x.toFixed(1)}px`;
+                    sunEl.style.top = `${sunPos.y.toFixed(1)}px`;
+                    sunEl.style.opacity = sunPos.opacity.toFixed(3);
+                }
+
+                if (moonEl) {
+                    moonEl.style.left = `${moonPos.x.toFixed(1)}px`;
+                    moonEl.style.top = `${moonPos.y.toFixed(1)}px`;
+                    moonEl.style.opacity = moonPos.opacity.toFixed(3);
+                }
+
+                if (isDesktopView) {
+                    // Continuous elevation mapped across the full 2*PI cycle so dusk & dawn keep evolving
+                    // smoothly even after the sun or moon sinks completely behind the mountains
+                    const sunHeight = Math.cos(orbitAngle);
+                    updateSkyAtmosphere(sunHeight);
+                    if (!themeGlideAnim) {
+                        applyThemeMode(sunHeight < 0);
+                    }
+                }
+
+                requestAnimationFrame(updateCelestialOrbit);
+            }
+
+            requestAnimationFrame(updateCelestialOrbit);
+        });
+    </script>
+</body>
+</html>
