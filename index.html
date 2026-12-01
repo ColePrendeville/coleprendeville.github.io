@@ -77,7 +77,7 @@
 
     <style>
         /* Adaptive Light / Night Theme Tokens + Continuous Sky Palette */
-        :root {
+:root {
             --color-alabaster: 250 248 244;
             --color-stonecream: 242 237 228;
             --color-evergreen: 29 51 43;
@@ -85,25 +85,33 @@
             --color-mossgray: 90 101 94;
             --color-sandborder: 226 221 210;
 
-            --sky-top: #E6D9BE;
-            --sky-mid: #F4E8D1;
-            --sky-horizon: #EACFA9;
+            --sky-top: #56A8E8;
+            --sky-mid: #8CC8F5;
+            --sky-horizon: #CBE6FA;
             --twilight-glow: rgba(235, 134, 88, 0);
-            --ridge-far: #C98A5B;
-            --ridge-mid: #A85D3B;
-            --ridge-near: #2B5429;
-            --water-tint: rgba(232, 212, 184, 0.42);
+            --ridge-far: #7BA4C7;
+            --ridge-mid: #537FA6;
+            --ridge-near: #2B543A;
+            --water-tint: rgba(135, 198, 242, 0.48);
             --star-opacity: 0;
         }
 
-        /* Obsidian Espresso Dark Mode Palette */
+        /* Midnight Blue Night Mode Palette */
         html.night-mode {
-            --color-alabaster: 20 17 15;
-            --color-stonecream: 30 25 22;
-            --color-evergreen: 237 228 214;
-            --color-ink: 245 239 230;
-            --color-mossgray: 179 166 153;
-            --color-sandborder: 56 47 41;
+            --color-alabaster: 13 21 36;
+            --color-stonecream: 21 33 54;
+            --color-evergreen: 219 232 248;
+            --color-ink: 238 244 252;
+            --color-mossgray: 154 175 204;
+            --color-sandborder: 38 56 86;
+
+            --sky-top: #071124;
+            --sky-mid: #0F2347;
+            --sky-horizon: #1D3E73;
+            --ridge-far: #152B52;
+            --ridge-mid: #0E1F3D;
+            --ridge-near: #081326;
+            --water-tint: rgba(15, 35, 71, 0.62);
         }
 
         /* Smooth theme transitions across cards, borders & shell */
@@ -114,7 +122,7 @@
                         opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Hero Banner Directional Gradients (Adaptive Day Forest vs Night Obsidian Espresso) */
+        /* Hero Banner Directional Gradients (Adaptive Day Forest vs Night Midnight Blue) */
         .hero-gradient-side {
             background: linear-gradient(90deg, rgba(20, 35, 29, 0.95) 0%, rgba(24, 43, 36, 0.75) 55%, rgba(24, 43, 36, 0) 100%);
         }
@@ -122,20 +130,20 @@
             background: linear-gradient(0deg, rgba(20, 35, 29, 0.85) 0%, rgba(20, 35, 29, 0) 55%, rgba(20, 35, 29, 0.25) 100%);
         }
         html.night-mode .hero-gradient-side {
-            background: linear-gradient(90deg, rgba(14, 12, 10, 0.96) 0%, rgba(20, 17, 15, 0.82) 55%, rgba(20, 17, 15, 0.18) 100%);
+            background: linear-gradient(90deg, rgba(8, 15, 28, 0.96) 0%, rgba(13, 21, 36, 0.82) 55%, rgba(13, 21, 36, 0.22) 100%);
         }
         html.night-mode .hero-gradient-bottom {
-            background: linear-gradient(0deg, rgb(20, 17, 15) 0%, rgba(20, 17, 15, 0.35) 55%, rgba(14, 12, 10, 0.45) 100%);
+            background: linear-gradient(0deg, rgb(13, 21, 36) 0%, rgba(13, 21, 36, 0.35) 55%, rgba(8, 15, 28, 0.45) 100%);
         }
 
-        /* Adaptive Footer Theme (Day Forest Green vs Night Obsidian Espresso) */
+        /* Adaptive Footer Theme (Day Forest Green vs Night Midnight Blue) */
         .site-footer {
             background-color: #1D332B;
             color: #FAF8F4;
         }
         html.night-mode .site-footer {
-            background-color: #0E0C0A;
-            color: #F5EFE6;
+            background-color: #080E1A;
+            color: #EEF4FC;
         }
 
         /* Fixed Lofi Scenic Backdrop (Visible on the left & right side margins behind #page-shell on md+) */
@@ -320,10 +328,10 @@
             background-size: 6px 6px, 520px 520px;
         }
         html.night-mode body.plain-bg-mode {
-            background-color: #0E0C0A;
+            background-color: #080E1A;
             background-image:
-                radial-gradient(rgba(237, 228, 214, 0.05) 1px, transparent 0),
-                url("data:image/svg+xml,%3Csvg width='520' height='520' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 Q130 90 260 120 T520 120 M0 260 Q130 230 260 260 T520 260 M0 400 Q130 370 260 400 T520 400' fill='none' stroke='rgba(237,228,214,0.06)' stroke-width='1.2'/%3E%3C/svg%3E");
+                radial-gradient(rgba(219, 232, 248, 0.06) 1px, transparent 0),
+                url("data:image/svg+xml,%3Csvg width='520' height='520' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 Q130 90 260 120 T520 120 M0 260 Q130 230 260 260 T520 260 M0 400 Q130 370 260 400 T520 400' fill='none' stroke='rgba(219,232,248,0.07)' stroke-width='1.2'/%3E%3C/svg%3E");
         }
         body.plain-bg-mode #lofi-backdrop {
             opacity: 0 !important;
@@ -2115,41 +2123,42 @@
             }
 
             // Smoothly blend Day -> Dawn/Dusk Golden Hour -> Night based on sun elevation
+
             function updateSkyAtmosphere(sunHeight) {
                 const root = document.documentElement;
                 const twilight = Math.exp(-Math.pow(sunHeight / 0.16, 2));
                 const dayWeight = Math.max(0, Math.min(1, (sunHeight + 0.06) / 0.34));
                 const nightWeight = Math.max(0, Math.min(1, (-sunHeight + 0.06) / 0.34));
 
-                const dayTop = [230, 217, 190], nightTop = [9, 14, 24], duskTop = [58, 49, 84];
-                const dayMid = [244, 232, 209], nightMid = [19, 30, 49], duskMid = [176, 102, 92];
-                const dayHor = [234, 207, 169], nightHor = [33, 49, 74], duskHor = [244, 152, 92];
+                const dayTop = [86, 168, 232],  nightTop = [7, 17, 36],   duskTop = [46, 62, 108];
+                const dayMid = [140, 200, 245], nightMid = [15, 35, 71],  duskMid = [142, 104, 138];
+                const dayHor = [203, 230, 250], nightHor = [29, 62, 115], duskHor = [235, 158, 112];
 
                 const baseTop = [lerp(nightTop[0], dayTop[0], dayWeight), lerp(nightTop[1], dayTop[1], dayWeight), lerp(nightTop[2], dayTop[2], dayWeight)];
                 const baseMid = [lerp(nightMid[0], dayMid[0], dayWeight), lerp(nightMid[1], dayMid[1], dayWeight), lerp(nightMid[2], dayMid[2], dayWeight)];
                 const baseHor = [lerp(nightHor[0], dayHor[0], dayWeight), lerp(nightHor[1], dayHor[1], dayWeight), lerp(nightHor[2], dayHor[2], dayWeight)];
 
-                const twAmt = twilight * 0.72;
-                root.style.setProperty('--sky-top', mixRgb(baseTop, duskTop, twAmt * 0.65));
-                root.style.setProperty('--sky-mid', mixRgb(baseMid, duskMid, twAmt * 0.78));
-                root.style.setProperty('--sky-horizon', mixRgb(baseHor, duskHor, twAmt * 0.92));
-                root.style.setProperty('--twilight-glow', `rgba(246, 144, 86, ${(twilight * 0.46).toFixed(3)})`);
+                const twAmt = twilight * 0.65;
+                root.style.setProperty('--sky-top', mixRgb(baseTop, duskTop, twAmt * 0.55));
+                root.style.setProperty('--sky-mid', mixRgb(baseMid, duskMid, twAmt * 0.68));
+                root.style.setProperty('--sky-horizon', mixRgb(baseHor, duskHor, twAmt * 0.82));
+                root.style.setProperty('--twilight-glow', `rgba(246, 154, 104, ${(twilight * 0.38).toFixed(3)})`);
 
                 const ridgeFar = [
-                    lerp(26, 201, dayWeight) + twilight * 28,
-                    lerp(38, 138, dayWeight) + twilight * 10,
-                    lerp(57, 91, dayWeight) + twilight * 14
+                    lerp(21, 123, dayWeight) + twilight * 24,
+                    lerp(43, 164, dayWeight) + twilight * 10,
+                    lerp(82, 199, dayWeight) + twilight * 16
                 ];
                 const ridgeMid = [
-                    lerp(19, 168, dayWeight) + twilight * 20,
-                    lerp(28, 93, dayWeight) + twilight * 5,
-                    lerp(43, 59, dayWeight) + twilight * 8
+                    lerp(14, 83, dayWeight) + twilight * 18,
+                    lerp(31, 127, dayWeight) + twilight * 6,
+                    lerp(61, 166, dayWeight) + twilight * 12
                 ];
 
                 const ridgeNear = [
-                    lerp(12, 40, dayWeight) + twilight * 10,
-                    lerp(21, 58, dayWeight),
-                    lerp(27, 49, dayWeight)
+                    lerp(8, 38, dayWeight) + twilight * 8,
+                    lerp(19, 76, dayWeight),
+                    lerp(38, 62, dayWeight) + (1 - dayWeight) * 14
                 ];
 
                 root.style.setProperty('--ridge-far', mixRgb(ridgeFar, ridgeFar, 0));
@@ -2157,9 +2166,9 @@
                 root.style.setProperty('--ridge-near', mixRgb(ridgeNear, ridgeNear, 0));
                 root.style.setProperty(
                     '--water-tint',
-                    mixRgba([13, 21, 34, 0.6], [238, 182, 138, 0.48], Math.max(dayWeight, twilight * 0.65))
+                    mixRgba([15, 35, 71, 0.62], [135, 198, 242, 0.48], dayWeight)
                 );
-                root.style.setProperty('--star-opacity', (nightWeight * 0.92).toFixed(3));
+                root.style.setProperty('--star-opacity', (nightWeight * 0.95).toFixed(3));
             }
 
             function applyThemeMode(night) {
