@@ -635,12 +635,88 @@
         }
         @keyframes pixelTorchFlicker {
             0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.95; }
-            35% { transform: scaleY(1.14) translateY(-1px); opacity: 1; }
-            70% { transform: scaleY(0.88) translateY(1px); opacity: 0.82; }
+            35% { transform: scaleY(1.04) translateY(-0.35px); opacity: 0.98; }
+            70% { transform: scaleY(0.96) translateY(0.35px); opacity: 0.9; }
         }
         .pixel-torch-flame {
             transform-origin: center bottom;
-            animation: pixelTorchFlicker 0.65s steps(2, end) infinite;
+            animation: pixelTorchFlicker 1.15s steps(2, end) infinite;
+        }
+        @keyframes campfireFlameFlicker {
+            0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); opacity: 0.96; }
+            33% { transform: scaleY(1.05) scaleX(0.98) translateY(-0.5px); opacity: 0.99; }
+            68% { transform: scaleY(0.95) scaleX(1.02) translateY(0.4px); opacity: 0.92; }
+        }
+        .campfire-flame-main {
+            transform-origin: center bottom;
+            animation: campfireFlameFlicker 1.05s steps(2, end) infinite;
+        }
+        .campfire-flame-core {
+            transform-origin: center bottom;
+            animation: campfireFlameFlicker 0.85s steps(2, end) infinite reverse;
+        }
+        @keyframes campfireEmberRise {
+            0% { opacity: 0.95; transform: translate3d(0, 0, 0) scale(1); }
+            100% { opacity: 0; transform: translate3d(var(--ex, 4px), -18px, 0) scale(0.35); }
+        }
+        .campfire-ember-dot {
+            animation: campfireEmberRise 1.4s ease-out infinite;
+        }
+        @keyframes strangerSmokeBurst {
+            0% { opacity: 0.92; transform: translate3d(0, 0, 0) scale(0.65); }
+            55% { opacity: 0.78; transform: translate3d(var(--sx, 0px), var(--sy, -4px), 0) scale(1.25); }
+            100% { opacity: 0; transform: translate3d(calc(var(--sx, 0px) * 1.35), calc(var(--sy, -4px) - 7px), 0) scale(1.55); }
+        }
+        .stranger-smoke-puff {
+            animation: strangerSmokeBurst 0.75s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes cigarSmokeDrift {
+            0% { opacity: 0.72; transform: translate3d(0, 0, 0) scale(0.75); }
+            55% { opacity: 0.45; transform: translate3d(0px, -3.5px, 0) scale(1.1); }
+            100% { opacity: 0; transform: translate3d(0px, -6.5px, 0) scale(1.25); }
+        }
+        .cigar-smoke-puff {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: cigarSmokeDrift 2.2s ease-out infinite;
+            pointer-events: none;
+        }
+        @keyframes travelerBreathWiggle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-0.55px) rotate(0.45deg); }
+        }
+        .traveler-breath-wiggle {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: travelerBreathWiggle 4.4s ease-in-out infinite;
+        }
+        #campfire-fade-veil {
+            transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .campfire-npc-hit:hover {
+            filter: drop-shadow(0 0 3px rgba(248, 210, 84, 0.55));
+        }
+        @keyframes strangerEyeGlance {
+            0%, 22% { transform: translateX(-0.8px); }
+            30%, 50% { transform: translateX(0.8px); }
+            56%, 76% { transform: translateX(-0.8px); }
+            84%, 98% { transform: translateX(0.8px); }
+            100% { transform: translateX(-0.8px); }
+        }
+        .stranger-eyes-glance {
+            transform-box: fill-box;
+            transform-origin: center center;
+            animation: strangerEyeGlance 7.6s steps(2, end) infinite;
+        }
+        @keyframes seatedNpcBlink {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.12); }
+        }
+        .seated-eye-blink {
+            transform-box: fill-box;
+            transform-origin: center center;
+            animation: seatedNpcBlink 0.18s steps(2, end) 1;
         }
         @keyframes pixelDoorShake {
             0%, 100% { transform: translateX(0); }
@@ -1272,6 +1348,200 @@
                                 <rect id="rpg-enemy-hp-bar" x="4" y="9" width="62" height="3" fill="#EF4444"/>
                             </g>
                         </svg>
+
+                        <!-- First-Person Cozy Campfire Safe Haven Scene (Same Size as Battle Screen) -->
+                        <div id="pixel-campfire-scene" class="hidden w-full bg-[#090D14]">
+                            <svg id="pixel-campfire-svg" viewBox="0 0 160 92" shape-rendering="crispEdges" class="w-full h-auto max-h-[74vh] block" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Cold Outer Cavern & Frosty Night Backdrop (Away from Fire) -->
+                                <rect width="160" height="92" fill="#090D14"/>
+                                <rect x="0" y="0" width="160" height="54" fill="#0F1726"/>
+                                <g fill="#162236">
+                                    <rect x="4" y="5" width="20" height="8"/><rect x="28" y="8" width="26" height="7"/><rect x="58" y="4" width="22" height="8"/><rect x="86" y="7" width="28" height="7"/><rect x="118" y="5" width="24" height="8"/><rect x="144" y="7" width="16" height="7"/>
+                                    <rect x="8" y="16" width="24" height="7"/><rect x="38" y="18" width="20" height="8"/><rect x="74" y="16" width="26" height="7"/><rect x="106" y="18" width="24" height="7"/><rect x="134" y="16" width="26" height="8"/>
+                                    <rect x="2" y="27" width="22" height="8"/><rect x="94" y="27" width="26" height="7"/><rect x="126" y="28" width="34" height="8"/>
+                                </g>
+                                <!-- Cold Distant Crags & Frost Mist -->
+                                <polygon points="0,50 22,28 46,45 72,25 98,44 126,27 160,46 160,55 0,55" fill="#131E30"/>
+                                <rect x="0" y="54" width="160" height="38" fill="#0C131F"/>
+
+                                <!-- Warm Cozy Firelight Pool Around the Center Campfire -->
+                                <ellipse cx="80" cy="64" rx="52" ry="18" fill="#6C250E" opacity="0.32"/>
+                                <ellipse cx="80" cy="63" rx="34" ry="12" fill="#B43B0E" opacity="0.36"/>
+                                <ellipse cx="80" cy="62" rx="18" ry="6.5" fill="#EA580C" opacity="0.30"/>
+                                <ellipse cx="80" cy="62" rx="10" ry="3.8" fill="#F59E0B" opacity="0.26"/>
+
+                                <!-- Ground Stones & Cold/Warm Floor Tiles -->
+                                <g fill="#172133">
+                                    <rect x="4" y="61" width="20" height="6"/><rect x="28" y="70" width="22" height="6"/><rect x="110" y="70" width="22" height="6"/><rect x="136" y="61" width="20" height="6"/>
+                                    <rect x="8" y="80" width="30" height="7"/><rect x="122" y="80" width="30" height="7"/>
+                                <!-- Mysterious Stranger Off in the Cold Back Shadow (Wandering Back & Forth) -->
+                                <g id="campfire-npc-stranger" class="campfire-npc-hit cursor-pointer">
+                                    <g id="stranger-smoke-layer"></g>
+                                    <g id="stranger-motion-group">
+                                        <rect x="103" y="23" width="24" height="28" fill="#F8D254" opacity="0"/>
+                                        <!-- Cold shadow under stranger -->
+                                        <ellipse cx="115" cy="49.5" rx="9" ry="2.2" fill="#05080E"/>
+                                        <!-- Tall Cloaked Figure Standing in Cold Back Alcove (No Legs) -->
+                                        <rect x="110" y="34" width="10" height="15" fill="#141926"/>
+                                        <rect x="111" y="35" width="8" height="13.5" fill="#1F2638"/>
+                                        <rect x="113" y="36" width="2" height="12.5" fill="#151A28"/>
+                                        <!-- Hooded Cowl & Shadowed Face -->
+                                        <rect x="110" y="26" width="10" height="8" fill="#1A2030"/>
+                                        <rect x="111" y="25" width="8" height="2" fill="#273047"/>
+                                        <rect x="112" y="28" width="6" height="5" fill="#0E121C"/>
+                                        <!-- Cold Pale Eyes Looking Around -->
+                                        <g class="stranger-eyes-glance">
+                                            <rect x="113" y="30" width="1.5" height="1.5" fill="#93C5FD"/>
+                                            <rect x="116" y="30" width="1.5" height="1.5" fill="#93C5FD"/>
+                                        </g>
+                                    </g>
+                                </g>
+
+                                <!-- Left Log + Cozy Traveler Sitting Beside the Fire -->
+                                <g id="campfire-npc-traveler" class="campfire-npc-hit cursor-pointer">
+                                    <rect x="16" y="33" width="36" height="38" fill="#F8D254" opacity="0"/>
+                                    <ellipse cx="31" cy="64" rx="17" ry="2.6" fill="#080B12"/>
+                                    <!-- Left Log -->
+                                    <rect x="15" y="57" width="32" height="6" fill="#2A1810"/>
+                                    <rect x="16" y="58" width="30" height="4" fill="#733D1F"/>
+                                    <rect x="17" y="58" width="28" height="1.5" fill="#A66138"/>
+                                    <ellipse cx="16" cy="60" rx="2" ry="2.8" fill="#3D2417"/>
+                                    <ellipse cx="46" cy="60" rx="2" ry="2.8" fill="#3D2417"/>
+                                    <!-- Traveler Body (Warm Terracotta Cloak & Pack lit by fire) -->
+                                    <g class="traveler-breath-wiggle">
+                                        <rect x="23" y="45" width="4" height="10" fill="#5C331D"/>
+                                        <rect x="26" y="44" width="11" height="12" fill="#7D4424"/>
+                                        <rect x="27" y="45" width="9" height="10" fill="#C46848"/>
+                                        <rect x="33" y="45" width="3" height="10" fill="#E07D58"/>
+                                        <!-- Traveler Head, Eyes, Cigar & Wide Brim Hat -->
+                                        <rect x="27" y="38" width="8" height="7" fill="#E8B892"/>
+                                        <rect x="32" y="39" width="3" height="6" fill="#F5C9A6"/>
+                                        <g id="traveler-eyes-group">
+                                            <rect x="29" y="41" width="1.5" height="1.5" fill="#1E2421"/>
+                                            <rect x="33" y="41" width="1.5" height="1.5" fill="#1E2421"/>
+                                        </g>
+                                        <!-- Lit Cigar, Glowing Ember Tip & Wispy Smoke -->
+                                        <rect x="34" y="43.5" width="3.5" height="1.4" fill="#8C532B"/>
+                                        <rect x="37.5" y="43.5" width="1" height="1.4" fill="#F97316"/>
+                                        <rect class="cigar-smoke-puff" style="animation-delay: 0s;" x="37.6" y="42.2" width="1.1" height="1.1" fill="#E2E8F0"/>
+                                        <rect class="cigar-smoke-puff" style="animation-delay: 1.1s;" x="37.6" y="41.4" width="1.1" height="1.1" fill="#CBD5E1"/>
+                                        <rect x="23" y="37" width="15" height="2" fill="#4A2E1B"/>
+                                        <rect x="27" y="34" width="8" height="3" fill="#6E3A1E"/>
+                                        <rect x="28" y="36" width="6" height="1" fill="#F59E0B"/>
+                                    </g>
+                                    <!-- Traveler Legs Resting Over the Log (No Feet) -->
+                                    <rect x="28" y="55" width="4" height="5.5" fill="#4A3222"/>
+                                    <rect x="32" y="55" width="4" height="6" fill="#5E402B"/>
+                                    <!-- Banjo Resting Beside Traveler on Left Log (With Depth & Strings) -->
+                                    <g id="traveler-banjo" transform="translate(4.2, 0)">
+                                        <ellipse cx="18.2" cy="58.2" rx="3.4" ry="2.3" fill="#3B2212"/>
+                                        <rect x="17.3" y="47" width="1.8" height="11" fill="#6E3A1E"/>
+                                        <rect x="17.7" y="47" width="1" height="10.5" fill="#B87644"/>
+                                        <rect x="16.4" y="45.8" width="2.8" height="2.6" fill="#4A2E1B"/>
+                                        <rect x="16.8" y="46.2" width="1.8" height="1.6" fill="#9C5A34"/>
+                                        <ellipse cx="17.8" cy="57.4" rx="3.3" ry="2.2" fill="#E6B37A" stroke="#5C331D" stroke-width="0.9"/>
+                                        <ellipse cx="17.8" cy="57.4" rx="2.7" ry="1.7" fill="none" stroke="#F5D5A8" stroke-width="0.5"/>
+                                        <ellipse cx="17.8" cy="57.4" rx="1.4" ry="0.9" fill="#2A1810"/>
+                                        <rect x="17.2" y="56.8" width="1.2" height="0.7" fill="#F8D254"/>
+                                        <line x1="17.5" y1="47.5" x2="17.5" y2="57.5" stroke="#FAF8F4" stroke-width="0.35" opacity="0.8"/>
+                                        <line x1="18.0" y1="47.5" x2="18.0" y2="57.5" stroke="#FAF8F4" stroke-width="0.35" opacity="0.8"/>
+                                    </g>
+                                </g>
+
+                                <!-- Right Log + Holy Kingdom Merchant Sitting Beside the Fire -->
+                                <g id="campfire-npc-merchant" class="campfire-npc-hit cursor-pointer">
+                                    <rect x="110" y="33" width="38" height="38" fill="#F8D254" opacity="0"/>
+                                    <ellipse cx="129" cy="64" rx="17" ry="2.6" fill="#080B12"/>
+                                    <!-- Right Log -->
+                                    <rect x="113" y="57" width="32" height="6" fill="#2A1810"/>
+                                    <rect x="114" y="58" width="30" height="4" fill="#733D1F"/>
+                                    <rect x="115" y="58" width="28" height="1.5" fill="#A66138"/>
+                                    <ellipse cx="114" cy="60" rx="2" ry="2.8" fill="#3D2417"/>
+                                    <ellipse cx="144" cy="60" rx="2" ry="2.8" fill="#3D2417"/>
+                                    <!-- Merchant Body (Holy Kingdom Emerald & Gold Mantle lit by fire) -->
+                                    <rect x="122" y="44" width="11" height="12" fill="#182B24"/>
+                                    <rect x="123" y="45" width="9" height="10" fill="#275242"/>
+                                    <rect x="123" y="45" width="3" height="10" fill="#4E8C73"/>
+                                    <rect x="127" y="45" width="2" height="10" fill="#F8D254"/>
+                                    <!-- Merchant Head, Eyes & Golden Crown/Cap -->
+                                    <rect x="124" y="38" width="8" height="7" fill="#E8B892"/>
+                                    <rect x="124" y="39" width="3" height="6" fill="#F7DEC8"/>
+                                    <g id="merchant-eyes-group">
+                                        <rect x="125" y="41" width="1.5" height="1.5" fill="#1E2421"/>
+                                        <rect x="129" y="41" width="1.5" height="1.5" fill="#1E2421"/>
+                                    </g>
+                                    <rect x="123" y="35" width="10" height="3" fill="#F8D254"/>
+                                    <rect x="124" y="33" width="8" height="2" fill="#D99B26"/>
+                                    <rect x="127" y="34" width="2" height="1" fill="#60A5FA"/>
+                                    <!-- Merchant Legs Resting Toward the Fire (No Feet) -->
+                                    <rect x="122" y="55" width="4" height="6" fill="#1C2E27"/>
+                                    <rect x="126" y="55" width="4" height="5.5" fill="#263D34"/>
+                                    <!-- Merchant Crate & Holy Blade Display Beside Log -->
+                                    <rect x="136" y="51" width="8" height="7" fill="#7D4424"/>
+                                    <rect x="137" y="52" width="6" height="2" fill="#F8D254"/>
+                                    <rect x="139" y="44" width="2" height="7" fill="#E2E8F0"/>
+                                    <rect x="138" y="49" width="4" height="1.5" fill="#F8D254"/>
+                                </g>
+
+                                <!-- Center Actively Burning Campfire -->
+                                <g id="campfire-center-fire">
+                                    <!-- Ring of Hearth Stones -->
+                                    <rect x="68" y="62" width="4" height="3" fill="#616E7C"/>
+                                    <rect x="73" y="64" width="4" height="3" fill="#7B8794"/>
+                                    <rect x="78" y="65" width="4" height="3" fill="#9AA5B1"/>
+                                    <rect x="83" y="64" width="4" height="3" fill="#7B8794"/>
+                                    <rect x="88" y="62" width="4" height="3" fill="#616E7C"/>
+                                    <rect x="70" y="59" width="3" height="2" fill="#52606D"/>
+                                    <rect x="87" y="59" width="3" height="2" fill="#52606D"/>
+
+                                    <!-- Crossed Firewood Logs -->
+                                    <rect x="71" y="59" width="18" height="3" fill="#5C331D"/>
+                                    <rect x="73" y="57" width="14" height="3" fill="#7D4424"/>
+                                    <rect x="75" y="58" width="10" height="1.5" fill="#F97316"/>
+
+                                    <!-- Animated Outer Flames -->
+                                    <g class="campfire-flame-main">
+                                        <rect x="73" y="47" width="14" height="11" fill="#EA580C"/>
+                                        <rect x="75" y="42" width="10" height="6" fill="#F97316"/>
+                                        <rect x="77" y="37" width="6" height="6" fill="#FB923C"/>
+                                        <rect x="79" y="34" width="2" height="4" fill="#FDBA74"/>
+                                        <rect x="72" y="50" width="3" height="7" fill="#DC2626"/>
+                                        <rect x="85" y="50" width="3" height="7" fill="#DC2626"/>
+                                    </g>
+
+                                    <!-- Animated Inner Bright Core -->
+                                    <g class="campfire-flame-core">
+                                        <rect x="76" y="49" width="8" height="9" fill="#FACC15"/>
+                                        <rect x="78" y="44" width="4" height="6" fill="#FEF08A"/>
+                                        <rect x="79" y="50" width="2" height="7" fill="#FFFBEB"/>
+                                    </g>
+
+                                    <!-- Rising Embers -->
+                                    <rect class="campfire-ember-dot" style="--ex: -5px; animation-delay: 0s;" x="76" y="35" width="1.5" height="1.5" fill="#FACC15"/>
+                                    <rect class="campfire-ember-dot" style="--ex: 6px; animation-delay: 0.45s;" x="82" y="33" width="1.5" height="1.5" fill="#FB923C"/>
+                                    <rect class="campfire-ember-dot" style="--ex: -2px; animation-delay: 0.9s;" x="80" y="31" width="1.5" height="1.5" fill="#FEF08A"/>
+                                </g>
+                            </svg>
+
+                            <!-- Cozy Campfire Interaction Bar (Traveler Recipes, Merchant Holy Weapons, Stranger Oath) -->
+                            <div id="campfire-npc-bar" class="bg-[#15100D] border-t-2 border-[#4A2E1B] px-3 py-2 sm:px-5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button id="campfire-btn-traveler" type="button" class="px-3 py-1.5 rounded-lg bg-[#2A1C14] hover:bg-[#3D281C] text-[#FDBA74] border border-[#F97316]/45 font-semibold transition-colors cursor-pointer">
+                                        &#128220; Traveler (Recipes)
+                                    </button>
+                                    <button id="campfire-btn-merchant" type="button" class="px-3 py-1.5 rounded-lg bg-[#162922] hover:bg-[#213D33] text-[#86EFAC] border border-[#4ADE80]/40 font-semibold transition-colors cursor-pointer">
+                                        &#9876; Merchant (Holy Arms)
+                                    </button>
+                                    <button id="campfire-btn-stranger" type="button" class="px-3 py-1.5 rounded-lg bg-[#141C2B] hover:bg-[#1E2A40] text-[#93C5FD] border border-[#60A5FA]/40 font-semibold transition-colors cursor-pointer">
+                                        &#128369; Stranger (Oath)
+                                    </button>
+                                </div>
+                                <span class="text-[11px] text-[#FDBA74]/75 hidden sm:inline">Warmth radiates near the hearth; chill lingers beyond.</span>
+                            </div>
+                        </div>
+
+                        <!-- Fade-to-Black Transition Veil Covering the Main Game Screen -->
+                        <div id="campfire-fade-veil" class="pointer-events-none opacity-0 fixed inset-0 z-50 bg-[#050404]"></div>
                     </div>
 
                     <!-- Combat Command Buttons -->
@@ -1331,6 +1601,14 @@
                         [Click to continue &#9660;]
                     </span>
                 </div>
+            </div>
+
+            <!-- Centered Bottom Campfire Button Under the Battle Window -->
+            <div id="campfire-window-footer" class="hidden w-full justify-center mt-3">
+                <button id="toggle-campfire-btn" type="button" class="px-5 py-2 rounded-xl bg-[#261912] hover:bg-[#3A251A] text-[#FDBA74] border-2 border-[#7C3F1D] font-mono text-xs uppercase tracking-wider shadow-[0_10px_28px_rgba(0,0,0,0.75)] flex items-center gap-2 transition-all hover:scale-105 active:scale-95 cursor-pointer">
+                    <span aria-hidden="true">&#128293;</span>
+                    <span id="toggle-campfire-label">Campfire</span>
+                </button>
             </div>
 
             <!-- Side Pop-Out Windows Positioned to the Right Without Moving or Shrinking the Game Window -->
@@ -3578,6 +3856,17 @@
                 const exitRabbitHoleBtn = document.getElementById('exit-rabbit-hole-btn');
                 const pixelRoomScene = document.getElementById('pixel-room-scene');
                 const pixelCombatArena = document.getElementById('pixel-combat-arena');
+                const pixelCampfireScene = document.getElementById('pixel-campfire-scene');
+                const campfireFadeVeil = document.getElementById('campfire-fade-veil');
+                const campfireWindowFooter = document.getElementById('campfire-window-footer');
+                const toggleCampfireBtn = document.getElementById('toggle-campfire-btn');
+                const toggleCampfireLabel = document.getElementById('toggle-campfire-label');
+                const campfireBtnTraveler = document.getElementById('campfire-btn-traveler');
+                const campfireBtnMerchant = document.getElementById('campfire-btn-merchant');
+                const campfireBtnStranger = document.getElementById('campfire-btn-stranger');
+                const campfireNpcTraveler = document.getElementById('campfire-npc-traveler');
+                const campfireNpcMerchant = document.getElementById('campfire-npc-merchant');
+                const campfireNpcStranger = document.getElementById('campfire-npc-stranger');
                 const pixelChamberDoor = document.getElementById('pixel-chamber-door');
                 const pixelDoorPanel = document.getElementById('pixel-door-panel');
                 const pixelDoorOpenGlow = document.getElementById('pixel-door-open-glow');
@@ -3641,6 +3930,8 @@
 
                 let isChamberDoorUnlocked = false;
                 let currentChamberRoom = 1;
+                let isAtCampfire = false;
+                let isCampfireTransitioning = false;
                 const BACKPACK_COLS = 8;
                 const BACKPACK_ROWS = 4;
                 const MAX_BACKPACK_SLOTS = BACKPACK_COLS * BACKPACK_ROWS;
@@ -5212,6 +5503,12 @@
                 function switchToRoom(roomNum) {
                     currentChamberRoom = roomNum;
                     if (roomNum === 2) {
+                        isAtCampfire = false;
+                        if (toggleCampfireLabel) toggleCampfireLabel.textContent = 'Campfire';
+                        if (campfireWindowFooter) {
+                            campfireWindowFooter.classList.remove('hidden');
+                            campfireWindowFooter.classList.add('flex');
+                        }
                         if (rpgFloatingBagBtn) rpgFloatingBagBtn.classList.remove('hidden');
                         if (rpgFloatingCustomizeBtn) rpgFloatingCustomizeBtn.classList.remove('hidden');
                         if (hasGamblersBlade && !gamblersBladeTransferredToDungeon) {
@@ -5224,17 +5521,29 @@
                         }
 
                         if (pixelRoomScene) pixelRoomScene.classList.add('hidden');
-                        if (pixelCombatArena) pixelCombatArena.classList.remove('hidden');
+                        if (pixelCampfireScene) pixelCampfireScene.classList.add('hidden');
+                        if (pixelCombatArena) {
+                            pixelCombatArena.classList.remove('hidden');
+                            const battleSvg = document.getElementById('pixel-battle-svg');
+                            if (battleSvg) battleSvg.classList.remove('hidden');
+                        }
                         if (chamberBackRoomBtn) chamberBackRoomBtn.classList.remove('hidden');
                         if (chamberDoorActionBtn) chamberDoorActionBtn.classList.add('hidden');
                         startEnemyEncounter();
                     } else {
+                        isAtCampfire = false;
+                        if (toggleCampfireLabel) toggleCampfireLabel.textContent = 'Campfire';
+                        if (campfireWindowFooter) {
+                            campfireWindowFooter.classList.add('hidden');
+                            campfireWindowFooter.classList.remove('flex');
+                        }
                         if (rpgFloatingBagBtn) rpgFloatingBagBtn.classList.add('hidden');
                         if (rpgFloatingCustomizeBtn) rpgFloatingCustomizeBtn.classList.add('hidden');
                         if (rpgCustomizePanel) rpgCustomizePanel.classList.add('hidden');
                         if (rpgSideWindows) rpgSideWindows.classList.add('hidden');
                         hideItemTooltip();
                         if (pixelCombatArena) pixelCombatArena.classList.add('hidden');
+                        if (pixelCampfireScene) pixelCampfireScene.classList.add('hidden');
                         if (pixelRoomScene) pixelRoomScene.classList.remove('hidden');
                         if (chamberBackRoomBtn) chamberBackRoomBtn.classList.add('hidden');
                         if (chamberDoorActionBtn) {
@@ -5245,6 +5554,303 @@
                             setChamberDialogue('Room 01', 'You stand in the torchlit entry chamber. The heavy iron-bound door leads deeper.');
                         }
                     }
+                }
+
+                function setCampfireViewActive(active) {
+                    isAtCampfire = active;
+                    const battleSvg = document.getElementById('pixel-battle-svg');
+                    if (toggleCampfireLabel) {
+                        toggleCampfireLabel.textContent = active ? 'Return to Battle' : 'Campfire';
+                    }
+                    if (active) {
+                        startCampfireLifeAnimations();
+                        if (pixelRoomScene) pixelRoomScene.classList.add('hidden');
+                        if (pixelCombatArena) pixelCombatArena.classList.remove('hidden');
+                        if (battleSvg) battleSvg.classList.add('hidden');
+                        if (rpgCommandBar) rpgCommandBar.classList.add('hidden');
+                        if (rpgVictoryBar) rpgVictoryBar.classList.add('hidden');
+                        if (pixelCampfireScene) pixelCampfireScene.classList.remove('hidden');
+                        if (chamberBackRoomBtn) chamberBackRoomBtn.classList.add('hidden');
+                        if (chamberDoorActionBtn) chamberDoorActionBtn.classList.add('hidden');
+                        setChamberDialogue(
+                            'Campfire Hearth',
+                            'Crackling embers warm your face on the left and right logs. An empty log sits across from you while a cold hush lingers near the stranger in the back.'
+                        );
+                    } else {
+                        stopCampfireLifeAnimations();
+                        if (battleSvg) battleSvg.classList.remove('hidden');
+                        if (pixelCampfireScene) pixelCampfireScene.classList.add('hidden');
+                        if (!combatState.defeated && rpgCommandBar) rpgCommandBar.classList.remove('hidden');
+                        if (combatState.defeated && rpgVictoryBar) rpgVictoryBar.classList.remove('hidden');
+                        if (chamberBackRoomBtn) chamberBackRoomBtn.classList.remove('hidden');
+                        setChamberDialogue(
+                            combatState.defeated ? 'Victory' : combatState.enemy.name,
+                            combatState.defeated
+                                ? `${combatState.enemy.name} defeated! Click Next Encounter when ready.`
+                                : `Back in battle against ${combatState.enemy.name}! Choose Strike, a Skill, or Escape Rope.`
+                        );
+                    }
+                }
+
+                // =========================================================
+                // CAMPFIRE NPC PATHS, SMOOTH TURN FLIP & RANDOM BLINKING
+                // =========================================================
+                let strangerWanderRafId = null;
+                let strangerLastFrameTime = 0;
+                let strangerCurrentX = 0;
+                let strangerCurrentY = 0;
+                let strangerFacing = 1;
+                let strangerCurrentPathIdx = -1;
+                let strangerPathWaypoints = [];
+                let strangerWaypointIndex = 0;
+                let strangerPauseRemaining = 0;
+                let strangerCycleCount = 0;
+                let strangerSmokeTrickDoneThisCycle = false;
+                let travelerBlinkTimer = null;
+                let merchantBlinkTimer = null;
+
+                // Four distinct paths in the cold back shadow, each starting and ending at (0, 0)
+                const STRANGER_PATHS = [
+                    [
+                        { x: -10, y: 0.4, pause: 0.8 },
+                        { x: 9, y: -0.4, pause: 0.8 },
+                        { x: 0, y: 0, pause: 5.0 }
+                    ],
+                    [
+                        { x: 10, y: 0.4, pause: 0.8 },
+                        { x: -9, y: -0.4, pause: 0.8 },
+                        { x: 0, y: 0, pause: 5.0 }
+                    ],
+                    [
+                        { x: -8, y: -0.4, pause: 0.8 },
+                        { x: 4, y: 0.4, pause: 0.7 },
+                        { x: 10, y: -0.4, pause: 0.8 },
+                        { x: 0, y: 0, pause: 5.0 }
+                    ],
+                    [
+                        { x: 8, y: -0.4, pause: 0.8 },
+                        { x: -4, y: 0.4, pause: 0.7 },
+                        { x: -10, y: 0.4, pause: 0.8 },
+                        { x: 0, y: 0, pause: 5.0 }
+                    ]
+                ];
+
+                function spawnStrangerSmokeBomb(cx, cy) {
+                    const smokeLayer = document.getElementById('stranger-smoke-layer');
+                    if (!smokeLayer) return;
+
+                    const puffs = [
+                        { dx: -4, dy: -1.5, w: 5, h: 4, fill: '#64748B' },
+                        { dx: 4, dy: -2, w: 5, h: 4, fill: '#94A3B8' },
+                        { dx: 0, dy: -3.5, w: 6, h: 5, fill: '#CBD5E1' },
+                        { dx: -2, dy: 1, w: 4, h: 3.5, fill: '#475569' },
+                        { dx: 3, dy: 0.5, w: 4, h: 3.5, fill: '#64748B' }
+                    ];
+
+                    puffs.forEach((p) => {
+                        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                        rect.setAttribute('x', String((115 + cx + p.dx * 0.35).toFixed(1)));
+                        rect.setAttribute('y', String((44 + cy + p.dy * 0.35).toFixed(1)));
+                        rect.setAttribute('width', String(p.w));
+                        rect.setAttribute('height', String(p.h));
+                        rect.setAttribute('fill', p.fill);
+                        rect.setAttribute('class', 'stranger-smoke-puff');
+                        rect.style.setProperty('--sx', `${p.dx}px`);
+                        rect.style.setProperty('--sy', `${p.dy}px`);
+                        smokeLayer.appendChild(rect);
+                        setTimeout(() => rect.remove(), 780);
+                    });
+                }
+
+                function selectNextStrangerPath() {
+                    const candidates = STRANGER_PATHS.map((_, idx) => idx).filter((idx) => idx !== strangerCurrentPathIdx);
+                    const chosenIdx = candidates[Math.floor(Math.random() * candidates.length)];
+                    strangerCurrentPathIdx = chosenIdx;
+                    strangerPathWaypoints = STRANGER_PATHS[chosenIdx];
+                    strangerWaypointIndex = 0;
+                    strangerPauseRemaining = 0;
+                    strangerCurrentX = 0;
+                    strangerCurrentY = 0;
+                    strangerCycleCount += 1;
+                    strangerSmokeTrickDoneThisCycle = false;
+                }
+
+                function applyStrangerTransform() {
+                    const strangerEl = document.getElementById('stranger-motion-group');
+                    if (!strangerEl) return;
+                    // Keep wander restrained within [-9, 9] and anchor scaleX around the stranger's center (115, 37)
+                    strangerCurrentX = Math.max(-9, Math.min(9, strangerCurrentX));
+                    strangerCurrentY = Math.max(-1.5, Math.min(1.5, strangerCurrentY));
+                    const anchorX = 115;
+                    const anchorY = 37;
+                    const tx = (anchorX + strangerCurrentX) - anchorX * strangerFacing;
+                    const ty = (anchorY + strangerCurrentY) - anchorY;
+                    strangerEl.setAttribute('transform', `matrix(${strangerFacing}, 0, 0, 1, ${tx.toFixed(2)}, ${ty.toFixed(2)})`);
+                }
+
+                function stepStrangerWander(now) {
+                    if (!isAtCampfire) {
+                        strangerWanderRafId = null;
+                        return;
+                    }
+
+                    if (!strangerLastFrameTime) {
+                        strangerLastFrameTime = now;
+                    }
+                    const dt = Math.min((now - strangerLastFrameTime) / 1000, 0.08);
+                    strangerLastFrameTime = now;
+
+                    if (!strangerPathWaypoints.length) {
+                        selectNextStrangerPath();
+                    }
+
+                    if (strangerPauseRemaining > 0) {
+                        strangerPauseRemaining = Math.max(0, strangerPauseRemaining - dt);
+                        if (strangerPauseRemaining === 0 && strangerWaypointIndex >= strangerPathWaypoints.length) {
+                            selectNextStrangerPath();
+                        }
+                    } else {
+                        if (strangerWaypointIndex >= strangerPathWaypoints.length) {
+                            selectNextStrangerPath();
+                        }
+
+                        const target = strangerPathWaypoints[strangerWaypointIndex];
+                        const dx = target.x - strangerCurrentX;
+                        const dy = target.y - strangerCurrentY;
+                        const dist = Math.hypot(dx, dy);
+
+                        if (Math.abs(dx) > 0.35) {
+                            strangerFacing = dx >= 0 ? -1 : 1;
+                        }
+
+                        const walkSpeed = 8.5; // Restrained pace in SVG units/sec
+                        const stepDist = walkSpeed * dt;
+
+                        if (dist <= stepDist || dist < 0.15) {
+                            const reachedIndex = strangerWaypointIndex;
+                            strangerCurrentX = target.x;
+                            strangerCurrentY = target.y;
+                            const isCycleEnd = reachedIndex === strangerPathWaypoints.length - 1;
+                            strangerPauseRemaining = isCycleEnd ? 5.0 : (target.pause ?? 0.8);
+
+                            // Every 3rd cycle, drop a smoke puff and step in from just inside the side of the alcove toward (0, 0)
+                            if (!strangerSmokeTrickDoneThisCycle && strangerCycleCount % 3 === 0 && reachedIndex === 1) {
+                                strangerSmokeTrickDoneThisCycle = true;
+                                spawnStrangerSmokeBomb(strangerCurrentX, strangerCurrentY);
+                                const enterFromLeft = Math.random() < 0.5;
+                                strangerCurrentX = enterFromLeft ? -10 : 10;
+                                strangerFacing = enterFromLeft ? -1 : 1;
+                                strangerPauseRemaining = 0.35;
+                            }
+
+                            strangerWaypointIndex = reachedIndex + 1;
+                        } else {
+                            strangerCurrentX += (dx / dist) * stepDist;
+                            strangerCurrentY += (dy / dist) * stepDist;
+                        }
+                    }
+
+                    applyStrangerTransform();
+                    strangerWanderRafId = requestAnimationFrame(stepStrangerWander);
+                }
+
+                function triggerSeatedBlink(eyeGroupId) {
+                    const eyesEl = document.getElementById(eyeGroupId);
+                    if (!eyesEl || !isAtCampfire) return;
+                    eyesEl.classList.remove('seated-eye-blink');
+                    void eyesEl.offsetWidth;
+                    eyesEl.classList.add('seated-eye-blink');
+                }
+
+                function scheduleRandomSeatedBlink(eyeGroupId, timerSetter) {
+                    const existing = timerSetter();
+                    if (existing) clearTimeout(existing);
+
+                    // Trigger randomly around every 30 seconds (22s to 38s)
+                    const delayMs = 22000 + Math.random() * 16000;
+                    const id = setTimeout(() => {
+                        if (!isAtCampfire) return;
+                        triggerSeatedBlink(eyeGroupId);
+                        scheduleRandomSeatedBlink(eyeGroupId, timerSetter);
+                    }, delayMs);
+                    return id;
+                }
+
+                function startCampfireLifeAnimations() {
+                    if (!strangerPathWaypoints.length) {
+                        selectNextStrangerPath();
+                    }
+                    strangerLastFrameTime = 0;
+                    applyStrangerTransform();
+                    if (!strangerWanderRafId) {
+                        strangerWanderRafId = requestAnimationFrame(stepStrangerWander);
+                    }
+
+                    travelerBlinkTimer = scheduleRandomSeatedBlink('traveler-eyes-group', () => travelerBlinkTimer);
+                    merchantBlinkTimer = scheduleRandomSeatedBlink('merchant-eyes-group', () => merchantBlinkTimer);
+                }
+
+                function stopCampfireLifeAnimations() {
+                    if (strangerWanderRafId) {
+                        cancelAnimationFrame(strangerWanderRafId);
+                        strangerWanderRafId = null;
+                    }
+                    if (travelerBlinkTimer) {
+                        clearTimeout(travelerBlinkTimer);
+                        travelerBlinkTimer = null;
+                    }
+                    if (merchantBlinkTimer) {
+                        clearTimeout(merchantBlinkTimer);
+                        merchantBlinkTimer = null;
+                    }
+                }
+
+                function transitionCampfireMode() {
+                    if (isCampfireTransitioning) return;
+                    isCampfireTransitioning = true;
+                    const nextState = !isAtCampfire;
+
+                    if (!campfireFadeVeil) {
+                        setCampfireViewActive(nextState);
+                        isCampfireTransitioning = false;
+                        return;
+                    }
+
+                    campfireFadeVeil.classList.remove('opacity-0');
+                    campfireFadeVeil.classList.add('opacity-100');
+
+                    setTimeout(() => {
+                        setCampfireViewActive(nextState);
+                        campfireFadeVeil.classList.remove('opacity-100');
+                        campfireFadeVeil.classList.add('opacity-0');
+                        setTimeout(() => {
+                            isCampfireTransitioning = false;
+                        }, 440);
+                    }, 420);
+                }
+
+                function speakWithTraveler() {
+                    queueChamberDialogue([
+                        { speaker: 'Traveler (By the Fire)', text: 'Pull up beside the flames, friend. I keep a few filler crafting recipes scribbled on ash-stained parchment:' },
+                        { speaker: 'Traveler — Filler Recipes', text: '1) Ember Salve [Filler: 2 Cloth + 1 Slime Jelly -> +6 HP]  •  2) Riveted Plate [Filler: 4 Metal + 1 Cloth -> +1 DEF]' },
+                        { speaker: 'Traveler', text: 'Crafting benches and recipe unlocks are still warming up by the hearth—rest your legs a moment.' }
+                    ]);
+                }
+
+                function speakWithMerchant() {
+                    queueChamberDialogue([
+                        { speaker: 'Holy Kingdom Merchant', text: 'By the banners of the Holy Kingdom, my warm lantern shines on blades meant for higher vows:' },
+                        { speaker: 'Merchant — Holy Kingdom Stock (Filler)', text: '• Dawnward Longsword [Holy Filler: 2+1d8 DMG, 25 Gold]  •  • Sunforged Aegis [Holy Filler: +2 DEF, 30 Gold]' },
+                        { speaker: 'Holy Kingdom Merchant', text: 'The Royal Quartermaster has not opened full ledgers yet, so treat these holy arms as placeholders for now!' }
+                    ]);
+                }
+
+                function speakWithStranger() {
+                    queueChamberDialogue([
+                        { speaker: 'Mysterious Stranger (In the Cold)', text: 'You feel the draft back here, past the warmth of the logs. Only those ready to bind their fate step closer.' },
+                        { speaker: 'Mysterious Stranger', text: 'Will you swear your oath to face the Boss waiting beyond the deep?' },
+                        { speaker: 'Oath — Dead End', text: 'The Stranger nods slowly into the cold shadow... The Boss chamber lies unbuilt beyond this oath (dead end for now).' }
+                    ]);
                 }
 
                 function setChamberDoorUnlockedState(unlocked) {
@@ -5313,6 +5919,15 @@
                 function closeRabbitHoleChamber() {
                     if (!rabbitHoleChamber) return;
                     hideItemTooltip();
+                    isAtCampfire = false;
+                    if (toggleCampfireLabel) toggleCampfireLabel.textContent = 'Campfire';
+                    if (campfireWindowFooter) {
+                        campfireWindowFooter.classList.add('hidden');
+                        campfireWindowFooter.classList.remove('flex');
+                    }
+                    const battleSvg = document.getElementById('pixel-battle-svg');
+                    if (battleSvg) battleSvg.classList.remove('hidden');
+                    if (pixelCampfireScene) pixelCampfireScene.classList.add('hidden');
                     if (rpgFloatingBagBtn) rpgFloatingBagBtn.classList.add('hidden');
                     if (rpgFloatingCustomizeBtn) rpgFloatingCustomizeBtn.classList.add('hidden');
                     if (rpgCustomizePanel) rpgCustomizePanel.classList.add('hidden');
@@ -5369,6 +5984,48 @@
                     rpgBtnNextFoe.addEventListener('click', (e) => {
                         e.stopPropagation();
                         startEnemyEncounter();
+                    });
+                }
+                if (toggleCampfireBtn) {
+                    toggleCampfireBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        transitionCampfireMode();
+                    });
+                }
+                if (campfireBtnTraveler) {
+                    campfireBtnTraveler.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        speakWithTraveler();
+                    });
+                }
+                if (campfireBtnMerchant) {
+                    campfireBtnMerchant.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        speakWithMerchant();
+                    });
+                }
+                if (campfireBtnStranger) {
+                    campfireBtnStranger.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        speakWithStranger();
+                    });
+                }
+                if (campfireNpcTraveler) {
+                    campfireNpcTraveler.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        speakWithTraveler();
+                    });
+                }
+                if (campfireNpcMerchant) {
+                    campfireNpcMerchant.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        speakWithMerchant();
+                    });
+                }
+                if (campfireNpcStranger) {
+                    campfireNpcStranger.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        speakWithStranger();
                     });
                 }
                 if (rpgFloatingBagBtn && rpgSideWindows) {
