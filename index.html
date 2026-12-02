@@ -269,36 +269,10 @@
         }
 
 .celestial-sun {
-            background: radial-gradient(circle at 38% 36%, #FFFDF2 0%, #FFE082 44%, #F59E42 82%, #E06D3B 100%);
+            background: radial-gradient(circle at 32% 30%, #FFF9E6 0%, #F7D47A 62%, #E5B454 100%);
             box-shadow:
-                0 0 0 6px rgba(255, 224, 130, 0.22),
-                0 0 0 13px rgba(245, 158, 66, 0.11),
-                0 0 38px rgba(247, 196, 92, 0.78),
-                0 0 84px rgba(229, 130, 68, 0.42);
-        }
-
-        .celestial-sun::before {
-            content: '';
-            position: absolute;
-            inset: -9px;
-            border-radius: 9999px;
-            border: 1.5px dashed rgba(255, 232, 158, 0.65);
-            animation: sunHaloSpin 26s linear infinite;
-            pointer-events: none;
-        }
-
-        .celestial-sun::after {
-            content: '';
-            position: absolute;
-            inset: 7px;
-            border-radius: 9999px;
-            border: 1.5px solid rgba(255, 253, 242, 0.55);
-            pointer-events: none;
-        }
-
-        @keyframes sunHaloSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+                0 0 30px rgba(255, 224, 145, 0.58),
+                0 0 72px rgba(245, 185, 95, 0.28);
         }
 
         .celestial-moon {
