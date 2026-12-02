@@ -94,6 +94,11 @@
             --ridge-near: #2B5429;
             --water-tint: rgba(232, 212, 184, 0.42);
             --star-opacity: 0;
+            --chest-wood-light: #9C5A34;
+            --chest-wood-dark: #6E3A1E;
+            --chest-trim: #3B281E;
+            --chest-lock: #F5C84C;
+            --chest-shadow: rgba(20, 35, 29, 0.35);
         }
 
         /* Obsidian Espresso Dark Mode Palette (Cards & Page Shell) */
@@ -104,6 +109,11 @@
             --color-ink: 245 239 230;
             --color-mossgray: 179 166 153;
             --color-sandborder: 56 47 41;
+            --chest-wood-light: #4A2E20;
+            --chest-wood-dark: #2E1B12;
+            --chest-trim: #171210;
+            --chest-lock: #C99D38;
+            --chest-shadow: rgba(5, 8, 16, 0.65);
         }
 
         /* Smooth theme transitions across cards, borders & shell */
@@ -380,6 +390,247 @@
 
         .pixel-key-icon-wrap {
             animation: pixelKeyIdleFloat 2.8s ease-in-out 0.6s infinite;
+        }
+
+        /* Foreground Mountain Treasure Chest (Fixed Aspect Ratio, Non-Stretching) */
+        #mountain-chest-wrap {
+            position: absolute;
+            left: 8.8%;
+            bottom: 13.2vh;
+            width: 46px;
+            height: 38px;
+            z-index: 4;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: opacity 0.45s ease;
+        }
+        @media (min-height: 540px) and (max-height: 960px) {
+            #mountain-chest-wrap {
+                bottom: 13.6vh;
+            }
+        }
+        #mountain-chest-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center bottom;
+        }
+        #mountain-chest-wrap:hover #mountain-chest-svg {
+            transform: scale(1.09) translateY(-1px);
+        }
+        #mountain-chest-wrap.is-opened {
+            cursor: default;
+        }
+        #mountain-chest-wrap.is-opened:hover #mountain-chest-svg {
+            transform: none;
+        }
+        #mountain-chest-lid {
+            transform-origin: 3px 10.5px;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        #mountain-chest-wrap.is-opened #mountain-chest-lid {
+            transform: rotate(-56deg) translate(-1.2px, -1.2px);
+        }
+        @keyframes chestLootRise {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 6px, 0) scale(0.35) rotate(0deg);
+            }
+            28% {
+                opacity: 1;
+                transform: translate3d(var(--loot-x, -16px), -34px, 0) scale(1.15) rotate(var(--loot-rot, -14deg));
+            }
+            72% {
+                opacity: 1;
+                transform: translate3d(calc(var(--loot-x, -16px) * 1.2), -44px, 0) scale(1.05) rotate(var(--loot-rot, -14deg));
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(calc(var(--loot-x, -16px) * 1.35), -56px, 0) scale(0.85) rotate(var(--loot-rot, -14deg));
+            }
+        }
+        .chest-loot-pop {
+            position: absolute;
+            left: 50%;
+            top: 4px;
+            margin-left: -13px;
+            pointer-events: none;
+            z-index: 12;
+            filter: drop-shadow(0 4px 8px rgba(20, 35, 29, 0.38));
+            animation: chestLootRise 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #mountain-chest-svg rect,
+        #mountain-chest-svg path,
+        #mountain-chest-svg ellipse {
+            transition: fill 1.4s ease, stroke 1.4s ease;
+        }
+        #mountain-chest-tooltip {
+            position: absolute;
+            bottom: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            white-space: nowrap;
+            padding: 4px 9px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background-color: rgba(29, 51, 43, 0.95);
+            color: #FAF8F4;
+            border: 1px solid rgba(250, 248, 244, 0.22);
+            box-shadow: 0 8px 20px -4px rgba(20, 35, 29, 0.35);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #mountain-chest-wrap:hover #mountain-chest-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        #mountain-chest-wrap.is-opened #mountain-chest-tooltip {
+            opacity: 0 !important;
+        }
+        body.plain-bg-mode #mountain-chest-wrap {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        /* Treasure Map Parchment Modal Overlay & Right-Mountain Red X */
+        #treasure-map-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(20, 17, 15, 0.45);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        #treasure-map-overlay.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #treasure-map-card {
+            transform: scale(0.84) rotate(-3deg) translateY(14px);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #treasure-map-overlay.is-visible #treasure-map-card {
+            transform: scale(1) rotate(0deg) translateY(0);
+        }
+        @keyframes mapTrailDraw {
+            to { stroke-dashoffset: 0; }
+        }
+        #treasure-map-overlay.is-visible .map-dotted-route {
+            stroke-dasharray: 6 6;
+            stroke-dashoffset: 180;
+            animation: mapTrailDraw 2.1s ease-out 0.25s forwards;
+        }
+        #mountain-red-x {
+            position: absolute;
+            right: 8.6%;
+            bottom: 22vh;
+            width: 26px;
+            height: 20px;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0;
+            transform: perspective(120px) rotateX(34deg) rotateZ(-14deg) scale(0.55);
+            transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #mountain-red-x.is-revealed {
+            opacity: 0.84;
+            transform: perspective(120px) rotateX(34deg) rotateZ(-14deg) scale(1);
+        }
+        #mountain-red-x.is-dug {
+            opacity: 0 !important;
+            transform: perspective(120px) rotateX(34deg) rotateZ(-14deg) scale(0.4);
+        }
+        html.night-mode #mountain-red-x.is-revealed {
+            opacity: 0.68;
+        }
+        body.plain-bg-mode #mountain-red-x {
+            opacity: 0 !important;
+        }
+
+        /* Dug Hole on Right Mountain Slope & Draggable Shovel / Dirt Particles */
+        #mountain-dug-hole {
+            position: absolute;
+            right: 8.1%;
+            bottom: 22vh;
+            width: 34px;
+            height: 20px;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0;
+            transform: perspective(120px) rotateX(28deg) rotateZ(-10deg) scale(0.4);
+            transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #mountain-dug-hole.is-visible {
+            opacity: 1;
+            transform: perspective(120px) rotateX(28deg) rotateZ(-10deg) scale(1);
+        }
+        body.plain-bg-mode #mountain-dug-hole {
+            opacity: 0 !important;
+        }
+        .shovel-drag-ghost {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 34px;
+            height: 34px;
+            margin-left: -17px;
+            margin-top: -17px;
+            z-index: 9998;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 12px rgba(20, 17, 15, 0.42));
+            transition: transform 0.08s ease-out;
+        }
+        @keyframes shovelDigMotion {
+            0%   { transform: translate3d(0, -14px, 0) rotate(-18deg); }
+            22%  { transform: translate3d(-4px, 5px, 0) rotate(-42deg); }
+            42%  { transform: translate3d(5px, -12px, 0) rotate(12deg); }
+            64%  { transform: translate3d(-4px, 6px, 0) rotate(-44deg); }
+            84%  { transform: translate3d(6px, -14px, 0) rotate(16deg); }
+            100% { opacity: 0; transform: translate3d(0, -24px, 0) rotate(0deg) scale(0.6); }
+        }
+        .shovel-digging-anim {
+            position: absolute;
+            right: 8.4%;
+            width: 36px;
+            height: 36px;
+            z-index: 6;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 10px rgba(20, 17, 15, 0.4));
+            animation: shovelDigMotion 0.95s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes dirtClodArc {
+            0% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            45% {
+                opacity: 1;
+                transform: translate3d(calc(var(--dx, 14px) * 0.55), var(--dy, -26px), 0) scale(1.05);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--dx, 14px), 12px, 0) scale(0.45);
+            }
+        }
+        .dirt-clod-particle {
+            position: absolute;
+            width: 5px;
+            height: 4px;
+            border-radius: 2px;
+            background: #5C331D;
+            z-index: 5;
+            pointer-events: none;
+            animation: dirtClodArc 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         /* Plain Topographic Background Mode (toggled via bottom-right smiley/sad button) */
@@ -685,6 +936,86 @@
                 <line class="water-shimmer" style="animation-delay: -2.3s;" x1="1295" y1="386" x2="1385" y2="386" />
             </g>
         </svg>
+
+        <!-- Small Foreground Treasure Chest (Independent Aspect Ratio so it never stretches) -->
+        <div id="mountain-chest-wrap" role="button" tabindex="0" aria-label="Treasure chest on the ridge">
+            <span id="mountain-chest-tooltip">Key required</span>
+            <svg id="mountain-chest-svg" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Ground Contact Shadow -->
+                <ellipse cx="14" cy="21.5" rx="13" ry="2.6" style="fill: var(--chest-shadow);" />
+                <!-- Dark Interior Cavity (Revealed when lid opens) -->
+                <rect x="4" y="8.2" width="20" height="3.2" rx="0.8" fill="#170E09" />
+                <!-- Chest Lower Base -->
+                <rect x="3" y="10" width="22" height="11" rx="1.5" style="fill: var(--chest-wood-dark); stroke: var(--chest-trim); stroke-width: 1.3;" />
+                <!-- Lower Vertical Iron Straps -->
+                <rect x="5.5" y="10" width="2.2" height="10.6" style="fill: var(--chest-trim);" />
+                <rect x="20.3" y="10" width="2.2" height="10.6" style="fill: var(--chest-trim);" />
+                <!-- Animated Hinged Lid Group (Remains open once unlocked) -->
+                <g id="mountain-chest-lid">
+                    <path d="M2.5 10.5 C2.5 5.2, 25.5 5.2, 25.5 10.5 Z" style="fill: var(--chest-wood-light); stroke: var(--chest-trim); stroke-width: 1.3; stroke-linejoin: round;" />
+                    <rect x="5.5" y="6.8" width="2.2" height="3.7" style="fill: var(--chest-trim);" />
+                    <rect x="20.3" y="6.8" width="2.2" height="3.7" style="fill: var(--chest-trim);" />
+                    <line x1="2.5" y1="10.5" x2="25.5" y2="10.5" style="stroke: var(--chest-trim); stroke-width: 1.4;" />
+                    <!-- Golden Clasp & Keyhole -->
+                    <rect x="11.6" y="8.4" width="4.8" height="5.4" rx="1" style="fill: var(--chest-lock); stroke: var(--chest-trim); stroke-width: 1;" />
+                    <circle cx="14" cy="11.2" r="0.85" style="fill: var(--chest-trim);" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- Red X Marker on the Right Mountain Ridge (Revealed after reading the Treasure Map) -->
+        <div id="mountain-red-x" aria-hidden="true">
+            <svg viewBox="0 0 28 22" width="26" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Soft Ground Contour Shadow -->
+                <path d="M5 6.5 Q14 11.5 23 17.5 M22 5.5 Q14 11.5 6 18" stroke="rgba(26, 16, 12, 0.38)" stroke-width="4.4" stroke-linecap="round"/>
+                <!-- Muted Terracotta-Crimson Hand-Marked X Curved to the Slope -->
+                <path d="M5 5 Q14 10 23 16 M22 4 Q14 10 6 16.5" stroke="#B34B3E" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- Dug Hole on the Right Mountain Slope (Revealed after digging with the Iron Shovel) -->
+        <div id="mountain-dug-hole" aria-hidden="true">
+            <svg viewBox="0 0 36 22" width="34" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Freshly Dug Dirt Mound Rim -->
+                <ellipse cx="18" cy="12.5" rx="15" ry="6.8" fill="#6E3E24" />
+                <ellipse cx="18" cy="11.2" rx="13.5" ry="5.6" fill="#4A2715" />
+                <!-- Deep Excavated Pit Shadow -->
+                <ellipse cx="18" cy="12" rx="10.5" ry="4" fill="#1C0E07" />
+                <!-- Small Dirt Clods Beside Pit -->
+                <circle cx="4.5" cy="14" r="1.5" fill="#5C331D" />
+                <circle cx="31.5" cy="13.5" r="1.4" fill="#5C331D" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Temporary Unfurled Treasure Map Overlay (Auto-closes after a few seconds) -->
+    <div id="treasure-map-overlay" aria-hidden="true">
+        <div id="treasure-map-card" class="relative w-[330px] sm:w-[390px] p-5 sm:p-6 rounded-2xl bg-[#F4E6C8] text-[#3B2412] border-4 border-[#6E4423] shadow-[0_28px_60px_-12px_rgba(14,12,10,0.65)]">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#6E4423]/25">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-[#7D4A22] font-semibold">Front Range Survey Map</span>
+                <span class="font-mono text-[10px] text-[#7D4A22]/80">N 39° 45′</span>
+            </div>
+            <svg viewBox="0 0 320 175" class="w-full h-auto rounded-xl bg-[#EAD6AE] border border-[#6E4423]/30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left Ridge & Chest Icon -->
+                <path d="M0 135 Q55 95 115 125 T225 110 T320 92 L320 175 L0 175 Z" fill="#C98A5B" opacity="0.55"/>
+                <path d="M0 148 Q75 125 150 145 T320 122 L320 175 L0 175 Z" fill="#2B5429" opacity="0.45"/>
+                <!-- Starting Chest Marker (Left) -->
+                <rect x="34" y="124" width="14" height="10" rx="2" fill="#8C4A27" stroke="#3B2412" stroke-width="1.5"/>
+                <line x1="34" y1="128" x2="48" y2="128" stroke="#3B2412" stroke-width="1.2"/>
+                <!-- Dotted Path Across Valley to Eastern Ridge -->
+                <path class="map-dotted-route" d="M54 128 C98 118, 128 148, 176 134 C215 122, 240 106, 268 100" stroke="#7D4A22" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Red X Destination on Right Mountain -->
+                <g transform="translate(264, 86)">
+                    <path d="M2 2 L18 18 M18 2 L2 18" stroke="#DC3B2E" stroke-width="3.4" stroke-linecap="round"/>
+                </g>
+                <!-- Compass Rose -->
+                <circle cx="42" cy="36" r="14" stroke="#7D4A22" stroke-width="1.2" opacity="0.6"/>
+                <path d="M42 18 L45 33 L60 36 L45 39 L42 54 L39 39 L24 36 L39 33 Z" fill="#7D4A22" opacity="0.75"/>
+            </svg>
+            <p class="mt-3 text-center font-serif italic text-sm text-[#4A2E1B]">
+                “Look to the eastern ridge where the red X marks the peak...”
+            </p>
+        </div>
     </div>
 
     <!-- Toast Notification Banner (Replaces alert()) -->
@@ -2543,55 +2874,286 @@
                 if (!birdLayer) return;
 
                 let hasCollectedKey = false;
+                let hasOpenedChest = false;
+                let hasUsedTreasureMap = false;
+                let hasDugHole = false;
+                let isDigging = false;
+                let isDraggingShovel = false;
+                let isReadingMap = false;
                 let activeBirdEl = null;
                 let birdAnimId = null;
                 let nextDirection = 1; // 1 = left-to-right, -1 = right-to-left
                 let birdInitialTimer = null;
                 let birdIntervalTimer = null;
 
-                function showPixelKeyBadge() {
+                const pixelKeySvg = `
+                    <svg width="26" height="14" viewBox="0 0 13 7" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="1" y="0" width="3" height="1" fill="#3B2412"/>
+                        <rect x="0" y="1" width="1" height="5" fill="#3B2412"/>
+                        <rect x="4" y="1" width="1" height="2" fill="#3B2412"/>
+                        <rect x="4" y="4" width="1" height="2" fill="#3B2412"/>
+                        <rect x="1" y="6" width="3" height="1" fill="#3B2412"/>
+                        <rect x="5" y="2" width="8" height="1" fill="#3B2412"/>
+                        <rect x="5" y="4" width="4" height="1" fill="#3B2412"/>
+                        <rect x="9" y="5" width="1" height="2" fill="#3B2412"/>
+                        <rect x="10" y="6" width="1" height="1" fill="#3B2412"/>
+                        <rect x="11" y="4" width="1" height="3" fill="#3B2412"/>
+                        <rect x="12" y="4" width="1" height="2" fill="#3B2412"/>
+                        <rect x="1" y="1" width="3" height="1" fill="#F8D254"/>
+                        <rect x="1" y="2" width="1" height="3" fill="#F8D254"/>
+                        <rect x="3" y="2" width="1" height="3" fill="#E5A93B"/>
+                        <rect x="1" y="5" width="3" height="1" fill="#C98324"/>
+                        <rect x="4" y="3" width="9" height="1" fill="#F8D254"/>
+                        <rect x="9" y="4" width="1" height="1" fill="#E5A93B"/>
+                        <rect x="11" y="4" width="1" height="2" fill="#C98324"/>
+                        <rect x="1" y="1" width="1" height="1" fill="#FFF7CC"/>
+                        <rect x="5" y="3" width="6" height="1" fill="#FFE680"/>
+                    </svg>
+                `;
+
+                const pixelShovelSvg = `
+                    <svg width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Wooden Handle Grip & Shaft -->
+                        <rect x="8" y="0" width="3" height="1" fill="#4A2E1B"/>
+                        <rect x="7" y="1" width="1" height="2" fill="#4A2E1B"/>
+                        <rect x="11" y="1" width="1" height="3" fill="#4A2E1B"/>
+                        <rect x="9" y="1" width="2" height="2" fill="#9C5A34"/>
+                        <rect x="8" y="3" width="2" height="2" fill="#7D4424"/>
+                        <rect x="6" y="4" width="2" height="2" fill="#9C5A34"/>
+                        <rect x="5" y="5" width="2" height="2" fill="#7D4424"/>
+                        <!-- Forged Iron Spade Blade -->
+                        <rect x="2" y="6" width="4" height="1" fill="#333B42"/>
+                        <rect x="1" y="7" width="5" height="3" fill="#9AA5B1"/>
+                        <rect x="2" y="7" width="3" height="2" fill="#CBD2D9"/>
+                        <rect x="1" y="10" width="4" height="1" fill="#616E7C"/>
+                        <rect x="0" y="8" width="1" height="3" fill="#333B42"/>
+                        <rect x="1" y="11" width="3" height="1" fill="#333B42"/>
+                        <rect x="4" y="10" width="2" height="1" fill="#333B42"/>
+                        <rect x="6" y="7" width="1" height="3" fill="#333B42"/>
+                    </svg>
+                `;
+
+                const pixelMapSvg = `
+                    <svg width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Rolled Parchment Outline -->
+                        <rect x="2" y="1" width="8" height="1" fill="#5C3D24"/>
+                        <rect x="1" y="2" width="1" height="8" fill="#5C3D24"/>
+                        <rect x="10" y="2" width="1" height="8" fill="#5C3D24"/>
+                        <rect x="2" y="10" width="8" height="1" fill="#5C3D24"/>
+                        <!-- Warm Parchment Fill -->
+                        <rect x="2" y="2" width="8" height="8" fill="#F3E5C8"/>
+                        <rect x="2" y="2" width="8" height="1" fill="#DFC79B"/>
+                        <rect x="2" y="9" width="8" height="1" fill="#DFC79B"/>
+                        <!-- Dotted Trail & Red X -->
+                        <rect x="3" y="7" width="1" height="1" fill="#8C6239"/>
+                        <rect x="5" y="6" width="1" height="1" fill="#8C6239"/>
+                        <rect x="6" y="4" width="1" height="1" fill="#C46848"/>
+                        <rect x="8" y="4" width="1" height="1" fill="#C46848"/>
+                        <rect x="7" y="5" width="1" height="1" fill="#C46848"/>
+                        <rect x="6" y="6" width="1" height="1" fill="#C46848"/>
+                        <rect x="8" y="6" width="1" height="1" fill="#C46848"/>
+                    </svg>
+                `;
+
+                function updateInventoryHud() {
+                    if (!hasCollectedKey && !hasOpenedChest) return;
+
                     let hud = document.getElementById('pixel-key-hud');
-                    if (hud) {
+                    if (!hud) {
+                        hud = document.createElement('div');
+                        hud.id = 'pixel-key-hud';
+                        hud.className = `pixel-key-hud ${isPlainBg ? 'hidden' : 'hidden md:flex'} fixed top-4 right-4 sm:top-5 sm:right-5 z-50 items-center gap-3 px-3.5 py-2 rounded-xl bg-evergreen/95 text-alabaster border border-sandborder/30 shadow-[0_12px_28px_-6px_rgba(29,51,43,0.48)] backdrop-blur-md select-none no-print`;
+                        document.body.appendChild(hud);
+                    } else {
                         hud.classList.toggle('hidden', isPlainBg);
                         hud.classList.toggle('md:flex', !isPlainBg);
-                        return;
                     }
 
-                    hud = document.createElement('div');
-                    hud.id = 'pixel-key-hud';
-                    hud.className = `pixel-key-hud ${isPlainBg ? 'hidden' : 'hidden md:flex'} fixed top-4 right-4 sm:top-5 sm:right-5 z-50 items-center gap-2 px-3 py-2 rounded-xl bg-evergreen/95 text-alabaster border border-sandborder/30 shadow-[0_12px_28px_-6px_rgba(29,51,43,0.48)] backdrop-blur-md select-none no-print`;
-                    hud.title = 'Secret Key Collected!';
-                    hud.innerHTML = `
-                        <div class="pixel-key-icon-wrap flex items-center justify-center">
-                            <svg width="26" height="14" viewBox="0 0 13 7" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <!-- Outer Dark Pixel Outline -->
-                                <rect x="1" y="0" width="3" height="1" fill="#3B2412"/>
-                                <rect x="0" y="1" width="1" height="5" fill="#3B2412"/>
-                                <rect x="4" y="1" width="1" height="2" fill="#3B2412"/>
-                                <rect x="4" y="4" width="1" height="2" fill="#3B2412"/>
-                                <rect x="1" y="6" width="3" height="1" fill="#3B2412"/>
-                                <rect x="5" y="2" width="8" height="1" fill="#3B2412"/>
-                                <rect x="5" y="4" width="4" height="1" fill="#3B2412"/>
-                                <rect x="9" y="5" width="1" height="2" fill="#3B2412"/>
-                                <rect x="10" y="6" width="1" height="1" fill="#3B2412"/>
-                                <rect x="11" y="4" width="1" height="3" fill="#3B2412"/>
-                                <rect x="12" y="4" width="1" height="2" fill="#3B2412"/>
-                                <!-- Golden Pixel Fill -->
-                                <rect x="1" y="1" width="3" height="1" fill="#F8D254"/>
-                                <rect x="1" y="2" width="1" height="3" fill="#F8D254"/>
-                                <rect x="3" y="2" width="1" height="3" fill="#E5A93B"/>
-                                <rect x="1" y="5" width="3" height="1" fill="#C98324"/>
-                                <rect x="4" y="3" width="9" height="1" fill="#F8D254"/>
-                                <rect x="9" y="4" width="1" height="1" fill="#E5A93B"/>
-                                <rect x="11" y="4" width="1" height="2" fill="#C98324"/>
-                                <!-- Pixel Highlight -->
-                                <rect x="1" y="1" width="1" height="1" fill="#FFF7CC"/>
-                                <rect x="5" y="3" width="6" height="1" fill="#FFE680"/>
-                            </svg>
-                        </div>
-                        <span id="pixel-key-label" class="font-mono text-[11px] uppercase tracking-wider text-alabaster/95">Key</span>
-                    `;
-                    document.body.appendChild(hud);
+                    const itemsHtml = [];
+                    if (hasCollectedKey && !hasOpenedChest) {
+                        itemsHtml.push(`
+                            <div class="flex items-center gap-2" title="Golden Key">
+                                <div class="pixel-key-icon-wrap flex items-center justify-center">${pixelKeySvg}</div>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-alabaster/95">Key</span>
+                            </div>
+                        `);
+                    }
+                    if (hasOpenedChest) {
+                        const canDragShovel = hasUsedTreasureMap && !hasDugHole && !isDigging;
+                        itemsHtml.push(`
+                            <button id="drag-iron-shovel-btn" type="button" title="${hasDugHole ? 'Iron Shovel' : (hasUsedTreasureMap ? 'Drag Iron Shovel to the red X on the mountain!' : 'Iron Shovel (Use the Treasure Map first)')}" class="flex items-center gap-1.5 px-1.5 py-0.5 -my-0.5 rounded-lg ${canDragShovel ? 'hover:bg-alabaster/15 cursor-grab active:cursor-grabbing' : 'cursor-pointer'} transition-all select-none">
+                                <div class="pixel-key-icon-wrap flex items-center justify-center pointer-events-none">${pixelShovelSvg}</div>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-alabaster/95 pointer-events-none">Iron Shovel</span>
+                            </button>
+                        `);
+                        if (!hasUsedTreasureMap) {
+                            itemsHtml.push(`
+                                <span class="w-px h-4 bg-alabaster/20"></span>
+                                <button id="use-treasure-map-btn" type="button" title="Click to read Treasure Map" class="flex items-center gap-1.5 px-1.5 py-0.5 -my-0.5 rounded-lg hover:bg-alabaster/15 active:scale-95 transition-all cursor-pointer">
+                                    <div class="pixel-key-icon-wrap flex items-center justify-center" style="animation-delay: 0.35s;">${pixelMapSvg}</div>
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold underline decoration-terracotta/70 underline-offset-2">Treasure Map</span>
+                                </button>
+                            `);
+                        }
+                    }
+
+                    hud.innerHTML = itemsHtml.join('');
+
+                    const shovelBtn = document.getElementById('drag-iron-shovel-btn');
+                    if (shovelBtn) {
+                        shovelBtn.addEventListener('pointerdown', (e) => {
+                            if (e.button !== 0 && e.pointerType === 'mouse') return;
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            if (hasDugHole) {
+                                if (typeof showToast === 'function') showToast('You already dug up the spot on the ridge!');
+                                return;
+                            }
+                            if (!hasUsedTreasureMap) {
+                                if (typeof showToast === 'function') showToast('Read your Treasure Map first to find where to dig!');
+                                return;
+                            }
+                            if (isDigging || isDraggingShovel) return;
+
+                            isDraggingShovel = true;
+                            const ghost = document.createElement('div');
+                            ghost.className = 'shovel-drag-ghost no-print';
+                            ghost.innerHTML = pixelShovelSvg.replace('width="24" height="24"', 'width="34" height="34"');
+                            ghost.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) rotate(-14deg)`;
+                            document.body.appendChild(ghost);
+                            shovelBtn.style.opacity = '0.35';
+
+                            const onPointerMove = (moveEvt) => {
+                                if (!isDraggingShovel) return;
+                                ghost.style.transform = `translate3d(${moveEvt.clientX}px, ${moveEvt.clientY}px, 0) rotate(-18deg)`;
+                            };
+
+                            const onPointerUp = (upEvt) => {
+                                if (!isDraggingShovel) return;
+                                isDraggingShovel = false;
+                                window.removeEventListener('pointermove', onPointerMove);
+                                window.removeEventListener('pointerup', onPointerUp);
+                                window.removeEventListener('pointercancel', onPointerUp);
+                                ghost.remove();
+                                shovelBtn.style.opacity = '';
+
+                                const redXEl = document.getElementById('mountain-red-x');
+                                if (redXEl) {
+                                    const rect = redXEl.getBoundingClientRect();
+                                    const centerX = rect.left + rect.width * 0.5;
+                                    const centerY = rect.top + rect.height * 0.5;
+                                    const dist = Math.hypot(upEvt.clientX - centerX, upEvt.clientY - centerY);
+
+                                    if (dist <= 68) {
+                                        triggerDigAtRedX();
+                                    } else if (typeof showToast === 'function') {
+                                        showToast('Drag the Iron Shovel onto the red X on the right mountain!');
+                                    }
+                                }
+                            };
+
+                            window.addEventListener('pointermove', onPointerMove);
+                            window.addEventListener('pointerup', onPointerUp);
+                            window.addEventListener('pointercancel', onPointerUp);
+                        });
+                    }
+
+                    const mapBtn = document.getElementById('use-treasure-map-btn');
+                    if (mapBtn) {
+                        mapBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            openTreasureMapOverlay();
+                        });
+                    }
+                }
+
+                function spawnDirtClods(bottomPx) {
+                    const backdrop = document.getElementById('lofi-backdrop');
+                    if (!backdrop) return;
+                    const clodOffsets = [
+                        { dx: -22, dy: -28, delay: 160 },
+                        { dx: 18, dy: -32, delay: 200 },
+                        { dx: -12, dy: -22, delay: 240 },
+                        { dx: -26, dy: -30, delay: 560 },
+                        { dx: 22, dy: -34, delay: 600 },
+                        { dx: 10, dy: -24, delay: 640 }
+                    ];
+                    clodOffsets.forEach((c) => {
+                        setTimeout(() => {
+                            const clod = document.createElement('span');
+                            clod.className = 'dirt-clod-particle';
+                            clod.style.right = '9.2%';
+                            clod.style.bottom = `${bottomPx + 6}px`;
+                            clod.style.setProperty('--dx', `${c.dx}px`);
+                            clod.style.setProperty('--dy', `${c.dy}px`);
+                            backdrop.appendChild(clod);
+                            setTimeout(() => clod.remove(), 700);
+                        }, c.delay);
+                    });
+                }
+
+                function triggerDigAtRedX() {
+                    if (hasDugHole || isDigging) return;
+                    const backdrop = document.getElementById('lofi-backdrop');
+                    const redXEl = document.getElementById('mountain-red-x');
+                    const dugHoleEl = document.getElementById('mountain-dug-hole');
+                    if (!backdrop || !redXEl || !dugHoleEl) return;
+
+                    isDigging = true;
+                    positionMountainLandmarks();
+                    const baseBottom = parseFloat(redXEl.style.bottom) || 140;
+
+                    const digShovel = document.createElement('div');
+                    digShovel.className = 'shovel-digging-anim';
+                    digShovel.style.bottom = `${Math.round(baseBottom + 6)}px`;
+                    digShovel.innerHTML = pixelShovelSvg.replace('width="24" height="24"', 'width="36" height="36"');
+                    backdrop.appendChild(digShovel);
+
+                    spawnDirtClods(baseBottom);
+
+                    setTimeout(() => {
+                        redXEl.classList.remove('is-revealed');
+                        redXEl.classList.add('is-dug');
+                        dugHoleEl.classList.add('is-visible');
+                    }, 520);
+
+                    setTimeout(() => {
+                        digShovel.remove();
+                        isDigging = false;
+                        hasDugHole = true;
+                        updateInventoryHud();
+                        if (typeof showToast === 'function') {
+                            showToast('You dug a hole at the X!');
+                        }
+                    }, 980);
+                }
+
+                function openTreasureMapOverlay() {
+                    if (hasUsedTreasureMap || isReadingMap) return;
+                    const overlay = document.getElementById('treasure-map-overlay');
+                    const redX = document.getElementById('mountain-red-x');
+                    if (!overlay) return;
+
+                    isReadingMap = true;
+                    overlay.classList.add('is-visible');
+                    overlay.setAttribute('aria-hidden', 'false');
+
+                    setTimeout(() => {
+                        overlay.classList.remove('is-visible');
+                        overlay.setAttribute('aria-hidden', 'true');
+                        isReadingMap = false;
+                        hasUsedTreasureMap = true;
+                        updateInventoryHud();
+
+                        if (redX) {
+                            positionMountainLandmarks();
+                            redX.classList.add('is-revealed');
+                        }
+                        if (typeof showToast === 'function') {
+                            showToast('A red X appeared on the right mountain!');
+                        }
+                    }, 3400);
                 }
 
                 function spawnFeatherPuff(x, y) {
@@ -2670,7 +3232,9 @@
 
                         if (!hasCollectedKey) {
                             hasCollectedKey = true;
-                            showPixelKeyBadge();
+                            updateInventoryHud();
+                            const chestTooltip = document.getElementById('mountain-chest-tooltip');
+                            if (chestTooltip && !hasOpenedChest) chestTooltip.textContent = 'Open';
 
                             if (typeof showToast === 'function') {
                                 showToast('You found a pixelated key!');
@@ -2746,12 +3310,98 @@
                             hud.classList.remove('md:flex');
                         }
                     } else {
-                        if (hasCollectedKey) {
-                            showPixelKeyBadge();
+                        if (hasCollectedKey || hasOpenedChest) {
+                            updateInventoryHud();
                         }
                         startBirdSpawner();
                     }
                 });
+
+                const mountainChest = document.getElementById('mountain-chest-wrap');
+                const mountainRedX = document.getElementById('mountain-red-x');
+                const mountainSvg = document.querySelector('#lofi-backdrop > svg');
+
+                function positionMountainLandmarks() {
+                    if (!mountainSvg) return;
+                    const svgRect = mountainSvg.getBoundingClientRect();
+                    if (!svgRect.height) return;
+
+                    if (mountainChest) {
+                        // Anchor precisely along the closest mountain ridge at x ≈ 9.5% (viewBox y ≈ 301/420)
+                        const chestOffsetFromBottom = svgRect.height * ((420 - 301) / 420);
+                        mountainChest.style.bottom = `${Math.round(chestOffsetFromBottom - 3)}px`;
+                    }
+                    if (mountainRedX) {
+                        // Anchor on the right-side mountain slope (viewBox y ≈ 232/420)
+                        const redXOffsetFromBottom = svgRect.height * ((420 - 232) / 420);
+                        mountainRedX.style.bottom = `${Math.round(redXOffsetFromBottom)}px`;
+                    }
+                    const mountainDugHole = document.getElementById('mountain-dug-hole');
+                    if (mountainDugHole) {
+                        const dugHoleOffsetFromBottom = svgRect.height * ((420 - 232) / 420);
+                        mountainDugHole.style.bottom = `${Math.round(dugHoleOffsetFromBottom)}px`;
+                    }
+                }
+
+                function launchChestLootBurst() {
+                    if (!mountainChest) return;
+
+                    const shovelPop = document.createElement('div');
+                    shovelPop.className = 'chest-loot-pop';
+                    shovelPop.style.setProperty('--loot-x', '-22px');
+                    shovelPop.style.setProperty('--loot-rot', '-18deg');
+                    shovelPop.innerHTML = pixelShovelSvg;
+
+                    const mapPop = document.createElement('div');
+                    mapPop.className = 'chest-loot-pop';
+                    mapPop.style.animationDelay = '0.14s';
+                    mapPop.style.setProperty('--loot-x', '22px');
+                    mapPop.style.setProperty('--loot-rot', '14deg');
+                    mapPop.innerHTML = pixelMapSvg;
+
+                    mountainChest.appendChild(shovelPop);
+                    mountainChest.appendChild(mapPop);
+
+                    setTimeout(() => {
+                        shovelPop.remove();
+                        mapPop.remove();
+                    }, 1850);
+                }
+
+                window.addEventListener('resize', positionMountainLandmarks);
+                positionMountainLandmarks();
+
+                if (mountainChest) {
+                    const handleChestInteract = (e) => {
+                        e.stopPropagation();
+                        if (hasOpenedChest) return;
+
+                        if (!hasCollectedKey) {
+                            if (typeof showToast === 'function') {
+                                showToast('Key required — catch the bird in the sky!');
+                            }
+                            return;
+                        }
+
+                        hasOpenedChest = true;
+                        mountainChest.classList.add('is-opened');
+                        mountainChest.setAttribute('aria-label', 'Opened treasure chest on the ridge');
+                        launchChestLootBurst();
+                        updateInventoryHud();
+
+                        if (typeof showToast === 'function') {
+                            showToast('Chest unlocked! You obtained an Iron Shovel and a Treasure Map.');
+                        }
+                    };
+
+                    mountainChest.addEventListener('click', handleChestInteract);
+                    mountainChest.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            handleChestInteract(e);
+                        }
+                    });
+                }
 
                 // Initial fly-by after 4 seconds, then every 30 seconds thereafter
                 startBirdSpawner();
