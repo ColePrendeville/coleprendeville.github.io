@@ -76,51 +76,6 @@
     </script>
 
     <style>
-
-    /* Sharp Evergreen Pointer & Floating Aspen Leaf Trail (Toggleable via Mouse Shake) */
-        @media (hover: hover) and (pointer: fine) {
-            body.aspen-cursor-active {
-                cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L21 13.5 L12.5 15.5 L8.5 23 Z' fill='%231D332B' stroke='%23FAF8F4' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
-            }
-
-            body.aspen-cursor-active a,
-            body.aspen-cursor-active button,
-            body.aspen-cursor-active [role="button"],
-            body.aspen-cursor-active [role="slider"],
-            body.aspen-cursor-active .cursor-pointer,
-            body.aspen-cursor-active .celestial-body {
-                cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L21 13.5 L12.5 15.5 L8.5 23 Z' fill='%23C46848' stroke='%23FAF8F4' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
-            }
-
-            .aspen-leaf-particle {
-                position: fixed;
-                top: 0;
-                left: 0;
-                pointer-events: none;
-                z-index: 9999;
-                will-change: transform, opacity;
-                animation: aspenLeafDrift var(--fall-dur, 2.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-            }
-
-            @keyframes aspenLeafDrift {
-                0% {
-                    opacity: 0;
-                    transform: translate3d(0, 0, 0) rotate(var(--rot-start, 0deg)) scale(0.55);
-                }
-                15% {
-                    opacity: var(--leaf-opacity, 0.72);
-                    transform: translate3d(calc(var(--sway-x, 14px) * 0.25), 8px, 0) rotate(calc(var(--rot-start, 0deg) + 35deg)) scale(1);
-                }
-                55% {
-                    opacity: calc(var(--leaf-opacity, 0.72) * 0.8);
-                    transform: translate3d(var(--sway-x, 14px), 34px, 0) rotate(calc(var(--rot-start, 0deg) + 125deg)) scale(0.92);
-                }
-                100% {
-                    opacity: 0;
-                    transform: translate3d(calc(var(--sway-x, 14px) * -0.4), 68px, 0) rotate(calc(var(--rot-start, 0deg) + 230deg)) scale(0.68);
-                }
-            }
-        }
         /* Adaptive Light / Night Theme Tokens + Continuous Sky Palette */
         :root {
             --color-alabaster: 250 248 244;
@@ -268,11 +223,11 @@
             transform: scale(1.12);
         }
 
-.celestial-sun {
-            background: radial-gradient(circle at 32% 30%, #FFF9E6 0%, #F7D47A 62%, #E5B454 100%);
+        .celestial-sun {
+            background: radial-gradient(circle at 34% 32%, #FFF9E6 0%, #F7D47A 62%, #E5B454 100%);
             box-shadow:
-                0 0 30px rgba(255, 224, 145, 0.58),
-                0 0 72px rgba(245, 185, 95, 0.28);
+                0 0 28px rgba(247, 212, 122, 0.55),
+                0 0 68px rgba(229, 180, 84, 0.26);
         }
 
         .celestial-moon {
@@ -330,6 +285,103 @@
             transform-origin: center;
         }
 
+        /* Background Lofi Bird & Top-Right Pixelated Key Easter Egg */
+        .sky-bird {
+            position: absolute;
+            top: 16%;
+            left: 0;
+            width: 96px;
+            height: 76px;
+            margin-left: -29px;
+            margin-top: -25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            pointer-events: auto;
+            cursor: crosshair;
+            user-select: none;
+            -webkit-user-select: none;
+            will-change: transform;
+            filter: drop-shadow(0 3px 6px rgba(20, 35, 29, 0.22));
+            transition: filter 0.15s ease;
+        }
+
+        .sky-bird:hover {
+            filter: drop-shadow(0 0 8px rgba(196, 104, 72, 0.75));
+        }
+
+        .sky-bird.is-falling {
+            pointer-events: none;
+            cursor: default;
+            filter: drop-shadow(0 3px 6px rgba(20, 35, 29, 0.22));
+        }
+
+        .sky-bird-wing {
+            transform-origin: 18px 13px;
+            animation: birdWingFlap 0.36s ease-in-out infinite alternate;
+        }
+
+        .sky-bird.is-falling .sky-bird-wing {
+            animation: none;
+            transform: rotate(-32deg);
+        }
+
+        @keyframes birdWingFlap {
+            0% { transform: scaleY(1) translateY(0px); }
+            100% { transform: scaleY(-0.75) translateY(2px); }
+        }
+
+        .bird-feather-puff {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background: #FAF8F4;
+            pointer-events: none;
+            z-index: 2;
+            animation: featherBurst 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes featherBurst {
+            0% {
+                opacity: 0.95;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--fx, 18px), var(--fy, 22px), 0) scale(0.35);
+            }
+        }
+
+        @keyframes pixelKeyPopIn {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, -14px, 0) scale(0.45) rotate(-14deg);
+            }
+            65% {
+                opacity: 1;
+                transform: translate3d(0, 3px, 0) scale(1.12) rotate(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes pixelKeyIdleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .pixel-key-hud {
+            animation: pixelKeyPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .pixel-key-icon-wrap {
+            animation: pixelKeyIdleFloat 2.8s ease-in-out 0.6s infinite;
+        }
+
         /* Plain Topographic Background Mode (toggled via bottom-right smiley/sad button) */
         body.plain-bg-mode {
             background-color: #EFECE3;
@@ -338,7 +390,7 @@
                 url("data:image/svg+xml,%3Csvg width='520' height='520' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 Q130 90 260 120 T520 120 M0 260 Q130 230 260 260 T520 260 M0 400 Q130 370 260 400 T520 400' fill='none' stroke='rgba(29,51,43,0.06)' stroke-width='1.2'/%3E%3C/svg%3E");
             background-size: 6px 6px, 520px 520px;
         }
-    html.night-mode body.plain-bg-mode {
+        html.night-mode body.plain-bg-mode {
             background-color: #0E0C0A;
             background-image:
                 radial-gradient(rgba(237, 228, 214, 0.05) 1px, transparent 0),
@@ -348,10 +400,8 @@
             opacity: 0 !important;
             pointer-events: none !important;
         }
-
-        /* Editorial Card Hover Lift */
-        .editorial-card {
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+        body.plain-bg-mode #pixel-key-hud {
+            display: none !important;
         }
         @media (hover: hover) {
             .editorial-card:hover {
@@ -526,6 +576,51 @@
             pointer-events: auto;
             transform: translateX(-50%) translateY(0) scale(1);
         }
+
+        /* Option 5: Sharp Evergreen Pointer & Floating Aspen Leaf Trail (Toggleable via Mouse Shake) */
+        @media (hover: hover) and (pointer: fine) {
+            body.aspen-cursor-active {
+                cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L21 13.5 L12.5 15.5 L8.5 23 Z' fill='%231D332B' stroke='%23FAF8F4' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
+            }
+
+            body.aspen-cursor-active a,
+            body.aspen-cursor-active button,
+            body.aspen-cursor-active [role="button"],
+            body.aspen-cursor-active [role="slider"],
+            body.aspen-cursor-active .cursor-pointer,
+            body.aspen-cursor-active .celestial-body {
+                cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L21 13.5 L12.5 15.5 L8.5 23 Z' fill='%23C46848' stroke='%23FAF8F4' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
+            }
+
+            .aspen-leaf-particle {
+                position: fixed;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+                z-index: 9999;
+                will-change: transform, opacity;
+                animation: aspenLeafDrift var(--fall-dur, 2.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            }
+
+            @keyframes aspenLeafDrift {
+                0% {
+                    opacity: 0;
+                    transform: translate3d(0, 0, 0) rotate(var(--rot-start, 0deg)) scale(0.55);
+                }
+                15% {
+                    opacity: var(--leaf-opacity, 0.72);
+                    transform: translate3d(calc(var(--sway-x, 14px) * 0.25), 8px, 0) rotate(calc(var(--rot-start, 0deg) + 35deg)) scale(1);
+                }
+                55% {
+                    opacity: calc(var(--leaf-opacity, 0.72) * 0.8);
+                    transform: translate3d(var(--sway-x, 14px), 34px, 0) rotate(calc(var(--rot-start, 0deg) + 125deg)) scale(0.92);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate3d(calc(var(--sway-x, 14px) * -0.4), 68px, 0) rotate(calc(var(--rot-start, 0deg) + 230deg)) scale(0.68);
+                }
+            }
+        }
     </style>
 </head>
 <body class="bg-alabaster text-ink font-sans antialiased selection:bg-evergreen selection:text-alabaster overflow-x-hidden">
@@ -558,6 +653,9 @@
                 </svg>
             </div>
         </div>
+
+        <!-- Container for Periodic Flying Background Birds (z-index 2: behind mountains & center shell) -->
+        <div id="lofi-bird-layer" class="absolute inset-0 pointer-events-none" style="z-index: 2;"></div>
 
         <!-- Layered Lofi Mountain Horizon, Pine Silhouettes & Lake -->
         <svg class="absolute bottom-0 left-0 w-full h-[52vh] min-h-[280px] max-h-[500px]" viewBox="0 0 1440 420" preserveAspectRatio="none" style="z-index: 3;">
@@ -653,7 +751,7 @@
         <section id="top" class="relative w-full overflow-hidden border-b border-sandborder bg-[#1D332B]">
             <!-- Full-Width Background Image -->
             <img src="IMG_5488.JPG"
-                 onerror="this.onerror=null; this.src='https://placehold.co/1800x900/1D332B/FAF8F4?text=Cole+Prendeville';"
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508193638397-1c4234db14d8?auto=format&fit=crop&w=1800&q=80';"
                  alt="Rocky Mountain autumn aspens and alpine valley banner"
                  class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]" />
 
@@ -714,7 +812,7 @@
         <!-- Section 02: Technical Skills & Architecture -->
         <section id="skills" class="py-12 sm:py-16 lg:py-24 border-t border-sandborder bg-stonecream/60">
             <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
-               <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 mb-7 sm:mb-12">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 mb-7 sm:mb-12">
                     <div>
                         <span class="font-mono text-xs uppercase tracking-widest text-terracotta block mb-1.5 sm:mb-2">02 / Capabilities</span>
                         <h2 class="font-serif text-2xl sm:text-3xl font-medium text-evergreen tracking-tight">Skills &amp; Architecture</h2>
@@ -1178,42 +1276,51 @@
     </button>
 
     <script>
-        // Photo Gallery Items for Continuous Carousel
+        // Photo Gallery Items for Continuous Carousel (with curated editorial/nature fallbacks if local JPGs aren't present)
         const galleryItems = [
             {
                 url: "DSC00263.JPEG",
+                fallback: "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=600&q=80",
                 alt: "Cole outdoors wearing a camo jacket and cap"
             },
             {
                 url: "IMG_0249.JPG",
+                fallback: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80",
                 alt: "Cole holding up a freshly caught bass by the lake"
             },
             {
                 url: "IMG_0917.JPEG",
+                fallback: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80",
                 alt: "Cole posing beside Balanced Rock in Arches National Park"
             },
             {
                 url: "IMG_0947.JPEG",
+                fallback: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
                 alt: "Cole smiling in front of steep mountain canyon peaks"
             },
             {
                 url: "IMG_1389.JPEG",
+                fallback: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80",
                 alt: "Celebrating a 21st birthday with homemade cake and candles"
             },
             {
                 url: "IMG_1409.JPEG",
+                fallback: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80",
                 alt: "Standing on green rolling hills overlooking the valley"
             },
             {
                 url: "IMG_1886.JPEG",
+                fallback: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80",
                 alt: "Cole holding a tabby kitten"
             },
             {
                 url: "IMG_5518.JPG",
+                fallback: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=600&q=80",
                 alt: "Cole standing beside an alpine lake beneath rocky cliffs"
             },
             {
                 url: "IMG_8912.jpg",
+                fallback: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
                 alt: "Throwback childhood photo singing into microphones"
             }
         ];
@@ -1255,7 +1362,7 @@
                 img.draggable = false;
                 img.onerror = function() {
                     this.onerror = null;
-                    this.src = `https://placehold.co/400x500/E7E0D3/1D332B?text=${encodeURIComponent(item.url)}`;
+                    this.src = item.fallback || `https://placehold.co/400x500/E7E0D3/1D332B?text=${encodeURIComponent(item.url)}`;
                 };
 
                 card.appendChild(img);
@@ -1505,7 +1612,7 @@
                 });
             });
 
-            // Bottom-Right Shuffle Button: Gather visible skill cards to center & deal in random order
+            // Header Shuffle Button: Gather visible skill cards to center & deal in random order
             const shuffleBtn = document.getElementById('shuffle-skills-btn');
             const skillsGrid = document.getElementById('skills-grid');
             let isShufflingSkills = false;
@@ -2074,6 +2181,11 @@
             const themeIconSun = document.getElementById('theme-icon-sun');
             const themeIconMoon = document.getElementById('theme-icon-moon');
             let isPlainBg = false;
+            const moodModeListeners = [];
+
+            function onMoodModeChange(fn) {
+                if (typeof fn === 'function') moodModeListeners.push(fn);
+            }
 
             if (bgMoodToggleBtn && bgMoodEmoji) {
                 bgMoodToggleBtn.addEventListener('click', () => {
@@ -2081,12 +2193,14 @@
                     document.body.classList.toggle('plain-bg-mode', isPlainBg);
                     bgMoodEmoji.textContent = isPlainBg ? '😢' : '😊';
                     bgMoodToggleBtn.setAttribute('aria-pressed', String(!isPlainBg));
-                    bgMoodToggleBtn.title = isPlainBg ? 'Bring back lofi landscape' : 'Switch to plain background';
+                    bgMoodToggleBtn.title = isPlainBg ? 'Switch to Fun Mode' : 'Switch to Professional Mode';
 
                     // Pause the sun/moon when switching to plain background, resume when restoring lofi sky
                     isOrbitPaused = isPlainBg;
                     lastOrbitTime = performance.now();
                     syncPauseUI();
+
+                    moodModeListeners.forEach((fn) => fn(isPlainBg));
                 });
             }
 
@@ -2135,8 +2249,7 @@
                 return `rgba(${r}, ${g}, ${b}, ${a})`;
             }
 
-            // Smoothly blend Day -> Dawn/Dusk Golden Hour -> Night based on sun elevation
-
+            // Smoothly blend Day (Sky Blue) -> Dawn/Dusk Golden Hour -> Night (Midnight Blue) based on sun elevation
             function updateSkyAtmosphere(sunHeight) {
                 const root = document.documentElement;
                 const twilight = Math.exp(-Math.pow(sunHeight / 0.16, 2));
@@ -2423,7 +2536,229 @@
             requestAnimationFrame(updateCelestialOrbit);
 
             // =========================================================
-            // FLOATING AUTUMN ASPEN LEAF CURSOR TRAIL
+            // BACKGROUND LOFI BIRD (EVERY 30s) & PIXELATED KEY DROP
+            // =========================================================
+            (function initSkyBirdAndPixelKey() {
+                const birdLayer = document.getElementById('lofi-bird-layer');
+                if (!birdLayer) return;
+
+                let hasCollectedKey = false;
+                let activeBirdEl = null;
+                let birdAnimId = null;
+                let nextDirection = 1; // 1 = left-to-right, -1 = right-to-left
+                let birdInitialTimer = null;
+                let birdIntervalTimer = null;
+
+                function showPixelKeyBadge() {
+                    let hud = document.getElementById('pixel-key-hud');
+                    if (hud) {
+                        hud.classList.toggle('hidden', isPlainBg);
+                        hud.classList.toggle('md:flex', !isPlainBg);
+                        return;
+                    }
+
+                    hud = document.createElement('div');
+                    hud.id = 'pixel-key-hud';
+                    hud.className = `pixel-key-hud ${isPlainBg ? 'hidden' : 'hidden md:flex'} fixed top-4 right-4 sm:top-5 sm:right-5 z-50 items-center gap-2 px-3 py-2 rounded-xl bg-evergreen/95 text-alabaster border border-sandborder/30 shadow-[0_12px_28px_-6px_rgba(29,51,43,0.48)] backdrop-blur-md select-none no-print`;
+                    hud.title = 'Secret Key Collected!';
+                    hud.innerHTML = `
+                        <div class="pixel-key-icon-wrap flex items-center justify-center">
+                            <svg width="26" height="14" viewBox="0 0 13 7" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <!-- Outer Dark Pixel Outline -->
+                                <rect x="1" y="0" width="3" height="1" fill="#3B2412"/>
+                                <rect x="0" y="1" width="1" height="5" fill="#3B2412"/>
+                                <rect x="4" y="1" width="1" height="2" fill="#3B2412"/>
+                                <rect x="4" y="4" width="1" height="2" fill="#3B2412"/>
+                                <rect x="1" y="6" width="3" height="1" fill="#3B2412"/>
+                                <rect x="5" y="2" width="8" height="1" fill="#3B2412"/>
+                                <rect x="5" y="4" width="4" height="1" fill="#3B2412"/>
+                                <rect x="9" y="5" width="1" height="2" fill="#3B2412"/>
+                                <rect x="10" y="6" width="1" height="1" fill="#3B2412"/>
+                                <rect x="11" y="4" width="1" height="3" fill="#3B2412"/>
+                                <rect x="12" y="4" width="1" height="2" fill="#3B2412"/>
+                                <!-- Golden Pixel Fill -->
+                                <rect x="1" y="1" width="3" height="1" fill="#F8D254"/>
+                                <rect x="1" y="2" width="1" height="3" fill="#F8D254"/>
+                                <rect x="3" y="2" width="1" height="3" fill="#E5A93B"/>
+                                <rect x="1" y="5" width="3" height="1" fill="#C98324"/>
+                                <rect x="4" y="3" width="9" height="1" fill="#F8D254"/>
+                                <rect x="9" y="4" width="1" height="1" fill="#E5A93B"/>
+                                <rect x="11" y="4" width="1" height="2" fill="#C98324"/>
+                                <!-- Pixel Highlight -->
+                                <rect x="1" y="1" width="1" height="1" fill="#FFF7CC"/>
+                                <rect x="5" y="3" width="6" height="1" fill="#FFE680"/>
+                            </svg>
+                        </div>
+                        <span id="pixel-key-label" class="font-mono text-[11px] uppercase tracking-wider text-alabaster/95">Key</span>
+                    `;
+                    document.body.appendChild(hud);
+                }
+
+                function spawnFeatherPuff(x, y) {
+                    for (let i = 0; i < 7; i++) {
+                        const puff = document.createElement('span');
+                        puff.className = 'bird-feather-puff';
+                        puff.style.left = `${x + 19}px`;
+                        puff.style.top = `${y + 13}px`;
+                        puff.style.setProperty('--fx', `${Math.round((Math.random() - 0.5) * 56)}px`);
+                        puff.style.setProperty('--fy', `${Math.round((Math.random() - 0.35) * 48)}px`);
+                        birdLayer.appendChild(puff);
+                        setTimeout(() => puff.remove(), 680);
+                    }
+                }
+
+                function cleanupBird() {
+                    if (birdAnimId) {
+                        cancelAnimationFrame(birdAnimId);
+                        birdAnimId = null;
+                    }
+                    if (activeBirdEl) {
+                        activeBirdEl.remove();
+                        activeBirdEl = null;
+                    }
+                }
+
+                function spawnSkyBird() {
+                    if (isPlainBg || window.innerWidth < 768) return;
+                    cleanupBird();
+
+                    const dir = nextDirection;
+                    nextDirection *= -1;
+
+                    const vw = window.innerWidth;
+                    const vh = window.innerHeight;
+                    const baseY = vh * (0.11 + Math.random() * 0.16); // Upper sky above mountains
+                    let x = dir === 1 ? -46 : vw + 12;
+                    let y = baseY;
+                    const speedX = (vw + 90) / 13.5; // ~13.5s smooth glide across the sky
+                    let phase = Math.random() * Math.PI * 2;
+                    let isFalling = false;
+                    let fallVelY = 0;
+                    let fallRot = 0;
+                    let lastTime = performance.now();
+
+                    const bird = document.createElement('div');
+                    bird.className = 'sky-bird';
+                    bird.title = hasCollectedKey ? 'Click the bird!' : 'Click the bird for a secret key!';
+                    bird.innerHTML = `
+                        <svg viewBox="0 0 38 26" width="38" height="26" fill="none" xmlns="http://www.w3.org/2000/svg" class="pointer-events-none">
+                            <!-- Tail & Body -->
+                            <path d="M2 14 L9 12 C13 10 21 10 26 12.5 L34 11.5 L28 15.5 C23 17.5 14 17.5 8 15.5 L2 17 L5 14.5 Z" fill="#1D332B"/>
+                            <!-- Beak -->
+                            <polygon points="33,11.8 38,13.2 32.5,14.5" fill="#C46848"/>
+                            <!-- Animated Wing -->
+                            <path class="sky-bird-wing" d="M13 13 C15 4 21 2 24 6 C21 9 19 11 18 13 Z" fill="#2A473C"/>
+                        </svg>
+                    `;
+
+                    bird.addEventListener('pointerdown', (e) => {
+                        if (isFalling) return;
+                        e.stopPropagation();
+                    });
+
+                    bird.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (isFalling) return;
+
+                        isFalling = true;
+                        fallVelY = -65; // Tiny upward pop before tumbling down
+                        bird.classList.add('is-falling');
+                        bird.removeAttribute('title');
+
+                        spawnFeatherPuff(x, y);
+
+                        if (!hasCollectedKey) {
+                            hasCollectedKey = true;
+                            showPixelKeyBadge();
+
+                            if (typeof showToast === 'function') {
+                                showToast('You found a pixelated key!');
+                            }
+                        }
+                    });
+
+                    birdLayer.appendChild(bird);
+                    activeBirdEl = bird;
+
+                    function stepBird(now) {
+                        const dt = Math.min((now - lastTime) / 1000, 0.1);
+                        lastTime = now;
+
+                        if (!isFalling) {
+                            x += dir * speedX * dt;
+                            phase += dt * 3.4;
+                            y = baseY + Math.sin(phase) * 9;
+
+                            bird.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scaleX(${dir})`;
+
+                            if ((dir === 1 && x > window.innerWidth + 60) || (dir === -1 && x < -60)) {
+                                cleanupBird();
+                                return;
+                            }
+                        } else {
+                            // Tumble out of the sky behind the mountains
+                            x += dir * (speedX * 0.32) * dt;
+                            fallVelY += 680 * dt; // Gravity acceleration
+                            y += fallVelY * dt;
+                            fallRot += dir * 420 * dt;
+
+                            bird.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scaleX(${dir}) rotate(${fallRot.toFixed(1)}deg)`;
+
+                            if (y > window.innerHeight + 60) {
+                                cleanupBird();
+                                return;
+                            }
+                        }
+
+                        birdAnimId = requestAnimationFrame(stepBird);
+                    }
+
+                    birdAnimId = requestAnimationFrame(stepBird);
+                }
+
+                function startBirdSpawner() {
+                    stopBirdSpawner();
+                    if (isPlainBg) return;
+                    birdInitialTimer = setTimeout(spawnSkyBird, 4000);
+                    birdIntervalTimer = setInterval(spawnSkyBird, 30000);
+                }
+
+                function stopBirdSpawner() {
+                    if (birdInitialTimer) {
+                        clearTimeout(birdInitialTimer);
+                        birdInitialTimer = null;
+                    }
+                    if (birdIntervalTimer) {
+                        clearInterval(birdIntervalTimer);
+                        birdIntervalTimer = null;
+                    }
+                    cleanupBird();
+                    birdLayer.querySelectorAll('.bird-feather-puff').forEach((el) => el.remove());
+                }
+
+                onMoodModeChange((plainMode) => {
+                    const hud = document.getElementById('pixel-key-hud');
+                    if (plainMode) {
+                        stopBirdSpawner();
+                        if (hud) {
+                            hud.classList.add('hidden');
+                            hud.classList.remove('md:flex');
+                        }
+                    } else {
+                        if (hasCollectedKey) {
+                            showPixelKeyBadge();
+                        }
+                        startBirdSpawner();
+                    }
+                });
+
+                // Initial fly-by after 4 seconds, then every 30 seconds thereafter
+                startBirdSpawner();
+            })();
+
+            // =========================================================
+            // OPTION 5: FLOATING AUTUMN ASPEN LEAF CURSOR TRAIL
             // (Shake mouse rapidly to toggle on / off)
             // =========================================================
             (function initAspenLeafTrail() {
@@ -2431,8 +2766,16 @@
                 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 if (!isFinePointer || prefersReducedMotion) return;
 
-                let isLeafCursorEnabled = true;
-                document.body.classList.add('aspen-cursor-active');
+                let isLeafCursorEnabled = !isPlainBg;
+                document.body.classList.toggle('aspen-cursor-active', isLeafCursorEnabled);
+
+                onMoodModeChange((plainMode) => {
+                    isLeafCursorEnabled = !plainMode;
+                    document.body.classList.toggle('aspen-cursor-active', isLeafCursorEnabled);
+                    if (!isLeafCursorEnabled) {
+                        document.querySelectorAll('.aspen-leaf-particle').forEach((el) => el.remove());
+                    }
+                });
 
                 const leafColors = [
                     '#C46848', // Terracotta
@@ -2483,6 +2826,7 @@
                 }
 
                 window.addEventListener('mousemove', (e) => {
+                    if (isPlainBg) return;
                     const now = performance.now();
 
                     // 1. Detect rapid left-right mouse shake
